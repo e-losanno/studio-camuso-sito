@@ -1112,7 +1112,7 @@ html:not(.js) .comando { display: none; }
 /* Sul fondo scuro la riga che chiude la prima colonna prende il colore delle altre. */
 .area:not(.su-carta) .servizi-doppi li:nth-last-child(2) { border-bottom-color: var(--filo-forte); }
 
-/* ───────────── Identità ───────────── */
+/* ───────────── Chi sono ───────────── */
 
 .identita-griglia {
   display: grid;
@@ -1127,7 +1127,7 @@ html:not(.js) .comando { display: none; }
   max-width: 24rem;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border: 1px solid var(--filo-carta-forte);
+  border: 1px solid var(--filo-forte);
 }
 
 .ritratto-vuoto {
@@ -1148,16 +1148,16 @@ html:not(.js) .comando { display: none; }
   display: grid;
   gap: 0.15rem;
   padding-block: 0.9rem;
-  border-top: 1px solid var(--filo-carta-forte);
+  border-top: 1px solid var(--filo-forte);
 }
 
-.percorso li:last-child { border-bottom: 1px solid var(--filo-carta-forte); }
+.percorso li:last-child { border-bottom: 1px solid var(--filo-forte); }
 
 .percorso li > .segnaposto { justify-self: start; }
 
 .percorso-ruolo { font-weight: 600; }
 
-.percorso-dove { color: var(--inchiostro); }
+.percorso-dove { color: var(--tratto); }
 
 @media (min-width: 900px) {
   .identita-griglia {
