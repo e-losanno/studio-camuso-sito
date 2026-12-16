@@ -328,8 +328,6 @@ svg { display: block; max-width: 100%; }
 .bottone-pieno {
   border-color: var(--segnale);
   background: var(--segnale);
-  /* Un'ombra appena colorata: più forte farebbe insegna al neon. */
-  box-shadow: 0 12px 28px -14px rgba(121, 214, 179, 0.22);
   color: var(--notte);
   font-weight: 600;
 }
@@ -500,7 +498,7 @@ section { position: relative; }
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(90deg, rgba(34, 34, 34, 0.96) 0, rgba(34, 34, 34, 0.9) 30%, rgba(34, 34, 34, 0) 52%);
+    background: linear-gradient(90deg, rgba(34, 34, 34, 0.97) 0, rgba(34, 34, 34, 0.95) 37%, rgba(34, 34, 34, 0) 46%);
   }
 }
 
