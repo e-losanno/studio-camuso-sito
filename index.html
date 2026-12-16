@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camuso Giuseppe — Studio di ingegneria</title>
+  <meta name="description" content="Studio di ingegneria Camuso Giuseppe: progettazione strutturale, diagnostica degli edifici esistenti e consulenza tecnica.">
+  <meta name="theme-color" content="#2a2a2a">
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Segnala allo stile che gli effetti possono partire; se lo script principale non arriva, li annulla. */
+    (function (r) {
+      r.classList.add('js');
+      setTimeout(function () { if (!window.sitoPronto) r.classList.remove('js'); }, 3000);
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Salta al contenuto</a>
+
+  <header class="testata">
+    <div class="contenitore testata-riga">
+      <a class="marchio" href="#apertura">
+        <img src="assets/logo/monogramma.svg" width="38" height="38" alt="">
+        <span class="marchio-nome">Camuso Giuseppe</span>
+      </a>
+      <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Sezioni della pagina">
+        <a href="#progettazione">Progettazione</a>
+        <a href="#diagnostica">Diagnostica</a>
+        <a href="#consulenza">Consulenza</a>
+        <a class="menu-contatti" href="#contatti">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+
+    <!-- ═════════════ Apertura ═════════════ -->
+    <section id="apertura" class="apertura">
+      <canvas class="vista3d-tela" role="img" aria-label="Modello tridimensionale a fil di ferro di un telaio di quattro piani, tre campate per due, su una griglia in prospettiva. I piani oscillano di lato secondo il primo modo di vibrare e i pilastri si inflettono a doppia curvatura; sono in verde dove lo spostamento d'interpiano è maggiore, cioè al piano terra."></canvas>
+      <div class="contenitore">
+        <h1><span class="occhiello">Studio di ingegneria</span> Camuso Giuseppe</h1>
+        <div class="apertura-riga">
+          <p class="sommario">Progettazione strutturale, diagnostica degli edifici esistenti e consulenza tecnica.</p>
+          <p class="azioni">
+            <a class="bottone" href="#contatti">Contatta lo studio</a>
+          </p>
+        </div>
+
+        <figure class="vista3d">
+          <div class="vista3d-scena" data-vista3d tabindex="0" role="group" aria-label="Modello del telaio: le frecce della tastiera lo ruotano">
+            <p class="vista3d-legenda" aria-hidden="true"><span>Spostamento d'interpiano</span><i></i><span>massimo</span></p>
+            <p class="vista3d-dati">T₁ · periodo fondamentale</p>
+            <p class="vista3d-coord" aria-hidden="true"></p>
+          </div>
+          <figcaption>Telaio a piani rigidi di quattro piani, con masse e rigidezze uguali: il primo modo di vibrare in direzione X. I pilastri prendono colore dove lo spostamento d'interpiano è maggiore. Deformata amplificata. Per ruotarlo trascina, oppure selezionalo e usa le frecce della tastiera. Modello illustrativo. <button type="button" class="vista3d-pausa">Ferma il movimento</button></figcaption>
+        </figure>
+
+        <nav class="accessi" aria-label="Aree di lavoro">
+          <a class="accesso" href="#progettazione">
+            <svg class="miniatura" viewBox="30 150 500 312" aria-hidden="true" focusable="false">
+              <path class="pieno" d="M103,180 H457 V198 H103 Z M103,290 H457 V308 H103 Z M103,198 h14 v92 h-14 z M283,198 h14 v92 h-14 z M443,198 h14 v92 h-14 z M103,308 h14 v104 h-14 z M283,308 h14 v104 h-14 z M443,308 h14 v104 h-14 z"/>
+              <path d="M50,400 H103 M117,400 H283 M297,400 H443 M457,400 H510"/>
+              <path d="M83,412 h54 v22 h-54 z M263,412 h54 v22 h-54 z M423,412 h54 v22 h-54 z"/>
+              <path d="M103,412 V308 M117,412 V308 M283,412 V308 M297,412 V308 M443,412 V308 M457,412 V308 M103,290 V198 M117,290 V198 M283,290 V198 M297,290 V198 M443,290 V198 M457,290 V198"/>
+              <path d="M103,308 H457 V290 H103 Z M103,198 H457 V180 H103 Z"/>
+              <path class="accento" d="M110,448 H450 M105,453 l10,-10 M285,453 l10,-10 M445,453 l10,-10"/>
+            </svg>
+            <span class="accesso-nome">Progettazione</span>
+            <span class="accesso-testo">Strutture nuove e interventi su quelle esistenti.</span>
+          </a>
+          <a class="accesso" href="#diagnostica">
+            <svg class="miniatura" viewBox="0 8 640 400" aria-hidden="true" focusable="false">
+              <path class="accento" d="M48,54 H592 M48,136 H592 M62,50 V140 M84,50 V140 M106,50 V140 M128,50 V140 M150,50 V140 M194,50 V140 M238,50 V140 M282,50 V140 M320,50 V140 M358,50 V140 M402,50 V140 M446,50 V140 M490,50 V140 M512,50 V140 M534,50 V140 M556,50 V140 M578,50 V140"/>
+              <path d="M40,40 H600 V150 H40 Z M62,150 l-12,20 h24 z M578,150 l-12,20 h24 z"/>
+              <path class="tenue" d="M40,216 H600 V366 H40 Z"/>
+              <path class="accento" d="M40,336 L53,336 C58,336 58,262 62,262 C66,262 66,336 71,336 L75,336 C80,336 80,262 84,262 C88,262 88,336 93,336 L97,336 C102,336 102,262 106,262 C110,262 110,336 115,336 L119,336 C124,336 124,262 128,262 C132,262 132,336 137,336 L141,336 C146,336 146,262 150,262 C154,262 154,336 159,336 L185,336 C190,336 190,262 194,262 C198,262 198,336 203,336 L229,336 C234,336 234,262 238,262 C242,262 242,336 247,336 L273,336 C278,336 278,262 282,262 C286,262 286,336 291,336 L311,336 C316,336 316,262 320,262 C324,262 324,336 329,336 L349,336 C354,336 354,262 358,262 C362,262 362,336 367,336 L393,336 C398,336 398,262 402,262 C406,262 406,336 411,336 L437,336 C442,336 442,262 446,262 C450,262 450,336 455,336 L481,336 C486,336 486,262 490,262 C494,262 494,336 499,336 L503,336 C508,336 508,262 512,262 C516,262 516,336 521,336 L525,336 C530,336 530,262 534,262 C538,262 538,336 543,336 L547,336 C552,336 552,262 556,262 C560,262 560,336 565,336 L569,336 C574,336 574,262 578,262 C582,262 582,336 587,336 L600,336"/>
+            </svg>
+            <span class="accesso-nome">Diagnostica</span>
+            <span class="accesso-testo">Indagini e prove sugli edifici esistenti.</span>
+          </a>
+          <a class="accesso" href="#consulenza">
+            <svg class="miniatura" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+              <path class="tenue" d="M124,22 H206 L230,46 V170"/>
+              <path class="foglio" d="M106,34 H188 L212,58 V182 H106 Z"/>
+              <path d="M188,34 V58 H212"/>
+              <path d="M122,76 H170 M122,96 H196 M122,110 H196 M122,124 H184 M122,138 H196"/>
+              <path d="M122,164 c7,-9 10,5 16,-2 s8,-7 12,0 s7,3 11,-3"/>
+              <circle class="accento" cx="186" cy="156" r="19"/>
+              <circle class="accento" cx="186" cy="156" r="13"/>
+            </svg>
+            <span class="accesso-nome">Consulenza</span>
+            <span class="accesso-testo">Pareri tecnici, perizie e verifiche.</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ═════════════ Progettazione ═════════════ -->
+    <section id="progettazione" class="area">
+      <div class="contenitore area-griglia">
+        <div class="area-testa">
+          <h2>Progettazione</h2>
+          <p class="guida">Lo studio progetta strutture nuove e interventi su quelle esistenti, dal primo schema alle tavole esecutive, secondo le Norme Tecniche per le Costruzioni.</p>
+        </div>
+
+        <figure class="area-figura">
+          <svg class="tavola tavola-progettazione" data-effetto="progettazione" viewBox="14 92 532 400" role="img" aria-label="Sezione di un telaio a due piani su tre allineamenti: lo schizzo a mano diventa disegno esecutivo, con assi, quote e livelli. Spinto di lato, il telaio si deforma e poi torna dritto oscillando.">
+            <defs>
+              <pattern id="calcestruzzo" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="7"/>
+              </pattern>
+            </defs>
+
+            <g class="schizzo">
+              <path d="M38,403 C150,397 380,407 524,399"/>
+              <path d="M107,415 C112,330 105,250 111,175"/>
+              <path d="M292,417 C286,340 294,260 289,177"/>
+              <path d="M453,414 C447,330 454,250 449,174"/>
+              <path d="M95,294 C200,286 330,297 467,288"/>
+              <path d="M93,185 C210,176 340,188 469,179"/>
+              <path d="M82,425 C100,420 120,427 138,422 M264,426 C282,421 300,428 318,423 M424,425 C440,420 462,427 480,422"/>
+            </g>
+
+            <g class="assi">
+              <path d="M110,126 V484 M290,126 V484 M450,126 V484"/>
+              <circle cx="110" cy="112" r="14"/><circle cx="290" cy="112" r="14"/><circle cx="450" cy="112" r="14"/>
+              <text class="quota-testo" x="110" y="117.5" text-anchor="middle">A</text>
+              <text class="quota-testo" x="290" y="117.5" text-anchor="middle">B</text>
+              <text class="quota-testo" x="450" y="117.5" text-anchor="middle">C</text>
+            </g>
+
+            <g class="campiture">
+              <path class="sezione-piena" d="M103,180 H457 V198 H103 Z M103,290 H457 V308 H103 Z M103,198 h14 v92 h-14 z M283,198 h14 v92 h-14 z M443,198 h14 v92 h-14 z M103,308 h14 v104 h-14 z M283,308 h14 v104 h-14 z M443,308 h14 v104 h-14 z"/>
+              <path class="sezione-cls" d="M83,412 h54 v22 h-54 z M263,412 h54 v22 h-54 z M423,412 h54 v22 h-54 z"/>
+              <path class="terreno" d="M50,400 l-7,9 M66,400 l-7,9 M82,400 l-7,9 M150,400 l-7,9 M170,400 l-7,9 M190,400 l-7,9 M210,400 l-7,9 M230,400 l-7,9 M250,400 l-7,9 M330,400 l-7,9 M350,400 l-7,9 M370,400 l-7,9 M390,400 l-7,9 M410,400 l-7,9 M472,400 l-7,9 M488,400 l-7,9"/>
+            </g>
+
+            <g class="esecutivo">
+              <path pathLength="1" d="M40,400 H103 M117,400 H283 M297,400 H443 M457,400 H500"/>
+              <path pathLength="1" d="M83,412 h54 v22 h-54 z M263,412 h54 v22 h-54 z M423,412 h54 v22 h-54 z"/>
+              <path class="pilastri-sotto" pathLength="1" d="M103,412 V308 M117,412 V308 M283,412 V308 M297,412 V308 M443,412 V308 M457,412 V308"/>
+              <path class="trave-primo" pathLength="1" d="M103,308 H457 V290 H103 Z"/>
+              <path class="pilastri-sopra" pathLength="1" d="M103,290 V198 M117,290 V198 M283,290 V198 M297,290 V198 M443,290 V198 M457,290 V198"/>
+              <path class="trave-tetto" pathLength="1" d="M103,198 H457 V180 H103 Z"/>
+            </g>
+
+            <g class="quote">
+              <path d="M110,474 H450 M105,479 l10,-10 M285,479 l10,-10 M445,479 l10,-10"/>
+              <path d="M464,180 H516 M464,290 H516 M504,400 H516 M508,180 V400 M503,185 l10,-10 M503,295 l10,-10 M503,405 l10,-10"/>
+              <path d="M40,180 H97 M40,290 H97"/>
+              <path class="livello" d="M62,180 l-6,-10 h12 z M62,290 l-6,-10 h12 z M62,400 l-6,-10 h12 z"/>
+              <text class="quota-testo" x="200" y="467" text-anchor="middle">5,40</text>
+              <text class="quota-testo" x="370" y="467" text-anchor="middle">4,80</text>
+              <text class="quota-testo" transform="translate(500 235) rotate(-90)" text-anchor="middle">3,30</text>
+              <text class="quota-testo" transform="translate(500 345) rotate(-90)" text-anchor="middle">3,30</text>
+              <text class="quota-testo" x="62" y="164" text-anchor="middle">+6,60</text>
+              <text class="quota-testo" x="62" y="274" text-anchor="middle">+3,30</text>
+              <text class="quota-testo" x="62" y="384" text-anchor="middle">±0,00</text>
+            </g>
+          </svg>
+          <figcaption><span class="istruzione">Trascina il telaio di lato, oppure toccalo: i piani si spostano e i pilastri si inflettono. </span>Disegno illustrativo.</figcaption>
+          <p class="comando">
+            <label for="spinta-telaio">Spinta laterale sul telaio</label>
+            <input id="spinta-telaio" type="range" min="-10" max="10" step="1" value="0">
+          </p>
+        </figure>
+
+        <ul class="servizi">
+          <li>
+            <h3>Nuove costruzioni</h3>
+            <p>Strutture in calcestruzzo armato, acciaio, legno e muratura per edifici residenziali, produttivi e opere minori.</p>
+          </li>
+          <li>
+            <h3>Edifici esistenti</h3>
+            <p>Consolidamenti, miglioramento e adeguamento sismico, sopraelevazioni e ampliamenti.</p>
+          </li>
+          <li>
+            <h3>Esecutivi e pratiche</h3>
+            <p>Tavole di cantiere, relazioni di calcolo e deposito del progetto strutturale agli uffici competenti.</p>
+          </li>
+          <li>
+            <h3>Direzione dei lavori</h3>
+            <p>Controllo dell'esecuzione delle strutture e assistenza al collaudo.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="contenitore">
+        <figure class="figura-travatura">
+          <svg class="tavola tavola-travatura" data-effetto="travatura" viewBox="56 0 1088 356" role="img" aria-label="Travatura reticolare su due appoggi, otto campi da 3 metri per 24 metri di luce, con un carico che si può spostare: le aste compresse sono in verde, quelle tese in chiaro, e la travatura si inflette sotto il carico.">
+            <path class="riferimento dopo" style="--i:15" d="M100,250 H1100"/>
+
+            <g class="appoggi dopo" style="--i:13">
+              <path d="M100,250 l-16,28 h32 z"/>
+              <g class="carrello">
+                <path d="M1100,250 l-16,24 h32 z"/>
+                <circle cx="1091" cy="279" r="4.5"/>
+                <circle cx="1109" cy="279" r="4.5"/>
+              </g>
+              <path d="M70,278 h60 M1070,284 h60"/>
+              <path class="terreno" d="M78,278 l-7,9 M92,278 l-7,9 M106,278 l-7,9 M120,278 l-7,9 M1078,284 l-7,9 M1092,284 l-7,9 M1106,284 l-7,9 M1120,284 l-7,9"/>
+            </g>
+
+            <!-- Aste nell'ordine del calcolo (assets/js/travatura.js): si tracciano dagli appoggi alla mezzeria. -->
+            <g class="aste">
+              <path class="asta" style="--i:1" pathLength="1" d="M100,250 L225,250"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M225,250 L350,250"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M350,250 L475,250"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M475,250 L600,250"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M600,250 L725,250"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M725,250 L850,250"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M850,250 L975,250"/>
+              <path class="asta" style="--i:1" pathLength="1" d="M975,250 L1100,250"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M225,100 L350,100"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M350,100 L475,100"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M475,100 L600,100"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M600,100 L725,100"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M725,100 L850,100"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M850,100 L975,100"/>
+              <path class="asta" style="--i:1" pathLength="1" d="M100,250 L225,100"/>
+              <path class="asta" style="--i:1" pathLength="1" d="M1100,250 L975,100"/>
+              <path class="asta" style="--i:3" pathLength="1" d="M225,100 L225,250"/>
+              <path class="asta" style="--i:6" pathLength="1" d="M350,100 L350,250"/>
+              <path class="asta" style="--i:8" pathLength="1" d="M475,100 L475,250"/>
+              <path class="asta" style="--i:11" pathLength="1" d="M600,100 L600,250"/>
+              <path class="asta" style="--i:8" pathLength="1" d="M725,100 L725,250"/>
+              <path class="asta" style="--i:6" pathLength="1" d="M850,100 L850,250"/>
+              <path class="asta" style="--i:3" pathLength="1" d="M975,100 L975,250"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M225,100 L350,250"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M350,100 L475,250"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M475,100 L600,250"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M975,100 L850,250"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M850,100 L725,250"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M725,100 L600,250"/>
+            </g>
+
+            <g class="nodi dopo" style="--i:14">
+              <circle cx="100" cy="250" r="4.5"/><circle cx="225" cy="250" r="4.5"/><circle cx="350" cy="250" r="4.5"/><circle cx="475" cy="250" r="4.5"/>
+              <circle cx="600" cy="250" r="4.5"/><circle cx="725" cy="250" r="4.5"/><circle cx="850" cy="250" r="4.5"/><circle cx="975" cy="250" r="4.5"/>
+              <circle cx="1100" cy="250" r="4.5"/><circle cx="225" cy="100" r="4.5"/><circle cx="350" cy="100" r="4.5"/><circle cx="475" cy="100" r="4.5"/>
+              <circle cx="600" cy="100" r="4.5"/><circle cx="725" cy="100" r="4.5"/><circle cx="850" cy="100" r="4.5"/><circle cx="975" cy="100" r="4.5"/>
+            </g>
+
+            <g class="carico dopo" style="--i:19" transform="translate(600 100)">
+              <path d="M0,-66 V-15"/>
+              <path class="punta" d="M0,-6 l-5.5,-13 h11 z"/>
+              <text class="variabile" x="0" y="-76" text-anchor="middle">P</text>
+            </g>
+
+            <g class="quote dopo" style="--i:17">
+              <path d="M100,302 V346 M1100,302 V346 M100,336 H1100 M94,342 l12,-12 M1094,342 l12,-12"/>
+              <text class="quota-testo" x="600" y="327" text-anchor="middle">8 × 3,00 = 24,00</text>
+            </g>
+          </svg>
+          <figcaption>
+            <span class="istruzione">Sposta il carico: in verde le aste compresse, in chiaro quelle tese. <button type="button" class="pausa" data-pausa="travatura" hidden>Ferma il movimento</button></span>
+            <span>Modello illustrativo</span>
+          </figcaption>
+          <p class="comando">
+            <label for="posizione-carico">Posizione del carico sulla travatura</label>
+            <input id="posizione-carico" type="range" min="3" max="21" step="0.25" value="12">
+          </p>
+        </figure>
+      </div>
+
+      <div class="contenitore lavori">
+        <h3 class="lavori-titolo">Lavori svolti</h3>
+        <p class="lavori-testo"><span class="segnaposto">testo da inserire</span></p>
+        <div class="lavori-elenco">
+          <figure class="lavoro">
+            <div class="lavoro-foto lavoro-vuoto"><span class="segnaposto">fotografia da inserire</span></div>
+            <figcaption><span class="segnaposto">didascalia da inserire</span></figcaption>
+          </figure>
+          <figure class="lavoro">
+            <div class="lavoro-foto lavoro-vuoto"><span class="segnaposto">fotografia da inserire</span></div>
+            <figcaption><span class="segnaposto">didascalia da inserire</span></figcaption>
+          </figure>
+          <figure class="lavoro">
+            <div class="lavoro-foto lavoro-vuoto"><span class="segnaposto">fotografia da inserire</span></div>
+            <figcaption><span class="segnaposto">didascalia da inserire</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════ Diagnostica ═════════════ -->
+    <section id="diagnostica" class="area area-inversa">
+      <div class="contenitore area-griglia">
+        <div class="area-testa">
+          <h2>Diagnostica</h2>
+          <p class="guida">Prima di intervenire su un edificio bisogna sapere com'è fatto e in che stato si trova. Dalle indagini si ricavano i dati che entrano nel calcolo, a partire dalla resistenza dei materiali.</p>
+        </div>
+
+        <figure class="area-figura strumento">
+          <svg class="tavola tavola-diagnostica" data-effetto="diagnostica" viewBox="24 4 592 376" role="img" aria-label="Scansione di una trave in calcestruzzo armato: al passaggio della sonda compaiono le armature e, sotto, il segnale con un picco per ogni staffa.">
+            <!-- Trave: i ferri stanno sotto una copertura che la sonda ritira. -->
+            <rect class="trave" x="40" y="40" width="560" height="110"/>
+            <g class="ferri">
+              <path class="correnti" d="M48,54 H592 M48,136 H592"/>
+              <path d="M62,50 V140 M84,50 V140 M106,50 V140 M128,50 V140 M150,50 V140 M194,50 V140 M238,50 V140 M282,50 V140 M320,50 V140 M358,50 V140 M402,50 V140 M446,50 V140 M490,50 V140 M512,50 V140 M534,50 V140 M556,50 V140 M578,50 V140"/>
+            </g>
+            <rect class="copertura copertura-trave" x="41" y="41" width="558" height="108"/>
+            <rect class="contorno" x="40" y="40" width="560" height="110"/>
+            <path class="contorno" d="M62,150 l-12,20 h24 z M578,150 l-12,20 h24 z"/>
+
+            <!-- Segnale: un picco per ogni staffa incontrata. -->
+            <path class="traccia" d="M40,340 L53,340 C58,340 58,252 62,252 C66,252 66,340 71,340 L75,340 C80,340 80,256 84,256 C88,256 88,340 93,340 L97,340 C102,340 102,250 106,250 C110,250 110,340 115,340 L119,340 C124,340 124,254 128,254 C132,254 132,340 137,340 L141,340 C146,340 146,258 150,258 C154,258 154,340 159,340 L185,340 C190,340 190,266 194,266 C198,266 198,340 203,340 L229,340 C234,340 234,270 238,270 C242,270 242,340 247,340 L273,340 C278,340 278,268 282,268 C286,268 286,340 291,340 L311,340 C316,340 316,272 320,272 C324,272 324,340 329,340 L349,340 C354,340 354,268 358,268 C362,268 362,340 367,340 L393,340 C398,340 398,270 402,270 C406,270 406,340 411,340 L437,340 C442,340 442,266 446,266 C450,266 450,340 455,340 L481,340 C486,340 486,258 490,258 C494,258 494,340 499,340 L503,340 C508,340 508,254 512,254 C516,254 516,340 521,340 L525,340 C530,340 530,250 534,250 C538,250 538,340 543,340 L547,340 C552,340 552,256 556,256 C560,256 560,340 565,340 L569,340 C574,340 574,252 578,252 C582,252 582,340 587,340 L600,340"/>
+            <rect class="copertura copertura-traccia" x="41" y="201" width="558" height="168"/>
+            <path class="reticolo" d="M40,242.5 H600 M40,285 H600 M40,327.5 H600 M110,200 V370 M180,200 V370 M250,200 V370 M320,200 V370 M390,200 V370 M460,200 V370 M530,200 V370"/>
+            <rect class="contorno schermo" x="40" y="200" width="560" height="170"/>
+
+            <g class="sonda">
+              <path d="M40,24 V370"/>
+              <rect x="31" y="10" width="18" height="14"/>
+            </g>
+          </svg>
+          <figcaption>Scansione pacometrica di una trave: ogni staffa dà un picco del segnale, e verso gli appoggi i picchi si infittiscono. Disegno illustrativo. <button type="button" class="pausa" data-pausa="diagnostica" hidden>Ferma il movimento</button></figcaption>
+        </figure>
+
+        <ul class="servizi">
+          <li>
+            <h3>Prove sui materiali</h3>
+            <p>Sclerometro, ultrasuoni, pacometro e prelievi di carote e barre, con laboratori autorizzati per le prove distruttive.</p>
+          </li>
+          <li>
+            <h3>Rilievo strutturale</h3>
+            <p>Geometria, dettagli costruttivi e quadro fessurativo, restituiti in tavole.</p>
+          </li>
+          <li>
+            <h3>Monitoraggi e prove di carico</h3>
+            <p>Controllo nel tempo di lesioni e deformazioni; prove di carico su solai e travi.</p>
+          </li>
+          <li>
+            <h3>Valutazione della sicurezza</h3>
+            <p>Verifica statica e sismica dell'esistente, dichiarando il livello di conoscenza raggiunto.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="contenitore lavori">
+        <h3 class="lavori-titolo">Indagini svolte</h3>
+        <p class="lavori-testo"><span class="segnaposto">testo da inserire</span></p>
+        <div class="lavori-elenco">
+          <figure class="lavoro">
+            <div class="lavoro-foto lavoro-vuoto"><span class="segnaposto">fotografia da inserire</span></div>
+            <figcaption><span class="segnaposto">didascalia da inserire</span></figcaption>
+          </figure>
+          <figure class="lavoro">
+            <div class="lavoro-foto lavoro-vuoto"><span class="segnaposto">fotografia da inserire</span></div>
+            <figcaption><span class="segnaposto">didascalia da inserire</span></figcaption>
+          </figure>
+          <figure class="lavoro">
+            <div class="lavoro-foto lavoro-vuoto"><span class="segnaposto">fotografia da inserire</span></div>
+            <figcaption><span class="segnaposto">didascalia da inserire</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════ Consulenza ═════════════ -->
+    <section id="consulenza" class="area su-carta">
+      <div class="contenitore">
+        <div class="consulenza-griglia">
+          <div class="area-testa">
+            <h2>Consulenza</h2>
+            <p class="guida">Pareri tecnici scritti per chi sta per comprare un immobile, cambiarne l'uso o affrontare una causa.</p>
+          </div>
+
+          <ul class="servizi servizi-doppi">
+            <li>
+              <h3>Perizie e consulenze di parte</h3>
+              <p>Relazioni tecniche per contenziosi, danni e vizi costruttivi; assistenza come consulente tecnico di parte.</p>
+            </li>
+            <li>
+              <h3>Idoneità statica</h3>
+              <p>Verifiche e certificati richiesti per compravendite, cambi d'uso e agibilità.</p>
+            </li>
+            <li>
+              <h3>Due diligence tecnica</h3>
+              <p>Esame dello stato delle strutture prima di un acquisto o di un investimento.</p>
+            </li>
+            <li>
+              <h3>Assistenza continuativa</h3>
+              <p>Supporto a imprese, amministratori di condominio e privati nelle scelte tecniche.</p>
+            </li>
+          </ul>
+        </div>
+
+        <h3 class="passi-titolo">Come si svolge un incarico</h3>
+        <ol class="passi" data-effetto="consulenza">
+          <li style="--i:0">
+            <h4>Sopralluogo</h4>
+            <p>Si guarda l'edificio e si ascolta il problema.</p>
+          </li>
+          <li style="--i:1">
+            <h4>Analisi</h4>
+            <p>Documenti, rilievi e, quando servono, prove.</p>
+          </li>
+          <li style="--i:2">
+            <h4>Relazione</h4>
+            <p>Conclusioni scritte e firmate, con le motivazioni.</p>
+          </li>
+          <li style="--i:3">
+            <h4>Assistenza</h4>
+            <p>Chiarimenti e incontri finché la questione non è chiusa.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="contenitore lavori">
+        <h3 class="lavori-titolo">Incarichi svolti</h3>
+        <p class="lavori-testo"><span class="segnaposto">testo da inserire</span></p>
+        <div class="lavori-elenco">
+          <figure class="lavoro">
+            <div class="lavoro-foto lavoro-vuoto"><span class="segnaposto">fotografia da inserire</span></div>
+            <figcaption><span class="segnaposto">didascalia da inserire</span></figcaption>
+          </figure>
+          <figure class="lavoro">
+            <div class="lavoro-foto lavoro-vuoto"><span class="segnaposto">fotografia da inserire</span></div>
+            <figcaption><span class="segnaposto">didascalia da inserire</span></figcaption>
+          </figure>
+          <figure class="lavoro">
+            <div class="lavoro-foto lavoro-vuoto"><span class="segnaposto">fotografia da inserire</span></div>
+            <figcaption><span class="segnaposto">didascalia da inserire</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════ Contatti ═════════════ -->
+    <section id="contatti" class="contatti">
+      <div class="contenitore contatti-griglia">
+        <div>
+          <h2>Contatti</h2>
+          <p class="guida">Per un sopralluogo o un preventivo.</p>
+          <p class="azioni">
+            <a class="bottone bottone-pieno" href="#cartiglio">Chiama lo studio</a>
+            <a class="bottone" href="#cartiglio">Scrivi una email</a>
+          </p>
+          <p class="nota"><span class="segnaposto">pulsanti da collegare a telefono ed email reali</span></p>
+        </div>
+
+        <div id="cartiglio" class="cartiglio">
+          <div class="cartiglio-logo">
+            <img src="assets/logo/logo.svg" width="543" height="120" alt="Camuso Giuseppe — Studio di ingegneria">
+          </div>
+          <dl class="cartiglio-campi">
+            <div class="campo-largo">
+              <dt>Sede</dt>
+              <dd><span class="segnaposto">indirizzo da inserire</span></dd>
+            </div>
+            <div>
+              <dt>Telefono</dt>
+              <dd><span class="segnaposto">telefono da inserire</span></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><span class="segnaposto">email da inserire</span></dd>
+            </div>
+            <div>
+              <dt>Partita IVA</dt>
+              <dd><span class="segnaposto">partita IVA da inserire</span></dd>
+            </div>
+            <div>
+              <dt>Ordine degli Ingegneri</dt>
+              <dd><span class="segnaposto">iscrizione all'Ordine da inserire</span></dd>
+            </div>
+            <div class="campo-stretto">
+              <dt>Tavola</dt>
+              <dd>1 di 1</dd>
+            </div>
+            <div class="campo-stretto">
+              <dt>Scala</dt>
+              <dd>1:1</dd>
+            </div>
+            <div class="campo-stretto">
+              <dt>Revisione</dt>
+              <dd>00</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="chiusura">
+    <div class="contenitore">
+      <p>© 2026 Studio di ingegneria Camuso Giuseppe</p>
+      <a href="#apertura">Torna all'inizio</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/travatura.js" defer></script>
+  <script src="assets/js/telaio.js" defer></script>
+  <script src="assets/js/vista3d.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/effetti.js" defer></script>
+</body>
+</html>

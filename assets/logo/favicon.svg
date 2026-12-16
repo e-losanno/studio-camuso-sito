@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">Camuso Giuseppe</title>
+  <rect width="64" height="64" rx="13" fill="#2a2a2a"/>
+  <g transform="translate(6 6)">
+    <path d="M41.69,13.74 A19.92,19.92 0 1 0 41.69,38.26" fill="none" stroke="#ededea" stroke-width="5.2"/>
+  <path d="M34.52,19.34 A10.82,10.82 0 1 0 36.82,26 L26,26" fill="none" stroke="#79d6b3" stroke-width="5.2" stroke-linejoin="miter"/>
+  </g>
+</svg>

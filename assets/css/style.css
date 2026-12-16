@@ -1,0 +1,1725 @@
+/* Studio Camuso Giuseppe — foglio di stile.
+   La pagina è pensata come lo spazio modello di un programma di disegno: griglia grafite, tratti
+   chiari, un solo accento, e profondità data da luci, vetri e da un modello in 3D. */
+
+/* Newsreader (licenza SIL Open Font, in assets/fonts): solo il tondo e il corsivo normali. */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/newsreader-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/newsreader-400-corsivo.woff2") format("woff2");
+}
+
+:root {
+  --notte: #2a2a2a;
+  --notte-2: #333333;
+  --carta: #ededea;
+  --grigio: #a6a6a2;
+  --segnale: #79d6b3;
+  --segnale-carta: #0e6b4e;
+  --tratto: #d0d0cc;
+  --inchiostro: #4d4d4a;
+  --calcestruzzo: #454545;
+  --profondo: #222222;
+  --maniglia: #79d6b3;
+
+  --filo: rgba(208, 208, 204, 0.16);
+  --filo-forte: rgba(208, 208, 204, 0.34);
+  --filo-carta: rgba(42, 42, 42, 0.1);
+  --filo-carta-forte: rgba(42, 42, 42, 0.3);
+
+  /* Titoli con le grazie, da studio professionale: Newsreader, servito dal sito stesso. */
+  --titoli: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
+  --testo: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --sigle: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+
+  --margine: clamp(1.25rem, 4vw, 3rem);
+  --quadretto: 32px;
+  --testata: 4.25rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--testata);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--notte);
+  /* Griglia da tavola: quadretti sottili, uno ogni cinque più marcato. */
+  background-image:
+    linear-gradient(var(--filo) 1px, transparent 1px),
+    linear-gradient(90deg, var(--filo) 1px, transparent 1px),
+    linear-gradient(rgba(208, 208, 204, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(208, 208, 204, 0.06) 1px, transparent 1px);
+  background-size:
+    calc(var(--quadretto) * 5) calc(var(--quadretto) * 5),
+    calc(var(--quadretto) * 5) calc(var(--quadretto) * 5),
+    var(--quadretto) var(--quadretto),
+    var(--quadretto) var(--quadretto);
+  position: relative;
+  color: var(--carta);
+  font-family: var(--testo);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* La stessa griglia, più luminosa, visibile solo attorno al puntatore: la posizione
+   (--px, --py, in coordinate di pagina) la scrive effetti.js. Senza puntatore non si vede. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(208, 208, 204, 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(208, 208, 204, 0.55) 1px, transparent 1px),
+    linear-gradient(rgba(208, 208, 204, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(208, 208, 204, 0.22) 1px, transparent 1px);
+  background-size:
+    calc(var(--quadretto) * 5) calc(var(--quadretto) * 5),
+    calc(var(--quadretto) * 5) calc(var(--quadretto) * 5),
+    var(--quadretto) var(--quadretto),
+    var(--quadretto) var(--quadretto);
+  -webkit-mask-image: radial-gradient(17rem circle at var(--px, -99rem) var(--py, -99rem), #000, transparent 72%);
+  mask-image: radial-gradient(17rem circle at var(--px, -99rem) var(--py, -99rem), #000, transparent 72%);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--titoli);
+  font-weight: 400;
+  line-height: 1.04;
+  /* Appena raccolte: più strette di così le lettere si toccano, sul telefono soprattutto. */
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+/* Il titolo è il nome dello studio, preceduto dalla riga piccola che dice che cos'è. */
+h1 { font-size: clamp(2.7rem, 6.2vw, 5.4rem); }
+
+.occhiello {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: clamp(1rem, 2vw, 1.6rem);
+  color: var(--carta);
+  font-family: var(--testo);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.occhiello::before {
+  content: "";
+  flex: none;
+  width: 2.6rem;
+  height: 1px;
+  background: var(--carta);
+}
+/* Più piccoli del titolo della pagina, che è il nome dello studio. */
+h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); }
+h3 {
+  font-family: var(--testo);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.lavori-titolo,
+.passi-titolo {
+  font-family: var(--titoli);
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0; }
+
+a { color: inherit; }
+
+img,
+svg { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--segnale);
+  outline-offset: 3px;
+}
+
+.su-carta :focus-visible { outline-color: var(--segnale-carta); }
+
+.contenitore {
+  width: min(100% - 2 * var(--margine), 78rem);
+  margin-inline: auto;
+}
+
+.salta {
+  position: absolute;
+  left: var(--margine);
+  top: -4rem;
+  z-index: 30;
+  padding: 0.6rem 1rem;
+  background: var(--carta);
+  color: var(--notte);
+  font-family: var(--testo);
+  text-decoration: none;
+}
+
+.salta:focus { top: 0.75rem; }
+
+.segnaposto {
+  padding: 0.05em 0.4em;
+  border: 1px dashed var(--segnale);
+  color: var(--segnale);
+  font-family: var(--sigle);
+  font-size: 0.86em;
+}
+
+.su-carta .segnaposto {
+  border-color: var(--segnale-carta);
+  color: var(--segnale-carta);
+}
+
+/* ───────────── Testata ───────────── */
+
+.testata {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  background: rgba(36, 36, 36, 0.62);
+  border-bottom: 1px solid var(--filo);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+}
+
+.testata.compatta { background: rgba(36, 36, 36, 0.8); }
+
+/* Menu aperto su schermo stretto: fondo pieno, il testo sotto non deve trasparire. */
+.testata:has(.menu.aperto) { background: var(--notte); }
+
+.testata.compatta .testata-riga { min-height: 3.4rem; }
+
+.testata-riga {
+  transition: min-height 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  min-height: var(--testata);
+  padding-block: 0.6rem;
+}
+
+.marchio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--testo);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+/* Finché si vede il titolo, che è il nome dello studio, nella testata basta il monogramma. */
+.js .testata:not(.con-nome) .marchio-nome { visibility: hidden; }
+
+.menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(0.9rem, 2.2vw, 2rem);
+  font-family: var(--testo);
+  font-size: 1rem;
+}
+
+.menu a {
+  padding-block: 0.35rem;
+  border-bottom: 2px solid transparent;
+  color: var(--tratto);
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a[aria-current="true"] {
+  border-bottom-color: var(--segnale);
+  color: var(--carta);
+}
+
+.menu .menu-contatti {
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--filo-forte);
+  color: var(--carta);
+}
+
+.menu .menu-contatti:hover,
+.menu .menu-contatti[aria-current="true"] { border-color: var(--segnale); }
+
+.apri-menu {
+  display: none;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--filo-forte);
+  background: none;
+  color: var(--carta);
+  font: inherit;
+  font-family: var(--testo);
+  cursor: pointer;
+}
+
+/* ───────────── Pulsanti ───────────── */
+
+.bottone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid var(--filo-forte);
+  background: rgba(42, 42, 42, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--carta);
+  font-family: var(--testo);
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.bottone:hover { border-color: var(--carta); }
+
+/* La freccia dell'invito dell'apertura: l'unico accento fuori dai disegni. */
+.azioni .bottone::after {
+  content: "\2197";
+  color: var(--segnale);
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.bottone-pieno {
+  border-color: var(--segnale);
+  background: var(--segnale);
+  box-shadow: 0 14px 34px -12px rgba(121, 214, 179, 0.75);
+  color: var(--notte);
+  font-weight: 600;
+}
+
+.bottone-pieno:hover {
+  border-color: var(--carta);
+  background: var(--carta);
+}
+
+/* ───────────── Sezioni ───────────── */
+
+section { position: relative; }
+
+/* L'apertura è lo spazio modello: fondo più profondo, con una luce dietro il telaio. */
+.apertura {
+  padding-top: calc(var(--testata) + clamp(2rem, min(5vw, 7vh), 4.5rem));
+  overflow: hidden;
+  background:
+    radial-gradient(64rem 36rem at 60% 46%, rgba(96, 96, 94, 0.5), rgba(42, 42, 42, 0) 72%),
+    var(--profondo);
+}
+
+.apertura > .contenitore {
+  position: relative;
+  z-index: 1;
+}
+
+.sommario {
+  max-width: 34rem;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  color: var(--tratto);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+}
+
+.azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.area,
+.contatti {
+  padding-block: clamp(4.5rem, 11vw, 9rem);
+  border-top: 1px solid var(--filo-forte);
+}
+
+/* Ogni sezione scura ha una luce in alto, che stacca il contenuto dal fondo. */
+.area:not(.su-carta)::before,
+.contatti::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 26rem;
+  pointer-events: none;
+  background: radial-gradient(58rem 22rem at 28% 0, rgba(96, 96, 94, 0.28), rgba(42, 42, 42, 0) 72%);
+}
+
+.area > *,
+.contatti > *,
+.chiusura { position: relative; }
+
+.su-carta {
+  background-color: var(--carta);
+  background-image:
+    linear-gradient(var(--filo-carta) 1px, transparent 1px),
+    linear-gradient(90deg, var(--filo-carta) 1px, transparent 1px);
+  background-size: calc(var(--quadretto) * 5) calc(var(--quadretto) * 5);
+  color: var(--notte);
+}
+
+.chiusura {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--filo);
+  color: var(--grigio);
+  font-size: 0.95rem;
+}
+
+.chiusura .contenitore {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+/* ───────────── Schermi stretti ───────────── */
+
+@media (max-width: 820px) {
+  /* Senza script il menu resta aperto e la testata cresce: fissa coprirebbe il titolo. */
+  html:not(.js) { scroll-padding-top: 0; }
+
+  html:not(.js) .testata { position: static; }
+
+  html:not(.js) .apertura { padding-top: clamp(2rem, 5vw, 4.5rem); }
+
+  .js .apri-menu { display: inline-flex; }
+
+  .js .menu { display: none; }
+
+  .js .menu.aperto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    padding-bottom: 0.75rem;
+    overflow-y: auto;
+    font-size: 1.25rem;
+  }
+}
+
+/* ───────────── Apertura ───────────── */
+
+.apertura-riga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  margin-top: 0.9rem;
+}
+
+.apertura-riga .sommario,
+.apertura-riga .azioni { margin-top: 0; }
+
+.apertura-riga .sommario {
+  flex: 1 1 18rem;
+  max-width: 46rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+}
+
+/* Su schermo largo il titolo sta a sinistra e il modello a destra, come su una tavola. */
+@media (min-width: 1000px) {
+  .js .apertura > .contenitore {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .js .apertura h1 {
+    grid-column: 1;
+    align-self: end;
+  }
+
+  .js .apertura-riga {
+    grid-column: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+    gap: 2rem;
+    margin-top: 1.75rem;
+  }
+
+  .js .apertura-riga .sommario { flex: none; }
+
+  .js .vista3d {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+
+  .js .accessi { grid-column: 1 / -1; }
+}
+
+/* La tela copre l'apertura dall'alto fin sotto la scena e sfuma in basso: misure e disegno
+   li fa vista3d.js. I comandi stanno nella scena, sopra la tela. */
+.vista3d-tela {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 10rem), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 10rem), transparent);
+}
+
+.vista3d {
+  margin: 0.5rem 0 0;
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.vista3d-scena {
+  position: relative;
+  height: clamp(21rem, 60vh, 37rem);
+  cursor: crosshair;
+  /* Il gesto è orizzontale: lo scorrimento verticale della pagina resta libero. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.vista3d-scena.trascina { cursor: grabbing; }
+
+.vista3d-dati,
+.vista3d-coord,
+.vista3d-legenda {
+  position: absolute;
+  margin: 0;
+  font-family: var(--sigle);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.vista3d-dati {
+  right: 0;
+  bottom: 0.5rem;
+  color: var(--carta);
+}
+
+/* Le coordinate del mirino, accanto alla terna degli assi. */
+.vista3d-coord {
+  left: 5.6rem;
+  bottom: 0.5rem;
+  color: var(--tratto);
+}
+
+.vista3d-legenda {
+  right: 0;
+  top: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--tratto);
+  white-space: normal;
+}
+
+.vista3d-legenda i {
+  width: 5.5rem;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tratto), var(--segnale));
+}
+
+.vista3d figcaption {
+  max-width: 54rem;
+  margin-top: 0.9rem;
+  color: var(--tratto);
+  font-size: 0.92rem;
+}
+
+.vista3d-pausa {
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: var(--carta);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Senza script la tela resterebbe vuota: l'apertura passa dal titolo agli accessi. */
+html:not(.js) .vista3d,
+html:not(.js) .vista3d-tela { display: none; }
+
+html:not(.js) .accessi { margin-top: clamp(2rem, 5vw, 3.5rem); }
+
+@media (hover: none) {
+  .vista3d-coord { display: none; }
+}
+
+/* ───────────── Travatura, nella Progettazione ───────────── */
+
+.figura-travatura {
+  position: relative;
+  margin: clamp(3rem, 7vw, 5rem) 0 0;
+}
+
+.figura-travatura figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-top: 1.1rem;
+  color: var(--grigio);
+  font-size: 0.92rem;
+}
+
+/* Il cursore serve a tastiera e ausili: non si vede, ma quando ha il fuoco lo mostra il disegno. */
+.comando {
+  position: absolute;
+  /* In cima alla figura: quando prende il fuoco la pagina porta in vista il disegno intero. */
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.figura-travatura:focus-within .tavola-travatura,
+.area-figura:focus-within .tavola-progettazione {
+  outline: 2px solid var(--segnale);
+  outline-offset: 10px;
+}
+
+/* Comando di testo che ferma un movimento continuo: lo mostra lo script, dove serve. */
+.pausa {
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.pausa:hover { color: var(--carta); }
+
+.pausa[hidden] { display: none; }
+
+/* Istruzione e cursore hanno senso solo se lo script muove il carico. */
+html:not(.js) .istruzione,
+html:not(.js) .comando { display: none; }
+
+/* ───────────── Accessi alle aree ─────────────
+   Tre riquadri di disegno, uno per area di lavoro: ciascuno è un collegamento alla sua
+   sezione. Su schermo stretto il riquadro sta a sinistra del testo, su schermo largo sopra. */
+
+.accessi {
+  display: grid;
+  gap: 1.25rem clamp(1rem, 2.5vw, 2rem);
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+
+.accesso {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 32%) 1fr;
+  grid-template-areas: "immagine nome" "immagine testo";
+  column-gap: 1.1rem;
+  position: relative;
+  padding: 0.9rem;
+  border: 1px solid var(--filo-forte);
+  background: linear-gradient(155deg, rgba(208, 208, 204, 0.13), rgba(208, 208, 204, 0.03) 55%);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 60px -32px rgba(0, 0, 0, 0.85);
+  color: inherit;
+  text-decoration: none;
+  /* L'inclinazione verso il puntatore la dà effetti.js. */
+  transition: transform 0.25s ease-out, border-color 0.2s, box-shadow 0.25s;
+}
+
+.accesso:hover,
+.accesso:focus-visible {
+  border-color: rgba(121, 214, 179, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 40px 70px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(121, 214, 179, 0.25);
+}
+
+/* Le maniglie compaiono di colpo, come quando si seleziona un oggetto nel disegno. */
+.accesso:hover::after,
+.accesso:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--maniglia), var(--maniglia)) left top / 8px 8px no-repeat,
+    linear-gradient(var(--maniglia), var(--maniglia)) right top / 8px 8px no-repeat,
+    linear-gradient(var(--maniglia), var(--maniglia)) left bottom / 8px 8px no-repeat,
+    linear-gradient(var(--maniglia), var(--maniglia)) right bottom / 8px 8px no-repeat,
+    linear-gradient(var(--maniglia), var(--maniglia)) center top / 8px 8px no-repeat,
+    linear-gradient(var(--maniglia), var(--maniglia)) center bottom / 8px 8px no-repeat;
+}
+
+.miniatura {
+  grid-area: immagine;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--filo);
+  background: rgba(34, 34, 34, 0.6);
+  fill: none;
+  stroke: var(--tratto);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Lo spessore del tratto resta lo stesso in tutte e tre, qualunque sia la scala del disegno. */
+.miniatura * { vector-effect: non-scaling-stroke; }
+
+.miniatura .accento { stroke: var(--segnale); }
+
+.miniatura .tenue { stroke: var(--filo-forte); }
+
+.miniatura .pieno {
+  fill: rgba(208, 208, 204, 0.16);
+  stroke: none;
+}
+
+.miniatura .foglio { fill: var(--notte); }
+
+.accesso-nome {
+  grid-area: nome;
+  align-self: end;
+  color: var(--carta);
+  font-family: var(--titoli);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.accesso-testo {
+  grid-area: testo;
+  margin-top: 0.3rem;
+  color: var(--tratto);
+}
+
+.accesso:hover .miniatura,
+.accesso:focus-visible .miniatura {
+  border-color: var(--tratto);
+  background-color: var(--calcestruzzo);
+}
+
+.accesso:hover .accesso-nome,
+.accesso:focus-visible .accesso-nome { color: #fff; }
+
+@media (min-width: 760px) {
+  .accessi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .accesso {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "immagine" "nome" "testo";
+    align-content: start;
+  }
+
+  .accesso-nome { margin-top: 1rem; }
+}
+
+/* ───────────── Tavole: regole comuni ai disegni ───────────── */
+
+/* I disegni emettono un po' di luce, come le linee su uno schermo. */
+.tavola,
+.miniatura { filter: drop-shadow(0 0 5px rgba(208, 208, 204, 0.3)); }
+
+.tavola {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--tratto);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quota-testo {
+  fill: var(--tratto);
+  stroke: none;
+  font-family: var(--sigle);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Le quote sono in arancio, come la linea di quota del logo. */
+.quote {
+  stroke: var(--segnale);
+  stroke-width: 1.1;
+}
+
+.quote .quota-testo { fill: var(--segnale); }
+
+.terreno { stroke-width: 1.1; }
+
+/* Travatura della progettazione */
+
+/* L'accento qui ha un solo significato: il carico e le aste che comprime.
+   Spessore e opacità di ogni asta li aggiorna lo script, in proporzione allo sforzo. */
+
+/* Il gesto è orizzontale: lo scorrimento verticale della pagina resta libero. */
+.js .tavola-travatura,
+.js .tavola-progettazione {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.tavola-travatura .asta { stroke-width: 1.6; }
+
+.tavola-travatura .asta.compressa { stroke: var(--segnale); }
+
+.tavola-travatura .riferimento {
+  stroke: var(--grigio);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+}
+
+.tavola-travatura .appoggi { stroke-width: 1.6; }
+
+.tavola-travatura .nodi circle {
+  fill: var(--notte);
+  stroke-width: 1.6;
+}
+
+.tavola-travatura .carico {
+  stroke: var(--segnale);
+  stroke-width: 1.8;
+}
+
+.tavola-travatura .punta,
+.tavola-travatura .variabile {
+  fill: var(--segnale);
+  stroke: none;
+}
+
+.tavola-travatura .variabile {
+  font-family: var(--titoli);
+  font-size: 24px;
+  font-style: italic;
+}
+
+.tavola-travatura .quote {
+  stroke: var(--grigio);
+  stroke-width: 1;
+}
+
+.tavola-travatura .quote .quota-testo { fill: var(--grigio); }
+
+/* ───────────── Aree di lavoro ───────────── */
+
+.area-griglia {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem) clamp(2rem, 6vw, 6rem);
+}
+
+.area-figura {
+  position: relative;
+  margin: 0;
+}
+
+.area-figura > figcaption {
+  margin-top: 0.85rem;
+  color: var(--grigio);
+  font-size: 0.92rem;
+}
+
+.guida {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  color: var(--tratto);
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+}
+
+.servizi,
+.passi {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.servizi li {
+  padding-block: 1.2rem 1.35rem;
+  border-top: 1px solid var(--filo-forte);
+}
+
+.servizi li:last-child { border-bottom: 1px solid var(--filo-forte); }
+
+.servizi p {
+  max-width: 32rem;
+  margin-top: 0.4rem;
+  color: var(--tratto);
+}
+
+@media (min-width: 900px) {
+  .area-griglia {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .area-figura {
+    position: sticky;
+    top: calc(var(--testata) + 2rem);
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .area-griglia > .area-testa,
+  .area-griglia > .servizi { grid-column: 2; }
+
+  .area-inversa .area-griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+
+  .area-inversa .area-figura { grid-column: 2; }
+
+  .area-inversa .area-griglia > .area-testa,
+  .area-inversa .area-griglia > .servizi { grid-column: 1; }
+}
+
+/* Telaio della progettazione: --avanzamento va da 0 (schizzo) a 1 (esecutivo). */
+
+.tavola-progettazione {
+  --avanzamento: 1;
+  --assi: clamp(0, var(--avanzamento) / 0.2, 1);
+  --tracciato: clamp(0, (var(--avanzamento) - 0.18) / 0.47, 1);
+  --campito: clamp(0, (var(--avanzamento) - 0.55) / 0.2, 1);
+  --quotato: clamp(0, (var(--avanzamento) - 0.72) / 0.23, 1);
+}
+
+.tavola-progettazione .schizzo {
+  stroke-width: 1.7;
+  opacity: calc(0.85 - 0.72 * var(--tracciato));
+}
+
+.tavola-progettazione .assi {
+  stroke: var(--grigio);
+  stroke-width: 1;
+  opacity: var(--assi);
+}
+
+.tavola-progettazione .assi path { stroke-dasharray: 14 4 2 4; }
+
+.tavola-progettazione .assi circle { fill: var(--notte); }
+
+.tavola-progettazione .assi .quota-testo { fill: var(--grigio); }
+
+.tavola-progettazione .campiture {
+  stroke: none;
+  opacity: var(--campito);
+}
+
+.tavola-progettazione .sezione-piena { fill: rgba(208, 208, 204, 0.2); }
+
+.tavola-progettazione .sezione-cls { fill: url(#calcestruzzo); }
+
+#calcestruzzo line {
+  stroke: var(--tratto);
+  stroke-width: 1;
+}
+
+.tavola-progettazione .terreno { stroke: var(--tratto); }
+
+.tavola-progettazione .esecutivo path {
+  stroke-width: 2.1;
+  stroke-dasharray: 1 2;
+  /* In px: Firefox non accetta un numero puro prodotto da calc(). */
+  stroke-dashoffset: calc((1.02 - 1.02 * var(--tracciato)) * 1px);
+}
+
+.tavola-progettazione .quote { opacity: var(--quotato); }
+
+/* Trascinandolo non si deve selezionare il testo delle quote. */
+.js .tavola-progettazione {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tavola-progettazione .livello {
+  fill: var(--segnale);
+  stroke: none;
+}
+
+/* Strumento della diagnostica */
+
+.strumento {
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--filo-forte);
+  background: linear-gradient(155deg, rgba(208, 208, 204, 0.1), rgba(208, 208, 204, 0.02) 60%), rgba(34, 34, 34, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+.strumento figcaption {
+  margin-top: 0.85rem;
+  color: var(--grigio);
+  font-size: 0.92rem;
+}
+
+.tavola-diagnostica .trave,
+.tavola-diagnostica .copertura-trave {
+  fill: var(--calcestruzzo);
+  stroke: none;
+}
+
+.tavola-diagnostica .copertura-traccia {
+  fill: var(--notte-2);
+  stroke: none;
+}
+
+/* Le coperture servono solo all'animazione: senza script i ferri si vedono già. */
+.tavola-diagnostica .copertura { display: none; }
+
+.tavola-diagnostica .ferri {
+  stroke: var(--segnale);
+  stroke-width: 1.7;
+}
+
+.tavola-diagnostica .correnti { stroke-width: 3.2; }
+
+.tavola-diagnostica .schermo { stroke: var(--filo-forte); }
+
+.tavola-diagnostica .reticolo {
+  stroke: var(--filo);
+  stroke-width: 1;
+}
+
+.tavola-diagnostica .traccia {
+  stroke: var(--segnale);
+  stroke-width: 1.9;
+}
+
+.tavola-diagnostica .sonda { transform: translateX(560px); }
+
+.tavola-diagnostica .sonda path { stroke: var(--carta); }
+
+.tavola-diagnostica .sonda rect {
+  fill: var(--carta);
+  stroke: none;
+}
+
+/* ───────────── Consulenza, su carta ───────────── */
+
+.su-carta .guida,
+.su-carta h2,
+.su-carta h3,
+.su-carta h4 { color: var(--notte); }
+
+.su-carta .servizi p,
+.su-carta .passi p { color: var(--inchiostro); }
+
+.su-carta .servizi li { border-color: var(--filo-carta-forte); }
+
+.consulenza-griglia {
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+
+.servizi-doppi {
+  display: grid;
+  gap: 0 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .servizi-doppi { grid-template-columns: 1fr 1fr; }
+
+  .servizi-doppi li:nth-last-child(2) { border-bottom: 1px solid var(--filo-carta-forte); }
+}
+
+@media (min-width: 900px) {
+  .consulenza-griglia {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+.passi-titolo { margin-top: clamp(3rem, 7vw, 5rem); }
+
+.passi {
+  display: grid;
+  margin-top: 1.75rem;
+  counter-reset: passo;
+}
+
+.passi li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-bottom: 1.75rem;
+  counter-increment: passo;
+}
+
+/* Il numero nel cerchio: i passi sono davvero una sequenza. */
+.passi li::before {
+  content: counter(passo);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  grid-row: 1 / span 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--segnale-carta);
+  border-radius: 50%;
+  background: var(--segnale-carta);
+  color: var(--carta);
+  font-family: var(--sigle);
+  font-weight: 600;
+}
+
+/* Il tratto che unisce un passo al successivo. */
+.passi li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1.25rem - 1px);
+  top: 2.5rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--segnale-carta);
+  transform-origin: top;
+}
+
+.passi h4 {
+  margin: 0.3rem 0 0;
+  font-family: var(--titoli);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.passi p { grid-column: 2; }
+
+@media (min-width: 760px) {
+  .passi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .passi li {
+    display: block;
+    padding: 0 1.5rem 0 0;
+  }
+
+  .passi li:not(:last-child)::after {
+    left: 2.5rem;
+    right: 0;
+    top: calc(1.25rem - 1px);
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    transform-origin: left;
+  }
+
+  .passi h4 { margin-top: 1rem; }
+}
+
+/* ───────────── Lavori svolti ─────────────
+   In fondo a ogni area: un titolo, un testo e le fotografie dei lavori. Finché lo studio
+   non dà il materiale, i riquadri restano vuoti e dichiarati come segnaposto. */
+
+.lavori { margin-top: clamp(3rem, 7vw, 5rem); }
+
+.lavori-testo {
+  max-width: 44rem;
+  margin-top: 0.9rem;
+  color: var(--tratto);
+}
+
+.lavori-elenco {
+  display: grid;
+  gap: 1.75rem clamp(1rem, 2.5vw, 2rem);
+  margin-top: 1.75rem;
+}
+
+.lavoro { margin: 0; }
+
+/* Vale per la fotografia (img) e per il riquadro vuoto (div): stesso formato, stesso bordo. */
+.lavoro-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--filo-forte);
+}
+
+/* Su schermo stretto i riquadri vuoti sono più bassi, per non allungare la pagina a vuoto. */
+.lavoro-vuoto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 7;
+  border-style: dashed;
+}
+
+.lavoro figcaption {
+  margin-top: 0.7rem;
+  color: var(--tratto);
+  font-size: 0.95rem;
+}
+
+.su-carta .lavori-testo,
+.su-carta .lavoro figcaption { color: var(--inchiostro); }
+
+.su-carta .lavoro-foto { border-color: var(--filo-carta-forte); }
+
+@media (min-width: 760px) {
+  .lavori-elenco { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .lavoro-vuoto { aspect-ratio: 4 / 3; }
+
+  /* Appena c'è una fotografia vera, la prima ha più spazio: una grande e due piccole. */
+  .lavori-elenco:has(img.lavoro-foto) { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+
+  .lavori-elenco:has(img.lavoro-foto) .lavoro:first-child {
+    display: flex;
+    flex-direction: column;
+    grid-row: span 2;
+  }
+
+  .lavori-elenco:has(img.lavoro-foto) .lavoro:first-child > :first-child {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .lavori-elenco:has(img.lavoro-foto) .lavoro:first-child .lavoro-foto,
+  .lavori-elenco:has(img.lavoro-foto) .lavoro:first-child .lavoro-traccia {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+/* Con lo script ogni fotografia sta in una cornice (effetti.js): è un collegamento
+   all'immagine, e un tocco la apre grande. */
+.lavoro-quadro {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--filo-forte);
+  cursor: zoom-in;
+}
+
+.su-carta .lavoro-quadro { border-color: var(--filo-carta-forte); }
+
+.lavoro-quadro .lavoro-foto {
+  border: 0;
+  transition: transform 1.6s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.lavoro-quadro:not(.vista) .lavoro-foto { transform: scale(1.07); }
+
+.lavoro-quadro:hover .lavoro-foto,
+.lavoro-quadro:focus-visible .lavoro-foto { transform: scale(1.045); }
+
+/* Prima della scansione la fotografia si vede come una tavola, in un solo colore.
+   Poi una linea la attraversa e dietro compare la fotografia vera. */
+.lavoro-velo {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.5s cubic-bezier(0.65, 0, 0.35, 1) var(--ritardo, 0s);
+}
+
+.lavoro-traccia {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.62) contrast(1.15);
+}
+
+.lavoro-linea {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--segnale);
+  box-shadow: 0 0 14px rgba(121, 214, 179, 0.7);
+  transition: left 1.5s cubic-bezier(0.65, 0, 0.35, 1) var(--ritardo, 0s), opacity 0.4s calc(var(--ritardo, 0s) + 1.4s);
+}
+
+.js .lavoro-quadro.vista .lavoro-velo { clip-path: inset(0 0 0 100%); }
+
+.js .lavoro-quadro.vista .lavoro-linea {
+  left: 100%;
+  opacity: 0;
+}
+
+.ingrandimento {
+  width: min(92vw, 68rem);
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--carta);
+  overflow: visible;
+}
+
+.ingrandimento::backdrop { background: rgba(20, 20, 20, 0.93); }
+
+.ingrandimento[open] { animation: ingrandimento-entra 0.35s ease; }
+
+@keyframes ingrandimento-entra {
+  from { opacity: 0; transform: scale(0.97); }
+}
+
+.ingrandimento figure { margin: 0; }
+
+.ingrandimento img {
+  display: block;
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+}
+
+.ingrandimento-piede {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.ingrandimento figcaption {
+  color: var(--tratto);
+  font-size: 0.95rem;
+}
+
+.ingrandimento .bottone { cursor: pointer; }
+
+/* ───────────── Contatti e cartiglio ───────────── */
+
+.contatti-griglia {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+}
+
+@media (min-width: 900px) {
+  .contatti-griglia {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: end;
+  }
+}
+
+.nota {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Il cartiglio è la tabella in basso a destra di ogni tavola tecnica. */
+.cartiglio {
+  border: 1.5px solid var(--tratto);
+  background: rgba(34, 34, 34, 0.8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+.cartiglio-logo {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-bottom: 1.5px solid var(--tratto);
+}
+
+.cartiglio-logo img {
+  width: min(100%, 27rem);
+  height: auto;
+}
+
+.cartiglio-campi {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--filo-forte);
+}
+
+.cartiglio-campi > div {
+  grid-column: span 6;
+  padding: 0.6rem 0.9rem 0.8rem;
+  background: var(--notte);
+}
+
+.cartiglio-campi > .campo-stretto { grid-column: span 2; }
+
+.cartiglio-campi dt {
+  color: var(--grigio);
+  font-size: 0.8rem;
+}
+
+.cartiglio-campi dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--testo);
+  font-size: 1.15rem;
+}
+
+.cartiglio-campi .segnaposto { font-size: 0.8rem; }
+
+@media (min-width: 560px) {
+  .cartiglio-campi > div { grid-column: span 3; }
+
+  .cartiglio-campi > .campo-largo { grid-column: span 6; }
+}
+
+/* ───────────── Disegni su schermi stretti ───────────── */
+
+@media (max-width: 700px) {
+  .vista3d-scena { height: clamp(19rem, 52vh, 24rem); }
+
+  .vista3d-legenda { display: none; }
+
+  /* La travatura arriva quasi ai bordi dello schermo, per non ridursi a una striscia. */
+  .figura-travatura { margin-inline: calc(var(--margine) * -0.6); }
+
+  .figura-travatura figcaption { padding-inline: calc(var(--margine) * 0.6); }
+
+  .tavola-travatura .asta { stroke-width: 4; }
+
+  .tavola-travatura .appoggi,
+  .tavola-travatura .nodi circle { stroke-width: 3; }
+
+  .tavola-travatura .carico { stroke-width: 3.4; }
+
+  .tavola-travatura .riferimento,
+  .tavola-travatura .quote { stroke-width: 2.2; }
+
+  .tavola-travatura .quota-testo { font-size: 30px; }
+
+  .tavola-travatura .variabile { font-size: 38px; }
+}
+
+/* ───────────── Effetti ─────────────
+   Ogni stato di partenza nascosto vale solo sotto `.js`: senza script, o se
+   lo script non arriva, la pagina mostra i disegni già completi. */
+
+@keyframes traccia {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes compari {
+  to { opacity: 1; }
+}
+
+/* Apertura: la travatura si traccia dagli appoggi alla mezzeria, poi arrivano
+   nodi, carichi, deformata e quote. È l'unico momento orchestrato della pagina. */
+
+/* Lo scarto oltre 1 tiene fuori dal tracciato anche l'estremità arrotondata del tratto. */
+.js .tavola-travatura .asta {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.02;
+}
+
+.js .tavola-travatura .dopo { opacity: 0; }
+
+.js .tavola-travatura.in-vista .asta {
+  animation: traccia 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: calc(var(--i) * 85ms + 250ms);
+}
+
+.js .tavola-travatura.in-vista .dopo {
+  animation: compari 0.5s ease-out forwards;
+  animation-delay: calc(var(--i) * 85ms + 250ms);
+}
+
+/* Diagnostica: la sonda attraversa la trave e ritira le coperture; il ciclo
+   si azzera mentre ferri e segnale sono sfumati, così non si vede lo scatto. */
+
+@keyframes scansiona {
+  0% { transform: translateX(0); opacity: 0; }
+  4% { opacity: 1; }
+  64% { transform: translateX(560px); }
+  90% { transform: translateX(560px); opacity: 1; }
+  100% { transform: translateX(560px); opacity: 0; }
+}
+
+@keyframes scopri {
+  0% { transform: scaleX(1); }
+  64%,
+  100% { transform: scaleX(0); }
+}
+
+@keyframes rileva {
+  0%,
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.js .tavola-diagnostica .copertura {
+  display: block;
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+
+.js .tavola-diagnostica .sonda { transform: translateX(0); }
+
+.js .tavola-diagnostica.in-vista .sonda { animation: scansiona 7.5s linear infinite; }
+
+.js .tavola-diagnostica.in-vista .copertura { animation: scopri 7.5s linear infinite; }
+
+.js .tavola-diagnostica.in-vista .ferri,
+.js .tavola-diagnostica.in-vista .traccia { animation: rileva 7.5s linear infinite; }
+
+/* Stessi selettori di chi avvia l'animazione, più `.in-pausa`: così la pausa prevale. */
+.js .tavola-diagnostica.in-vista.in-pausa .sonda,
+.js .tavola-diagnostica.in-vista.in-pausa .copertura,
+.js .tavola-diagnostica.in-vista.in-pausa .ferri,
+.js .tavola-diagnostica.in-vista.in-pausa .traccia { animation-play-state: paused; }
+
+/* Consulenza: i quattro passi si accendono uno dopo l'altro. */
+
+.js .passi li::before {
+  background: var(--carta);
+  color: var(--segnale-carta);
+  transition: background-color 0.35s, color 0.35s;
+  transition-delay: calc(var(--i) * 420ms);
+}
+
+.js .passi li > * {
+  opacity: 0.4;
+  transition: opacity 0.35s;
+  transition-delay: calc(var(--i) * 420ms);
+}
+
+.js .passi li:not(:last-child)::after {
+  transform: scaleY(0);
+  transition: transform 0.42s ease-in-out;
+  transition-delay: calc(var(--i) * 420ms + 180ms);
+}
+
+.js .passi.in-vista li::before {
+  background: var(--segnale-carta);
+  color: var(--carta);
+}
+
+.js .passi.in-vista li > * { opacity: 1; }
+
+.js .passi.in-vista li:not(:last-child)::after { transform: none; }
+
+@media (min-width: 760px) {
+  .js .passi li:not(:last-child)::after { transform: scaleX(0); }
+
+  .js .passi.in-vista li:not(:last-child)::after { transform: none; }
+}
+
+/* ───────────── Movimento ridotto ─────────────
+   Niente animazioni né transizioni: ogni disegno è mostrato nello stato finale. */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .tavola-travatura .asta { stroke-dashoffset: 0; }
+
+  .js .tavola-travatura .dopo { opacity: 1; }
+
+  /* Le fotografie si vedono subito, senza scansione né ingrandimento al passaggio. */
+  .lavoro-velo,
+  .lavoro-linea,
+  .js .lavoro-quadro.vista .lavoro-linea { display: none; }
+
+  .lavoro-quadro .lavoro-foto { transform: none !important; }
+
+  .js .tavola-diagnostica .copertura { display: none; }
+
+  .js .tavola-diagnostica .sonda { transform: translateX(560px); }
+
+  .js .passi li::before {
+    background: var(--segnale-carta);
+    color: var(--carta);
+  }
+
+  .js .passi li > * { opacity: 1; }
+
+  .js .passi li:not(:last-child)::after { transform: none; }
+}
+
+/* ───────────── Stampa ─────────────
+   Inchiostro scuro su carta bianca: basta scambiare i colori di base. I disegni
+   sono nello stato finale e la testata non si ripete su ogni foglio. */
+
+@media print {
+  :root {
+    --notte: #ffffff;
+    --notte-2: #ffffff;
+    --carta: #2a2a2a;
+    --grigio: #5a5a57;
+    --segnale: #0e6b4e;
+    --tratto: #333333;
+    --calcestruzzo: #e6e6e3;
+    --filo: rgba(42, 42, 42, 0.14);
+    --filo-forte: rgba(42, 42, 42, 0.45);
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body { background-image: none; }
+
+  /* Luci, vetri e modello 3D sono cose da schermo: sulla carta restano i disegni. */
+  body::before,
+  .area::before,
+  .contatti::before,
+  .vista3d,
+  .vista3d-tela,
+  .lavoro-velo,
+  .lavoro-linea,
+  .js .lavoro-quadro.vista .lavoro-linea,
+  .ingrandimento { display: none !important; }
+
+  .tavola,
+  .miniatura { filter: none; }
+
+  .accesso,
+  .bottone,
+  .strumento,
+  .cartiglio {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .accesso,
+  .bottone,
+  .miniatura { background: none; }
+
+  .accessi { margin-top: 1.5rem; }
+
+  .lavoro-quadro .lavoro-foto { transform: none !important; }
+
+  .testata {
+    position: static;
+    border-bottom-color: var(--filo-forte);
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .menu,
+  .apri-menu,
+  .salta,
+  .istruzione,
+  .comando,
+  .pausa { display: none !important; }
+
+  .js .testata:not(.con-nome) .marchio-nome { visibility: visible; }
+
+  /* I loghi sono disegnati per il fondo scuro: in stampa si invertono mantenendo la tinta. */
+  .marchio img,
+  .cartiglio-logo img { filter: invert(1) hue-rotate(180deg); }
+
+  .apertura {
+    padding-top: 1.5rem;
+    background: none;
+  }
+
+  .area,
+  .contatti { padding-block: 2.5rem; }
+
+  .area-figura { position: static; }
+
+  .su-carta {
+    background: none;
+    color: var(--carta);
+  }
+
+  .su-carta .guida,
+  .su-carta h2,
+  .su-carta h3,
+  .su-carta h4 { color: var(--carta); }
+
+  .bottone-pieno {
+    background: none;
+    color: var(--carta);
+  }
+
+  .strumento,
+  .cartiglio { background: none; }
+
+  /* Le righe del cartiglio e i tratti tra i passi sono fondi colorati: vanno stampati. */
+  .cartiglio-campi,
+  .cartiglio-campi > div,
+  .passi li::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .tavola-progettazione .sezione-piena { fill: rgba(42, 42, 42, 0.12); }
+
+  h2,
+  h3,
+  h4 { break-after: avoid; }
+
+  .figura-travatura,
+  .area-figura,
+  .servizi li,
+  .accesso,
+  .lavoro,
+  .passi,
+  .cartiglio { break-inside: avoid; }
+
+  /* Stato finale dei disegni, come con il movimento ridotto. */
+  .js .tavola-travatura .asta { stroke-dashoffset: 0; }
+
+  .js .tavola-travatura .dopo { opacity: 1; }
+
+  .tavola-progettazione { --avanzamento: 1 !important; }
+
+  .js .tavola-diagnostica .copertura { display: none; }
+
+  .js .tavola-diagnostica .sonda { transform: translateX(560px); }
+
+  .js .passi li::before {
+    background: none;
+    color: var(--segnale-carta);
+  }
+
+  .js .passi li > * { opacity: 1; }
+
+  .js .passi li:not(:last-child)::after { transform: none; }
+}
