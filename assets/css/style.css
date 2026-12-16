@@ -498,7 +498,7 @@ section { position: relative; }
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(90deg, rgba(34, 34, 34, 0.97) 0, rgba(34, 34, 34, 0.95) 37%, rgba(34, 34, 34, 0) 46%);
+    background: linear-gradient(90deg, rgba(34, 34, 34, 0.96) 0, rgba(34, 34, 34, 0.92) 30%, rgba(34, 34, 34, 0.55) 42%, rgba(34, 34, 34, 0) 56%);
   }
 }
 
