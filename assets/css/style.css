@@ -1038,6 +1038,23 @@ html:not(.js) .comando { display: none; }
 
 /* ───────────── Consulenza, su carta ───────────── */
 
+/* I disegni su fondo chiaro: gli stessi tratti, in inchiostro, come su una tavola stampata. */
+.su-carta .area-figura,
+.su-carta .figura-travatura {
+  --notte: #ededea;
+  --notte-2: #ededea;
+  --carta: #2a2a2a;
+  --grigio: #5a5a57;
+  --segnale: #0e6b4e;
+  --tratto: #333333;
+  --calcestruzzo: #d6d6d2;
+  --filo: rgba(42, 42, 42, 0.14);
+  --filo-forte: rgba(42, 42, 42, 0.45);
+  color: var(--carta);
+}
+
+.su-carta .tavola { filter: none; }
+
 .su-carta .guida,
 .su-carta h2,
 .su-carta h3,

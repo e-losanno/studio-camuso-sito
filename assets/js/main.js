@@ -57,7 +57,7 @@
 
   /* ── Progettazione: la travatura risponde a un carico che si sposta ──
      Sforzi e spostamenti arrivano dal calcolo in travatura.js; qui si aggiornano le aste
-     (tese in chiaro, compresse in verde, più marcate dove lo sforzo è maggiore), i nodi
+     (tese in grigio, compresse in verde, più marcate dove lo sforzo è maggiore), i nodi
      e la freccia del carico. Il carico segue il puntatore, il dito o il cursore da tastiera;
      lasciato a sé va piano da un capo all'altro. */
   var travatura = document.querySelector('[data-effetto="travatura"]');
