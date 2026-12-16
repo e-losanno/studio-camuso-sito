@@ -30,7 +30,6 @@
   --inchiostro: #4d4d4a;
   --calcestruzzo: #454545;
   --profondo: #222222;
-  --maniglia: #79d6b3;
 
   --filo: rgba(208, 208, 204, 0.16);
   --filo-forte: rgba(208, 208, 204, 0.34);
@@ -481,6 +480,15 @@ section { position: relative; }
   }
 
   .js .accessi { grid-column: 1 / -1; }
+
+  /* Dietro il titolo la griglia del modello si spegne: le linee non passano sotto le parole. */
+  .js .apertura::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(34, 34, 34, 0.96) 0, rgba(34, 34, 34, 0.9) 30%, rgba(34, 34, 34, 0) 52%);
+  }
 }
 
 /* La tela copre l'apertura dall'alto fin sotto la scena e sfuma in basso: misure e disegno
@@ -558,6 +566,35 @@ section { position: relative; }
   margin-top: 0.9rem;
   color: var(--tratto);
   font-size: 0.92rem;
+}
+
+/* La spiegazione lunga sta dietro una voce che si apre: la didascalia resta di una riga. */
+.approfondimento { margin-top: 0.35rem; }
+
+.approfondimento summary {
+  display: inline-block;
+  padding: 0.3rem 0;
+  color: var(--carta);
+  font-family: var(--sigle);
+  font-size: 0.8rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.approfondimento summary::-webkit-details-marker { display: none; }
+
+.approfondimento summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.1em;
+  color: var(--segnale);
+}
+
+.approfondimento[open] summary::before { content: "\2212"; }
+
+.approfondimento p {
+  max-width: 44rem;
+  margin-top: 0.25rem;
 }
 
 .vista3d-pausa {
@@ -648,45 +685,23 @@ html:not(.js) .comando { display: none; }
   padding-bottom: clamp(3rem, 7vw, 5.5rem);
 }
 
+/* Essenziali: il disegno sospeso sul fondo, una linea sottile sopra, nessuna cornice. */
 .accesso {
   display: grid;
   grid-template-columns: minmax(6.5rem, 32%) 1fr;
   grid-template-areas: "immagine nome" "immagine testo";
   column-gap: 1.1rem;
   position: relative;
-  padding: 0.9rem;
-  border: 1px solid var(--filo-forte);
-  background: linear-gradient(155deg, rgba(208, 208, 204, 0.13), rgba(208, 208, 204, 0.03) 55%);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  backdrop-filter: blur(10px) saturate(1.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 60px -32px rgba(0, 0, 0, 0.85);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--filo-forte);
   color: inherit;
   text-decoration: none;
   /* L'inclinazione verso il puntatore la dà effetti.js. */
-  transition: transform 0.25s ease-out, border-color 0.2s, box-shadow 0.25s;
+  transition: transform 0.25s ease-out, border-color 0.2s;
 }
 
 .accesso:hover,
-.accesso:focus-visible {
-  border-color: rgba(121, 214, 179, 0.75);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 40px 70px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(121, 214, 179, 0.25);
-}
-
-/* Le maniglie compaiono di colpo, come quando si seleziona un oggetto nel disegno. */
-.accesso:hover::after,
-.accesso:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--maniglia), var(--maniglia)) left top / 8px 8px no-repeat,
-    linear-gradient(var(--maniglia), var(--maniglia)) right top / 8px 8px no-repeat,
-    linear-gradient(var(--maniglia), var(--maniglia)) left bottom / 8px 8px no-repeat,
-    linear-gradient(var(--maniglia), var(--maniglia)) right bottom / 8px 8px no-repeat,
-    linear-gradient(var(--maniglia), var(--maniglia)) center top / 8px 8px no-repeat,
-    linear-gradient(var(--maniglia), var(--maniglia)) center bottom / 8px 8px no-repeat;
-}
+.accesso:focus-visible { border-top-color: var(--segnale); }
 
 .miniatura {
   grid-area: immagine;
@@ -694,14 +709,11 @@ html:not(.js) .comando { display: none; }
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
-  border: 1px solid var(--filo);
-  background: rgba(34, 34, 34, 0.6);
   fill: none;
   stroke: var(--tratto);
   stroke-width: 1.3;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: border-color 0.2s, background-color 0.2s;
 }
 
 /* Lo spessore del tratto resta lo stesso in tutte e tre, qualunque sia la scala del disegno. */
@@ -733,12 +745,6 @@ html:not(.js) .comando { display: none; }
   grid-area: testo;
   margin-top: 0.3rem;
   color: var(--tratto);
-}
-
-.accesso:hover .miniatura,
-.accesso:focus-visible .miniatura {
-  border-color: var(--tratto);
-  background-color: var(--calcestruzzo);
 }
 
 .accesso:hover .accesso-nome,
