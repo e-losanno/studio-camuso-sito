@@ -222,8 +222,33 @@
     })();
   }
 
+  /* ── Progettazione: il filmato del cantiere gira solo mentre si vede ──
+     Parte da solo, muto, quando entra nello schermo e si ferma quando esce. Se chi guarda lo
+     ferma dai comandi, resta fermo. Con il movimento ridotto non parte: restano i comandi. */
+  var filmato = document.querySelector('[data-effetto="cantiere"]');
+  if (filmato && filmato.play && !movimentoRidotto) {
+    (function () {
+      var fermatoDaChiGuarda = false;
+      var fermatoDalloScript = false;
+      filmato.addEventListener('pause', function () {
+        if (!fermatoDalloScript) fermatoDaChiGuarda = true;
+        fermatoDalloScript = false;
+      });
+      filmato.addEventListener('play', function () { fermatoDaChiGuarda = false; });
+      alCambio.cantiere = function (sulloSchermo) {
+        if (sulloSchermo && !fermatoDaChiGuarda) {
+          var avvio = filmato.play();
+          if (avvio && avvio.catch) avvio.catch(function () { /* il browser non lo lascia partire da solo */ });
+        } else if (!sulloSchermo && !filmato.paused) {
+          fermatoDalloScript = true;
+          filmato.pause();
+        }
+      };
+    })();
+  }
+
   /* ── Effetti: partono quando il disegno entra nello schermo ──
-     La scansione della diagnostica e il cantiere girano in ciclo, quindi si fermano quando escono;
+     La scansione della diagnostica gira in ciclo, quindi si ferma quando esce;
      la travatura resta osservata per fermare il carico quando non si vede. */
   var effetti = Array.prototype.slice.call(document.querySelectorAll('[data-effetto]'));
   if (movimentoRidotto || !window.IntersectionObserver) {
@@ -246,7 +271,7 @@
         var elemento = voce.target;
         var visibile = abbastanzaVisibile(voce);
         var effetto = elemento.dataset.effetto;
-        if (effetto === 'diagnostica' || effetto === 'cantiere') {
+        if (effetto === 'diagnostica') {
           elemento.classList.toggle('in-vista', visibile);
         } else if (visibile) {
           elemento.classList.add('in-vista');
@@ -262,10 +287,6 @@
   var scansione = document.querySelector('[data-effetto="diagnostica"]');
   if (scansione) {
     pause.diagnostica = function (ferma) { scansione.classList.toggle('in-pausa', ferma); };
-  }
-  var cantiere = document.querySelector('[data-effetto="cantiere"]');
-  if (cantiere) {
-    pause.cantiere = function (ferma) { cantiere.classList.toggle('in-pausa', ferma); };
   }
   if (!movimentoRidotto) {
     Array.prototype.forEach.call(document.querySelectorAll('.pausa'), function (comando) {
