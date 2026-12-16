@@ -223,7 +223,7 @@
   }
 
   /* ── Effetti: partono quando il disegno entra nello schermo ──
-     La scansione della diagnostica gira in ciclo, quindi si ferma quando esce;
+     La scansione della diagnostica e il cantiere girano in ciclo, quindi si fermano quando escono;
      la travatura resta osservata per fermare il carico quando non si vede. */
   var effetti = Array.prototype.slice.call(document.querySelectorAll('[data-effetto]'));
   if (movimentoRidotto || !window.IntersectionObserver) {
@@ -246,7 +246,7 @@
         var elemento = voce.target;
         var visibile = abbastanzaVisibile(voce);
         var effetto = elemento.dataset.effetto;
-        if (effetto === 'diagnostica') {
+        if (effetto === 'diagnostica' || effetto === 'cantiere') {
           elemento.classList.toggle('in-vista', visibile);
         } else if (visibile) {
           elemento.classList.add('in-vista');
@@ -258,152 +258,14 @@
     effetti.forEach(function (elemento) { osservatore.observe(elemento); });
   }
 
-  /* ── Progettazione: lo scorrimento porta il telaio da schizzo (0) a esecutivo (1) ──
-     Su schermo largo il disegno resta fermo accanto al testo e segue la sezione;
-     su schermo stretto scorre con la pagina e segue se stesso. */
-  var telaio = document.querySelector('[data-effetto="progettazione"]');
-  if (telaio && !movimentoRidotto) {
-    var sezioneTelaio = telaio.closest('section');
-    var schermoLargo = window.matchMedia('(min-width: 900px)');
-    alloScorrimento(function () {
-      var finestra = window.innerHeight;
-      var avanzamento;
-      if (schermoLargo.matches && sezioneTelaio) {
-        var sezione = sezioneTelaio.getBoundingClientRect();
-        avanzamento = (0.75 * finestra - sezione.top) / (sezione.height - 0.25 * finestra);
-      } else {
-        avanzamento = (0.85 * finestra - telaio.getBoundingClientRect().top) / (0.6 * finestra);
-      }
-      telaio.style.setProperty('--avanzamento', limita(avanzamento).toFixed(3));
-      if (avanzamento >= 1 && alCambio.disegnoCompleto) alCambio.disegnoCompleto();
-    });
-  }
-
-  /* ── Progettazione: il telaio si spinge di lato ──
-     Trascinandolo, i piani traslano e i pilastri si inflettono; rilasciato, torna dritto
-     oscillando e smorzandosi. Spostamenti e oscillazione arrivano dal modello in telaio.js.
-     Con il movimento ridotto il telaio segue la spinta e torna dritto senza oscillare. */
-  if (telaio && window.creaTelaio) {
-    (function () {
-      var modello = window.creaTelaio();
-      var parti = {
-        pilastriSotto: telaio.querySelector('.pilastri-sotto'),
-        travePrimo: telaio.querySelector('.trave-primo'),
-        pilastriSopra: telaio.querySelector('.pilastri-sopra'),
-        traveTetto: telaio.querySelector('.trave-tetto'),
-        pieno: telaio.querySelector('.sezione-piena')
-      };
-      var nomi = Object.keys(parti);
-      if (nomi.some(function (nome) { return !parti[nome]; })) return;
-      var cursore = document.getElementById('spinta-telaio');
-
-      var CORSA = 0.25;        /* frazione della larghezza del disegno che dà la spinta piena */
-      var stato = { d: [0, 0], v: [0, 0] };
-      var premuto = false, trascinato = false, daTrascinamento = 0, daTastiera = 0, ascissaInizio = 0;
-      var inAttesa = false, ultimo = null, cennoFatto = false;
-
-      var spinta = function () { return premuto ? daTrascinamento : daTastiera; };
-
-      function disegna() {
-        var t = modello.tracciati(stato.d[0], stato.d[1]);
-        nomi.forEach(function (nome) { parti[nome].setAttribute('d', t[nome]); });
-      }
-
-      function passo(ora) {
-        inAttesa = false;
-        var dt = ultimo === null ? 0.016 : Math.min(0.064, (ora - ultimo) / 1000);
-        ultimo = ora;
-        var p = spinta();
-        /* Tenuto, il telaio segue la mano senza rimbalzi; lasciato, vibra con poco smorzamento. */
-        modello.avanza(stato, p, dt, p !== 0 ? 0.6 : 0.07);
-        if (p === 0 && modello.fermo(stato)) {
-          stato.d = [0, 0];
-          stato.v = [0, 0];
-          ultimo = null;
-          disegna();
-          return;
-        }
-        disegna();
-        richiedi();
-      }
-
-      function richiedi() {
-        if (movimentoRidotto) {
-          stato.d = modello.statico(spinta());
-          disegna();
-          return;
-        }
-        if (inAttesa) return;
-        inAttesa = true;
-        window.requestAnimationFrame(passo);
-      }
-
-      telaio.addEventListener('pointerdown', function (evento) {
-        premuto = true;
-        trascinato = false;
-        daTrascinamento = 0;
-        ascissaInizio = evento.clientX;
-        if (telaio.setPointerCapture && evento.pointerId !== undefined) {
-          try { telaio.setPointerCapture(evento.pointerId); } catch (errore) { /* puntatore già rilasciato */ }
-        }
-      });
-      telaio.addEventListener('pointermove', function (evento) {
-        if (!premuto) return;
-        var larghezza = telaio.getBoundingClientRect().width;
-        if (!(larghezza > 0)) return;
-        if (Math.abs(evento.clientX - ascissaInizio) > 4) trascinato = true;
-        daTrascinamento = Math.max(-1, Math.min(1, (evento.clientX - ascissaInizio) / (CORSA * larghezza)));
-        richiedi();
-      });
-      telaio.addEventListener('pointerup', function () {
-        if (!premuto) return;
-        premuto = false;
-        /* Un tocco senza trascinare è una spinta breve, dal lato toccato verso l'altro:
-           così il telaio si muove anche per chi non può trascinare. */
-        if (!trascinato && !movimentoRidotto && spinta() === 0) {
-          var riquadro = telaio.getBoundingClientRect();
-          var verso = ascissaInizio < riquadro.left + riquadro.width / 2 ? 1 : -1;
-          var limite = 0.8 * modello.FRECCIA * modello.PULSAZIONE;
-          var slancio = Math.max(-limite, Math.min(limite, stato.v[1] + verso * 9 * modello.PULSAZIONE));
-          stato.v = [slancio * modello.FORMA[0], slancio];
-        }
-        richiedi();
-      });
-      telaio.addEventListener('pointercancel', function () {
-        if (!premuto) return;
-        premuto = false;
-        richiedi();
-      });
-
-      if (cursore) {
-        cursore.addEventListener('input', function () {
-          var valore = parseFloat(cursore.value);
-          if (isNaN(valore)) return;
-          daTastiera = Math.max(-1, Math.min(1, valore / 10));
-          cursore.setAttribute('aria-valuetext', valore === 0
-            ? 'Nessuna spinta'
-            : 'Spinta verso ' + (valore > 0 ? 'destra' : 'sinistra') + ', ' + Math.abs(valore) + ' su 10');
-          richiedi();
-        });
-        cursore.setAttribute('aria-valuetext', 'Nessuna spinta');
-      }
-
-      /* Quando il disegno è completo il telaio oscilla appena, una volta: dice che si può spingere. */
-      alCambio.disegnoCompleto = function () {
-        if (cennoFatto) return;
-        cennoFatto = true;
-        if (movimentoRidotto || premuto || spinta() !== 0 || !modello.fermo(stato)) return;
-        var slancio = 6 * modello.PULSAZIONE;
-        stato.v = [slancio * modello.FORMA[0], slancio * modello.FORMA[1]];
-        richiedi();
-      };
-    })();
-  }
-
   /* ── Pausa: i comandi compaiono solo dove c'è un movimento continuo da fermare ── */
   var scansione = document.querySelector('[data-effetto="diagnostica"]');
   if (scansione) {
     pause.diagnostica = function (ferma) { scansione.classList.toggle('in-pausa', ferma); };
+  }
+  var cantiere = document.querySelector('[data-effetto="cantiere"]');
+  if (cantiere) {
+    pause.cantiere = function (ferma) { cantiere.classList.toggle('in-pausa', ferma); };
   }
   if (!movimentoRidotto) {
     Array.prototype.forEach.call(document.querySelectorAll('.pausa'), function (comando) {

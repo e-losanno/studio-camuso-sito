@@ -140,65 +140,103 @@
         </div>
 
         <figure class="area-figura">
-          <svg class="tavola tavola-progettazione" data-effetto="progettazione" viewBox="14 92 532 400" role="img" aria-label="Sezione di un telaio a due piani su tre allineamenti: lo schizzo a mano diventa disegno esecutivo, con assi, quote e livelli. Spinto di lato, il telaio si deforma e poi torna dritto oscillando.">
+          <svg class="tavola tavola-cantiere" data-effetto="cantiere" viewBox="60 50 520 345" role="img" aria-label="Una villetta che nasce in sei fasi, vista in sezione: lo scavo con l'escavatore, le fondazioni con il getto, pilastri e solai, le murature, il tetto e infine le finiture, con intonaco, vetrate e giardino.">
             <defs>
-              <pattern id="calcestruzzo" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="7"/>
+              <pattern id="mattoni" width="14" height="8" patternUnits="userSpaceOnUse">
+                <path d="M0 0.5H14M0 4.5H14M3.5 0.5V4.5M10.5 4.5V8"/>
               </pattern>
             </defs>
 
-            <g class="schizzo">
-              <path d="M38,403 C150,397 380,407 524,399"/>
-              <path d="M107,415 C112,330 105,250 111,175"/>
-              <path d="M292,417 C286,340 294,260 289,177"/>
-              <path d="M453,414 C447,330 454,250 449,174"/>
-              <path d="M95,294 C200,286 330,297 467,288"/>
-              <path d="M93,185 C210,176 340,188 469,179"/>
-              <path d="M82,425 C100,420 120,427 138,422 M264,426 C282,421 300,428 318,423 M424,425 C440,420 462,427 480,422"/>
+            <g class="fasi">
+              <text class="etichetta etichetta-a" x="62" y="72">Scavo</text>
+              <text class="etichetta etichetta-b" x="62" y="72">Fondazioni e getto</text>
+              <text class="etichetta etichetta-c" x="62" y="72">Pilastri e solai</text>
+              <text class="etichetta etichetta-d" x="62" y="72">Murature</text>
+              <text class="etichetta etichetta-e" x="62" y="72">Tetto</text>
+              <text class="etichetta etichetta-f" x="62" y="72">Finiture</text>
             </g>
 
-            <g class="assi">
-              <path d="M110,126 V484 M290,126 V484 M450,126 V484"/>
-              <circle cx="110" cy="112" r="14"/><circle cx="290" cy="112" r="14"/><circle cx="450" cy="112" r="14"/>
-              <text class="quota-testo" x="110" y="117.5" text-anchor="middle">A</text>
-              <text class="quota-testo" x="290" y="117.5" text-anchor="middle">B</text>
-              <text class="quota-testo" x="450" y="117.5" text-anchor="middle">C</text>
+            <g class="terreno">
+              <path d="M60 330H120M480 330H580"/>
+              <path class="zolle" d="M66 330l-7 9M82 330l-7 9M98 330l-7 9M114 330l-7 9M498 330l-7 9M514 330l-7 9M530 330l-7 9M546 330l-7 9M562 330l-7 9M578 330l-7 9"/>
             </g>
 
-            <g class="campiture">
-              <path class="sezione-piena" d="M103,180 H457 V198 H103 Z M103,290 H457 V308 H103 Z M103,198 h14 v92 h-14 z M283,198 h14 v92 h-14 z M443,198 h14 v92 h-14 z M103,308 h14 v104 h-14 z M283,308 h14 v104 h-14 z M443,308 h14 v104 h-14 z"/>
-              <path class="sezione-cls" d="M83,412 h54 v22 h-54 z M263,412 h54 v22 h-54 z M423,412 h54 v22 h-54 z"/>
-              <path class="terreno" d="M50,400 l-7,9 M66,400 l-7,9 M82,400 l-7,9 M150,400 l-7,9 M170,400 l-7,9 M190,400 l-7,9 M210,400 l-7,9 M230,400 l-7,9 M250,400 l-7,9 M330,400 l-7,9 M350,400 l-7,9 M370,400 l-7,9 M390,400 l-7,9 M410,400 l-7,9 M472,400 l-7,9 M488,400 l-7,9"/>
+            <path class="parte scavo" d="M120 330L134 366H466L480 330"/>
+
+            <g class="escavatore">
+              <g transform="translate(530 330) scale(1.35) translate(-530 -330)">
+                <rect x="500" y="316" width="62" height="14" rx="7"/>
+                <path d="M508 316V298H550V316M530 298V280H550V298"/>
+                <g class="braccio">
+                  <path d="M514 302L484 258L458 300"/>
+                  <path class="benna" d="M458 300l-12 4l4 14l12-6z"/>
+                </g>
+              </g>
             </g>
 
-            <g class="esecutivo">
-              <path pathLength="1" d="M40,400 H103 M117,400 H283 M297,400 H443 M457,400 H500"/>
-              <path pathLength="1" d="M83,412 h54 v22 h-54 z M263,412 h54 v22 h-54 z M423,412 h54 v22 h-54 z"/>
-              <path class="pilastri-sotto" pathLength="1" d="M103,412 V308 M117,412 V308 M283,412 V308 M297,412 V308 M443,412 V308 M457,412 V308"/>
-              <path class="trave-primo" pathLength="1" d="M103,308 H457 V290 H103 Z"/>
-              <path class="pilastri-sopra" pathLength="1" d="M103,290 V198 M117,290 V198 M283,290 V198 M297,290 V198 M443,290 V198 M457,290 V198"/>
-              <path class="trave-tetto" pathLength="1" d="M103,198 H457 V180 H103 Z"/>
+            <path class="parte ferri" d="M140 359H450M150 359v-12M300 359v-12M440 359v-12"/>
+            <rect class="parte cls getto" x="134" y="346" width="332" height="20"/>
+
+            <g class="parte rinterro">
+              <rect class="cls" x="140" y="325" width="310" height="8"/>
+              <path d="M120 330H140M450 330H480"/>
+            </g>
+            <g class="parte cls pilastri-terra">
+              <rect x="145" y="235" width="10" height="90"/>
+              <rect x="295" y="235" width="10" height="90"/>
+              <rect x="435" y="235" width="10" height="90"/>
+            </g>
+            <rect class="parte cls solaio" x="140" y="225" width="310" height="10"/>
+            <g class="parte cls pilastri-primo">
+              <rect x="145" y="135" width="10" height="90"/>
+              <rect x="295" y="135" width="10" height="90"/>
+            </g>
+            <rect class="parte cls cordolo" x="140" y="125" width="170" height="10"/>
+
+            <g class="parte muri muri-terra">
+              <path fill-rule="evenodd" d="M155 235H295V325H155ZM172 262H200V325H172ZM222 258H280V298H222Z"/>
+              <path fill-rule="evenodd" d="M305 235H435V325H305ZM318 250H422V325H318Z"/>
+            </g>
+            <path class="parte muri muri-primo" fill-rule="evenodd" d="M155 135H295V225H155ZM178 155H272V200H178Z"/>
+
+            <path class="parte muri timpano" d="M145 125H310V107Z"/>
+            <path class="parte tetto" d="M124 119L328 97V105L124 127Z"/>
+
+            <g class="parte intonaco">
+              <path fill-rule="evenodd" d="M155 235H295V325H155ZM172 262H200V325H172ZM222 258H280V298H222Z"/>
+              <path fill-rule="evenodd" d="M305 235H435V325H305ZM318 250H422V325H318Z"/>
+              <path class="chiaro" fill-rule="evenodd" d="M155 135H295V225H155ZM178 155H272V200H178Z"/>
+              <path class="chiaro" d="M145 125H310V107Z"/>
+            </g>
+            <g class="parte infissi">
+              <rect class="porta" x="172" y="262" width="28" height="63"/>
+              <rect class="vetro" x="222" y="258" width="58" height="40"/>
+              <rect class="vetro" x="318" y="250" width="104" height="75"/>
+              <rect class="vetro" x="178" y="155" width="94" height="45"/>
+              <path d="M251 258V298M370 250V325M225 155V200"/>
+            </g>
+            <g class="parte parapetto">
+              <rect class="vetro" x="312" y="203" width="134" height="22"/>
+              <path d="M310 203H448"/>
+            </g>
+            <g class="parte giardino">
+              <path class="prato" d="M60 330H140M450 330H580"/>
+              <path d="M520 330V296"/>
+              <circle class="chioma" cx="520" cy="278" r="24"/>
+              <circle class="chioma" cx="92" cy="318" r="12"/>
             </g>
 
-            <g class="quote">
-              <path d="M110,474 H450 M105,479 l10,-10 M285,479 l10,-10 M445,479 l10,-10"/>
-              <path d="M464,180 H516 M464,290 H516 M504,400 H516 M508,180 V400 M503,185 l10,-10 M503,295 l10,-10 M503,405 l10,-10"/>
-              <path d="M40,180 H97 M40,290 H97"/>
-              <path class="livello" d="M62,180 l-6,-10 h12 z M62,290 l-6,-10 h12 z M62,400 l-6,-10 h12 z"/>
-              <text class="quota-testo" x="200" y="467" text-anchor="middle">5,40</text>
-              <text class="quota-testo" x="370" y="467" text-anchor="middle">4,80</text>
-              <text class="quota-testo" transform="translate(500 235) rotate(-90)" text-anchor="middle">3,30</text>
-              <text class="quota-testo" transform="translate(500 345) rotate(-90)" text-anchor="middle">3,30</text>
-              <text class="quota-testo" x="62" y="164" text-anchor="middle">+6,60</text>
-              <text class="quota-testo" x="62" y="274" text-anchor="middle">+3,30</text>
-              <text class="quota-testo" x="62" y="384" text-anchor="middle">±0,00</text>
+            <g class="passi-cantiere">
+              <path class="binario" d="M62 384H578"/>
+              <path class="passo passo-a" d="M62 384H142"/>
+              <path class="passo passo-b" d="M148 384H228"/>
+              <path class="passo passo-c" d="M234 384H314"/>
+              <path class="passo passo-d" d="M320 384H400"/>
+              <path class="passo passo-e" d="M406 384H486"/>
+              <path class="passo passo-f" d="M492 384H578"/>
             </g>
           </svg>
-          <figcaption><span class="istruzione">Trascina il telaio di lato, oppure toccalo: i piani si spostano e i pilastri si inflettono. </span>Disegno illustrativo.</figcaption>
-          <p class="comando">
-            <label for="spinta-telaio">Spinta laterale sul telaio</label>
-            <input id="spinta-telaio" type="range" min="-10" max="10" step="1" value="0">
-          </p>
+          <figcaption>Dallo scavo alla casa finita, una fase dopo l'altra. Disegno illustrativo. <button type="button" class="pausa" data-pausa="cantiere" hidden>Ferma il movimento</button></figcaption>
         </figure>
 
         <ul class="servizi">
@@ -558,7 +596,6 @@
   </footer>
 
   <script src="assets/js/travatura.js" defer></script>
-  <script src="assets/js/telaio.js" defer></script>
   <script src="assets/js/vista3d.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/effetti.js" defer></script>
