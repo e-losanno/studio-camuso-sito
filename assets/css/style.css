@@ -61,10 +61,10 @@ body {
   background-color: var(--notte);
   /* Griglia da tavola: quadretti sottili, uno ogni cinque più marcato. */
   background-image:
-    linear-gradient(var(--filo) 1px, transparent 1px),
-    linear-gradient(90deg, var(--filo) 1px, transparent 1px),
-    linear-gradient(rgba(208, 208, 204, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(208, 208, 204, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(208, 208, 204, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(208, 208, 204, 0.1) 1px, transparent 1px),
+    linear-gradient(rgba(208, 208, 204, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(208, 208, 204, 0.035) 1px, transparent 1px);
   background-size:
     calc(var(--quadretto) * 5) calc(var(--quadretto) * 5),
     calc(var(--quadretto) * 5) calc(var(--quadretto) * 5),
@@ -244,6 +244,18 @@ svg { display: block; max-width: 100%; }
 /* Finché si vede il titolo, che è il nome dello studio, nella testata basta il monogramma. */
 .js .testata:not(.con-nome) .marchio-nome { visibility: hidden; }
 
+.marchio img {
+  width: 2.8rem;
+  height: 2.8rem;
+  transition: width 0.2s, height 0.2s;
+}
+
+/* Scorrendo la testata si abbassa, e il monogramma con lei. */
+.testata.compatta .marchio img {
+  width: 2.375rem;
+  height: 2.375rem;
+}
+
 .menu {
   display: flex;
   align-items: center;
@@ -316,7 +328,8 @@ svg { display: block; max-width: 100%; }
 .bottone-pieno {
   border-color: var(--segnale);
   background: var(--segnale);
-  box-shadow: 0 14px 34px -12px rgba(121, 214, 179, 0.75);
+  /* Un'ombra appena colorata: più forte farebbe insegna al neon. */
+  box-shadow: 0 12px 28px -14px rgba(121, 214, 179, 0.22);
   color: var(--notte);
   font-weight: 600;
 }
@@ -1356,7 +1369,8 @@ html:not(.js) .comando { display: none; }
 @media (min-width: 900px) {
   .contatti-griglia {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: end;
+    /* Titolo e pulsanti a metà altezza del cartiglio. */
+    align-items: center;
   }
 }
 
