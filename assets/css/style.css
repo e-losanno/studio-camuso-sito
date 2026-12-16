@@ -308,7 +308,7 @@ svg { display: block; max-width: 100%; }
 .bottone:hover { border-color: var(--carta); }
 
 /* La freccia dell'invito dell'apertura: l'unico accento fuori dai disegni. */
-.azioni .bottone::after {
+.apertura .azioni .bottone::after {
   content: "\2197";
   color: var(--segnale);
   font-size: 1.15em;
