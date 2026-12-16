@@ -1344,17 +1344,19 @@ html:not(.js) .comando { display: none; }
 }
 
 /* Il cartiglio è la tabella in basso a destra di ogni tavola tecnica. */
+/* Pieno, nel verde dell'accento: è il punto d'arrivo della pagina. Testo e righe in grafite. */
 .cartiglio {
-  border: 1.5px solid var(--tratto);
-  background: rgba(34, 34, 34, 0.8);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--segnale);
+  background: var(--segnale);
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+  color: var(--notte);
 }
+
+.cartiglio :focus-visible { outline-color: var(--notte); }
 
 .cartiglio-logo {
   padding: clamp(1rem, 3vw, 1.75rem);
-  border-bottom: 1.5px solid var(--tratto);
+  border-bottom: 1.5px solid rgba(42, 42, 42, 0.55);
 }
 
 .cartiglio-logo img {
@@ -1367,19 +1369,19 @@ html:not(.js) .comando { display: none; }
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1px;
   margin: 0;
-  background: var(--filo-forte);
+  background: rgba(42, 42, 42, 0.55);
 }
 
 .cartiglio-campi > div {
   grid-column: span 6;
   padding: 0.6rem 0.9rem 0.8rem;
-  background: var(--notte);
+  background: var(--segnale);
 }
 
 .cartiglio-campi > .campo-stretto { grid-column: span 2; }
 
 .cartiglio-campi dt {
-  color: var(--grigio);
+  color: var(--notte);
   font-size: 0.8rem;
 }
 
@@ -1389,7 +1391,11 @@ html:not(.js) .comando { display: none; }
   font-size: 1.15rem;
 }
 
-.cartiglio-campi .segnaposto { font-size: 0.8rem; }
+.cartiglio-campi .segnaposto {
+  border-color: var(--notte);
+  color: var(--notte);
+  font-size: 0.8rem;
+}
 
 @media (min-width: 560px) {
   .cartiglio-campi > div { grid-column: span 3; }
@@ -1649,9 +1655,8 @@ html:not(.js) .comando { display: none; }
 
   .js .testata:not(.con-nome) .marchio-nome { visibility: visible; }
 
-  /* I loghi sono disegnati per il fondo scuro: in stampa si invertono mantenendo la tinta. */
-  .marchio img,
-  .cartiglio-logo img { filter: invert(1) hue-rotate(180deg); }
+  /* Il monogramma è disegnato per il fondo scuro: in stampa si inverte mantenendo la tinta. */
+  .marchio img { filter: invert(1) hue-rotate(180deg); }
 
   .apertura {
     padding-top: 1.5rem;
@@ -1680,6 +1685,17 @@ html:not(.js) .comando { display: none; }
 
   .strumento,
   .cartiglio { background: none; }
+
+  /* In stampa il cartiglio torna una tabella a righe, inchiostro su bianco. */
+  .cartiglio {
+    border-color: var(--tratto);
+    color: var(--carta);
+  }
+
+  .cartiglio-campi > div { background: #fff; }
+
+  .cartiglio-campi dt,
+  .cartiglio-campi .segnaposto { color: var(--carta); }
 
   /* Le righe del cartiglio e i tratti tra i passi sono fondi colorati: vanno stampati. */
   .cartiglio-campi,
