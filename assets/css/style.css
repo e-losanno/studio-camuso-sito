@@ -1125,39 +1125,17 @@ html:not(.js) .comando { display: none; }
   display: block;
   width: 100%;
   max-width: 24rem;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border: 1px solid var(--filo-forte);
 }
 
-.ritratto-vuoto {
-  display: grid;
-  place-items: center;
-  border-style: dashed;
+.chi-sono-testo {
+  max-width: 34rem;
+  margin-top: 1rem;
+  color: var(--tratto);
 }
-
-.percorso-titolo { margin-top: clamp(2rem, 4vw, 3rem); }
-
-.percorso {
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.percorso li {
-  display: grid;
-  gap: 0.15rem;
-  padding-block: 0.9rem;
-  border-top: 1px solid var(--filo-forte);
-}
-
-.percorso li:last-child { border-bottom: 1px solid var(--filo-forte); }
-
-.percorso li > .segnaposto { justify-self: start; }
-
-.percorso-ruolo { font-weight: 600; }
-
-.percorso-dove { color: var(--tratto); }
 
 @media (min-width: 900px) {
   .identita-griglia {
