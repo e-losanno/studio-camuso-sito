@@ -796,6 +796,9 @@ html:not(.js) .comando { display: none; }
 
   /* La spaziatura delle maiuscole lascia un vuoto dopo l'ultima lettera: si compensa davanti. */
   .accesso-nome { margin-top: 1rem; padding-left: 0.12em; }
+
+  /* Due righe di lunghezza simile, invece di una parola sola a capo. */
+  .accesso-testo { text-wrap: balance; }
 }
 
 @media (min-width: 1000px) {
