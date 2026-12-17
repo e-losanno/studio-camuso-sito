@@ -1068,6 +1068,18 @@ html:not(.js) .comando { display: none; }
   border: 1px solid var(--filo-forte);
 }
 
+/* Testo a pacchetto, su richiesta: la sillabazione evita i vuoti tra le parole nelle righe strette. */
+#chi-sono .guida,
+.chi-sono-testo {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  /* Niente spezzoni di due lettere a fine o inizio riga. */
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 3;
+  hyphenate-limit-chars: 8 3 3;
+}
+
 .chi-sono-testo {
   max-width: 34rem;
   margin-top: 1rem;
