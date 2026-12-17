@@ -532,7 +532,6 @@ section { position: relative; }
 
 .vista3d-scena.trascina { cursor: grabbing; }
 
-.vista3d-dati,
 .vista3d-coord,
 .vista3d-legenda {
   position: absolute;
@@ -541,12 +540,6 @@ section { position: relative; }
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   white-space: pre;
-}
-
-.vista3d-dati {
-  right: 0;
-  bottom: 0.5rem;
-  color: var(--carta);
 }
 
 /* Le coordinate del mirino, accanto alla terna degli assi. */
