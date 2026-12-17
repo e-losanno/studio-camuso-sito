@@ -1086,6 +1086,18 @@ html:not(.js) .comando { display: none; }
   color: var(--tratto);
 }
 
+/* Le date del percorso, in sigla come le quote dei disegni. */
+.chi-sono-dati {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--filo-forte);
+  color: var(--grigio);
+  font-family: var(--sigle);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
 @media (min-width: 900px) {
   .identita-griglia {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
