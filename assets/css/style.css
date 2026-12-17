@@ -790,9 +790,12 @@ html:not(.js) .comando { display: none; }
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "immagine" "nome" "testo";
     align-content: start;
+    /* Disegno sopra e scritte sotto, tutto sullo stesso asse. */
+    text-align: center;
   }
 
-  .accesso-nome { margin-top: 1rem; }
+  /* La spaziatura delle maiuscole lascia un vuoto dopo l'ultima lettera: si compensa davanti. */
+  .accesso-nome { margin-top: 1rem; padding-left: 0.12em; }
 }
 
 @media (min-width: 1000px) {
