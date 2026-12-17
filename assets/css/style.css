@@ -113,7 +113,15 @@ h3 {
 }
 
 /* Il titolo è il nome dello studio, preceduto dalla riga piccola che dice che cos'è. */
-h1 { font-size: clamp(2.7rem, 6.2vw, 5.4rem); }
+/* Il nome è scritto come la riga che lo precede: senza grazie, maiuscolo e spaziato. */
+h1 {
+  font-family: var(--testo);
+  font-size: clamp(2.1rem, 4.8vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 
 .occhiello {
   display: flex;
