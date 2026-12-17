@@ -241,10 +241,23 @@ svg { display: block; max-width: 100%; }
   align-items: center;
   gap: 0.7rem;
   font-family: var(--testo);
-  font-size: 1.15rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  /* Come il nome in apertura: maiuscolo e spaziato. */
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
   text-decoration: none;
+}
+
+/* Sui telefoni più stretti il nome si raccoglie, così il pulsante del menu resta sulla stessa riga. */
+@media (max-width: 22.5rem) {
+  .testata-riga { column-gap: 0.75rem; }
+  .marchio {
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
 }
 
 /* Finché si vede il titolo, che è il nome dello studio, nella testata basta il monogramma. */
