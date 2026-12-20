@@ -2087,7 +2087,21 @@ html:not(.js) .comando { display: none; }
 /* La fotografia della diagnostica sta sotto il testo, nella colonna di sinistra. */
 .lavoro-diagnostica { margin-top: 2rem; }
 
-.lavoro-diagnostica .lavoro-foto { aspect-ratio: 1086 / 680; }
+.lavoro-diagnostica .lavoro-foto { aspect-ratio: 1086 / 870; }
+
+/* Sugli schermi larghi la fotografia sta accanto all'elenco, nello spazio che le voci brevi lasciano vuoto. */
+@media (min-width: 1100px) {
+  .diagnostica-lato {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    align-items: start;
+  }
+
+  .diagnostica-lato .attivita-titolo { grid-column: 1 / -1; }
+
+  .diagnostica-lato .lavoro-diagnostica { margin-top: 0; }
+}
 
 /* ───────────── Settori di attività: il disegno ─────────────
    Una sezione al tratto con sette parti; quella del settore scelto si accende. */
