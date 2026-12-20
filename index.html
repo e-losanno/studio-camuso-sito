@@ -19,7 +19,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Studio di ingegneria Camuso Giuseppe","url":"https://www.engstud.com/","image":"https://www.engstud.com/assets/studio/anteprima.jpg","logo":"https://www.engstud.com/assets/logo/monogramma.svg","description":"Studio di ingegneria Camuso Giuseppe: progettazione e direzione dei lavori, diagnostica e monitoraggio strutturale, consulenza tecnica, sicurezza e formazione.","telephone":"+393338030046","email":"camuso@engstud.com","vatID":"02698500648","foundingDate":"2009","founder":{"@type":"Person","name":"Giuseppe Camuso","jobTitle":"Ingegnere civile"},"address":{"@type":"PostalAddress","streetAddress":"Via Alfredo Covelli (ex Via Roma), 273","postalCode":"83032","addressLocality":"Bonito","addressRegion":"AV","addressCountry":"IT"}}</script>
   <meta name="theme-color" content="#2a2a2a">
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=effe2df">
+  <link rel="stylesheet" href="assets/css/style.css?v=e6363b2">
   <script>
     /* Segnala allo stile che gli effetti possono partire; se lo script principale non arriva, li annulla. */
     (function (r) {
@@ -129,6 +129,83 @@
         </div>
       </div>
       <div class="contenitore">
+        <figure class="figura-travatura">
+          <svg class="tavola tavola-travatura" data-effetto="travatura" viewBox="56 0 1088 356" role="img" aria-label="Travatura reticolare su due appoggi, otto campi da 3 metri per 24 metri di luce, con un carico che si può spostare: le aste compresse sono in verde, quelle tese in grigio, e la travatura si inflette sotto il carico.">
+            <path class="riferimento dopo" style="--i:15" d="M100,250 H1100"/>
+
+            <g class="appoggi dopo" style="--i:13">
+              <path d="M100,250 l-16,28 h32 z"/>
+              <g class="carrello">
+                <path d="M1100,250 l-16,24 h32 z"/>
+                <circle cx="1091" cy="279" r="4.5"/>
+                <circle cx="1109" cy="279" r="4.5"/>
+              </g>
+              <path d="M70,278 h60 M1070,284 h60"/>
+              <path class="terreno" d="M78,278 l-7,9 M92,278 l-7,9 M106,278 l-7,9 M120,278 l-7,9 M1078,284 l-7,9 M1092,284 l-7,9 M1106,284 l-7,9 M1120,284 l-7,9"/>
+            </g>
+
+            <!-- Aste nell'ordine del calcolo (assets/js/travatura.js): si tracciano dagli appoggi alla mezzeria. -->
+            <g class="aste">
+              <path class="asta" style="--i:1" pathLength="1" d="M100,250 L225,250"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M225,250 L350,250"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M350,250 L475,250"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M475,250 L600,250"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M600,250 L725,250"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M725,250 L850,250"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M850,250 L975,250"/>
+              <path class="asta" style="--i:1" pathLength="1" d="M975,250 L1100,250"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M225,100 L350,100"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M350,100 L475,100"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M475,100 L600,100"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M600,100 L725,100"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M725,100 L850,100"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M850,100 L975,100"/>
+              <path class="asta" style="--i:1" pathLength="1" d="M100,250 L225,100"/>
+              <path class="asta" style="--i:1" pathLength="1" d="M1100,250 L975,100"/>
+              <path class="asta" style="--i:3" pathLength="1" d="M225,100 L225,250"/>
+              <path class="asta" style="--i:6" pathLength="1" d="M350,100 L350,250"/>
+              <path class="asta" style="--i:8" pathLength="1" d="M475,100 L475,250"/>
+              <path class="asta" style="--i:11" pathLength="1" d="M600,100 L600,250"/>
+              <path class="asta" style="--i:8" pathLength="1" d="M725,100 L725,250"/>
+              <path class="asta" style="--i:6" pathLength="1" d="M850,100 L850,250"/>
+              <path class="asta" style="--i:3" pathLength="1" d="M975,100 L975,250"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M225,100 L350,250"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M350,100 L475,250"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M475,100 L600,250"/>
+              <path class="asta" style="--i:4" pathLength="1" d="M975,100 L850,250"/>
+              <path class="asta" style="--i:7" pathLength="1" d="M850,100 L725,250"/>
+              <path class="asta" style="--i:10" pathLength="1" d="M725,100 L600,250"/>
+            </g>
+
+            <g class="nodi dopo" style="--i:14">
+              <circle cx="100" cy="250" r="4.5"/><circle cx="225" cy="250" r="4.5"/><circle cx="350" cy="250" r="4.5"/><circle cx="475" cy="250" r="4.5"/>
+              <circle cx="600" cy="250" r="4.5"/><circle cx="725" cy="250" r="4.5"/><circle cx="850" cy="250" r="4.5"/><circle cx="975" cy="250" r="4.5"/>
+              <circle cx="1100" cy="250" r="4.5"/><circle cx="225" cy="100" r="4.5"/><circle cx="350" cy="100" r="4.5"/><circle cx="475" cy="100" r="4.5"/>
+              <circle cx="600" cy="100" r="4.5"/><circle cx="725" cy="100" r="4.5"/><circle cx="850" cy="100" r="4.5"/><circle cx="975" cy="100" r="4.5"/>
+            </g>
+
+            <g class="carico dopo" style="--i:19" transform="translate(600 100)">
+              <path d="M0,-66 V-15"/>
+              <path class="punta" d="M0,-6 l-5.5,-13 h11 z"/>
+              <text class="variabile" x="0" y="-76" text-anchor="middle">P</text>
+            </g>
+
+            <g class="quote dopo" style="--i:17">
+              <path d="M100,302 V346 M1100,302 V346 M100,336 H1100 M94,342 l12,-12 M1094,342 l12,-12"/>
+              <text class="quota-testo" x="600" y="327" text-anchor="middle">8 × 3,00 = 24,00</text>
+            </g>
+          </svg>
+          <figcaption>
+            <span class="istruzione">Sposta il carico: in verde le aste compresse, in grigio quelle tese. <button type="button" class="pausa" data-pausa="travatura" hidden>Ferma il movimento</button></span>
+            <span>Modello illustrativo</span>
+          </figcaption>
+          <p class="comando">
+            <label for="posizione-carico">Posizione del carico sulla travatura</label>
+            <input id="posizione-carico" type="range" min="3" max="21" step="0.25" value="12">
+          </p>
+        </figure>
+      </div>
+      <div class="contenitore">
         <div class="schede">
         <article id="strutture" class="scheda">
           <h3>Ingegneria civile e strutturale</h3>
@@ -168,6 +245,36 @@
             <li>Indagini termografiche.</li>
             <li>Progettazione e gestione di sistemi di monitoraggio strutturale.</li>
           </ul>
+        <figure class="strumento">
+          <svg class="tavola tavola-diagnostica" data-effetto="diagnostica" viewBox="24 4 592 376" role="img" aria-label="Scansione di una trave in calcestruzzo armato: al passaggio della sonda compaiono le armature e, sotto, il segnale con un picco per ogni staffa.">
+            <!-- Trave: i ferri stanno sotto una copertura che la sonda ritira. -->
+            <rect class="trave" x="40" y="40" width="560" height="110"/>
+            <g class="ferri">
+              <path class="correnti" d="M48,54 H592 M48,136 H592"/>
+              <path d="M62,50 V140 M84,50 V140 M106,50 V140 M128,50 V140 M150,50 V140 M194,50 V140 M238,50 V140 M282,50 V140 M320,50 V140 M358,50 V140 M402,50 V140 M446,50 V140 M490,50 V140 M512,50 V140 M534,50 V140 M556,50 V140 M578,50 V140"/>
+            </g>
+            <rect class="copertura copertura-trave" x="41" y="41" width="558" height="108"/>
+            <rect class="contorno" x="40" y="40" width="560" height="110"/>
+            <path class="contorno" d="M62,150 l-12,20 h24 z M578,150 l-12,20 h24 z"/>
+
+            <!-- Segnale: un picco per ogni staffa incontrata. -->
+            <path class="traccia" d="M40,340 L53,340 C58,340 58,252 62,252 C66,252 66,340 71,340 L75,340 C80,340 80,256 84,256 C88,256 88,340 93,340 L97,340 C102,340 102,250 106,250 C110,250 110,340 115,340 L119,340 C124,340 124,254 128,254 C132,254 132,340 137,340 L141,340 C146,340 146,258 150,258 C154,258 154,340 159,340 L185,340 C190,340 190,266 194,266 C198,266 198,340 203,340 L229,340 C234,340 234,270 238,270 C242,270 242,340 247,340 L273,340 C278,340 278,268 282,268 C286,268 286,340 291,340 L311,340 C316,340 316,272 320,272 C324,272 324,340 329,340 L349,340 C354,340 354,268 358,268 C362,268 362,340 367,340 L393,340 C398,340 398,270 402,270 C406,270 406,340 411,340 L437,340 C442,340 442,266 446,266 C450,266 450,340 455,340 L481,340 C486,340 486,258 490,258 C494,258 494,340 499,340 L503,340 C508,340 508,254 512,254 C516,254 516,340 521,340 L525,340 C530,340 530,250 534,250 C538,250 538,340 543,340 L547,340 C552,340 552,256 556,256 C560,256 560,340 565,340 L569,340 C574,340 574,252 578,252 C582,252 582,340 587,340 L600,340"/>
+            <rect class="copertura copertura-traccia" x="41" y="201" width="558" height="168"/>
+            <path class="reticolo" d="M40,242.5 H600 M40,285 H600 M40,327.5 H600 M110,200 V370 M180,200 V370 M250,200 V370 M320,200 V370 M390,200 V370 M460,200 V370 M530,200 V370"/>
+            <rect class="contorno schermo" x="40" y="200" width="560" height="170"/>
+
+            <g class="sonda">
+              <path d="M40,24 V370"/>
+              <rect x="31" y="10" width="18" height="14"/>
+            </g>
+          </svg>
+          <figcaption>Scansione pacometrica di una trave. Disegno illustrativo. <button type="button" class="pausa" data-pausa="diagnostica" hidden>Ferma il movimento</button>
+            <details class="approfondimento">
+              <summary>Come si legge</summary>
+              <p>Ogni staffa dà un picco del segnale, e verso gli appoggi i picchi si infittiscono.</p>
+            </details>
+          </figcaption>
+        </figure>
         </div>
       </div>
     </section>
@@ -296,12 +403,14 @@
   <footer class="chiusura">
     <div class="contenitore">
       <p>© 2026 Studio di ingegneria Camuso Giuseppe</p>
+      <a href="privacy.html">Informativa sulla privacy</a>
       <a href="#apertura">Torna all'inizio</a>
     </div>
   </footer>
 
-  <script src="assets/js/vista3d.js?v=effe2df" defer></script>
-  <script src="assets/js/main.js?v=effe2df" defer></script>
-  <script src="assets/js/effetti.js?v=effe2df" defer></script>
+  <script src="assets/js/vista3d.js?v=e6363b2" defer></script>
+  <script src="assets/js/travatura.js?v=e6363b2" defer></script>
+  <script src="assets/js/main.js?v=e6363b2" defer></script>
+  <script src="assets/js/effetti.js?v=e6363b2" defer></script>
 </body>
 </html>

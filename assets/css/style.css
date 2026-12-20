@@ -2007,3 +2007,35 @@ html:not(.js) .comando { display: none; }
     text-transform: none;
   }
 }
+
+/* Pagina dell'informativa: solo testo, a colonna stretta, sotto la testata fissa. */
+.pagina-testo main { padding-top: var(--testata); }
+
+.informativa { max-width: 44rem; }
+
+.informativa h1 {
+  margin: 0 0 1.5rem;
+  font-family: var(--testo);
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.informativa h2 {
+  margin: 2.25rem 0 0.6rem;
+  font-size: 1.05rem;
+}
+
+.informativa p {
+  margin: 0 0 0.9rem;
+  color: var(--tratto);
+}
+
+.informativa a { color: var(--carta); }
+
+@media (max-width: 900px) {
+  .pagina-testo main { padding-top: 0; }
+  .pagina-testo .testata-riga { flex-wrap: nowrap; }
+  .pagina-testo .menu { font-size: 0.9rem; white-space: nowrap; }
+  .pagina-testo .marchio-nome { display: none; }
+}

@@ -356,7 +356,24 @@
     ctx.fillStyle = tratto(0.85);
     for (k = 0; k <= PIANI; k++) {
       var q = punto(spigolo.x, spigolo.y, k * ALTEZZA);
-      scrivi((k ? '+' : '±') + (k * ALTEZZA).toFixed(2).replace('.', ','), [q[0] + 16, q[1]], 'left');
+      /* La quota non segue l'oscillazione: sta oltre il punto più a destra che il nodo può
+         raggiungere, così il telaio non la tocca mai, ed è legata al nodo da un trattino. */
+      var corsa = AMPIEZZA * Math.abs(modo.forma[k]);
+      var fuori = Math.max(q[0], punto(spigolo.x + corsa, spigolo.y, k * ALTEZZA)[0], punto(spigolo.x - corsa, spigolo.y, k * ALTEZZA)[0]);
+      /* Alla base c'è l'impronta del pilastro: la quota le gira attorno. Sugli schermi stretti
+         la scritta non esce dal bordo. */
+      if (!k) fuori += 14;
+      var scritta = (k ? '+' : '±') + (k * ALTEZZA).toFixed(2).replace('.', ',');
+      var dove = Math.min(fuori + 24, larghezza - ctx.measureText(scritta).width - 6);
+      if (dove - fuori > 16) {
+        ctx.strokeStyle = tratto(0.4);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(fuori + 9, q[1]);
+        ctx.lineTo(dove - 5, q[1]);
+        ctx.stroke();
+      }
+      scrivi(scritta, [dove, q[1]], 'left');
     }
 
     terna();
