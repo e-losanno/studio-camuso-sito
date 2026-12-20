@@ -268,6 +268,12 @@
       corrente = trovato;
       capitoli.forEach(function (capitolo) { capitolo.classList.toggle('in-corso', capitolo === trovato); });
       etichetta.textContent = trovato ? trovato.textContent : '';
+      var detto = trovato && trovato.parentNode && trovato.parentNode.querySelector && trovato.parentNode.querySelector('.film-detto');
+      if (detto && document.createElement) {
+        var riga = document.createElement('span');
+        riga.textContent = detto.textContent;
+        etichetta.appendChild(riga);
+      }
       etichetta.hidden = !trovato;
     };
     filmato.addEventListener('timeupdate', segna);

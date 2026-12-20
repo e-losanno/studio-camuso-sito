@@ -1786,6 +1786,21 @@ html:not(.js) .comando { display: none; }
   text-transform: uppercase;
 }
 
+.film-capitolo span { display: none; }
+
+@media (min-width: 760px) {
+  .film-capitolo span {
+    display: inline;
+    margin-left: 1rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--segnale);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+
 .film-capitolo[hidden],
 .film-capitolo:empty { display: none; }
 
@@ -1800,7 +1815,7 @@ html:not(.js) .comando { display: none; }
 
 .film-capitoli a {
   display: block;
-  padding-block: 0.8rem;
+  padding-block: 0.8rem 0.3rem;
   border-top: 2px solid var(--filo-forte);
   color: var(--tratto);
   text-decoration: none;
@@ -1811,6 +1826,14 @@ html:not(.js) .comando { display: none; }
 .film-capitoli a.in-corso {
   border-top-color: var(--segnale);
   color: var(--carta);
+}
+
+.film-detto {
+  display: block;
+  padding-bottom: 1rem;
+  color: var(--grigio);
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
 .film .filmati-nota { color: var(--grigio); }
