@@ -1910,6 +1910,8 @@ html:not(.js) .comando { display: none; }
 
 @media (max-width: 759px) {
   .js .chi-siamo-colonne:not(.aperto) p:nth-child(n+2) { display: none; }
+  .js .lavori-sequenza:not(.aperto) .lavoro:nth-child(n+4) { display: none; }
+  .lavori .leggi-tutto { margin-top: 1.5rem; }
 
   .js .leggi-tutto:not([hidden]) {
     display: inline-flex;
@@ -1925,10 +1927,13 @@ html:not(.js) .comando { display: none; }
     text-underline-offset: 0.25em;
     cursor: pointer;
   }
+
+  .js .su-carta .leggi-tutto:not([hidden]) { color: var(--segnale-carta); }
 }
 
 @media print {
   .leggi-tutto { display: none !important; }
+  .lavori-sequenza .lavoro { display: block !important; }
   .chi-siamo-colonne p { display: block !important; }
 }
 

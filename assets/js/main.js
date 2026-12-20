@@ -419,17 +419,19 @@
     sezioni.forEach(function (sezione) { lettore.observe(sezione); });
   }
 
-  /* ── Chi siamo: sul telefono il seguito del testo si apre con un tasto ── */
-  var leggiTutto = document.querySelector('.leggi-tutto');
-  var seguito = document.querySelector('.chi-siamo-colonne');
-  if (leggiTutto && seguito) {
-    leggiTutto.hidden = false;
-    leggiTutto.addEventListener('click', function () {
+  /* ── Chi siamo e cantieri: sul telefono il seguito si apre con un tasto ── */
+  Array.prototype.forEach.call(document.querySelectorAll('.leggi-tutto'), function (tasto) {
+    var seguito = document.getElementById(tasto.getAttribute('aria-controls'));
+    if (!seguito) return;
+    var apri = tasto.getAttribute('data-apri') || 'Leggi di più';
+    var chiudi = tasto.getAttribute('data-chiudi') || 'Mostra meno';
+    tasto.hidden = false;
+    tasto.addEventListener('click', function () {
       var aperto = seguito.classList.toggle('aperto');
-      leggiTutto.setAttribute('aria-expanded', aperto ? 'true' : 'false');
-      leggiTutto.textContent = aperto ? 'Mostra meno' : 'Leggi di più';
+      tasto.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+      tasto.textContent = aperto ? chiudi : apri;
     });
-  }
+  });
 
   /* ── Menu: le tendine si aprono anche con il tasto, per chi usa tastiera o dito ── */
   Array.prototype.forEach.call(document.querySelectorAll('.menu-freccia'), function (freccia) {
