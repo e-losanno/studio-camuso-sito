@@ -1706,9 +1706,7 @@ html:not(.js) .comando { display: none; }
   color: var(--tratto);
 }
 
-/* ───────────── Progettazione: la travatura e i quattro settori ───────────── */
-
-#progettazione .figura-travatura { margin-top: clamp(3rem, 7vw, 5rem); }
+/* ───────────── Progettazione: i quattro settori ───────────── */
 
 .schede {
   display: grid;
@@ -1784,7 +1782,10 @@ html:not(.js) .comando { display: none; }
 
 /* ───────────── Diagnostica e Sicurezza: niente vuoti accanto agli elenchi ───────────── */
 
-.area-griglia > .nota { margin-top: 0.5rem; }
+.area-griglia > .nota {
+  max-width: 44rem;
+  margin-top: 0.5rem;
+}
 
 @media (min-width: 700px) {
   .area-elenco-sotto .attivita {
@@ -1798,23 +1799,7 @@ html:not(.js) .comando { display: none; }
 }
 
 @media (min-width: 900px) {
-  /* Diagnostica: a sinistra testo, elenco e certificazioni; a destra il filmato e, sotto, la scansione. */
-  .area-affiancata .area-griglia { grid-template-rows: auto auto 1fr; }
-
-  .area-affiancata .area-figura {
-    position: relative;
-    top: auto;
-    grid-row: 1;
-  }
-
-  .area-affiancata .area-griglia > .nota { grid-column: 1; }
-
-  .area-affiancata .strumento {
-    grid-column: 2;
-    grid-row: 2 / span 2;
-  }
-
-  /* Sicurezza: testo e filmato sulla prima riga, l'elenco sotto su due colonne. */
+  /* Diagnostica e Sicurezza: testo e filmato sulla prima riga, l'elenco sotto su due colonne. */
   .area-elenco-sotto .area-griglia { grid-template-rows: auto auto; }
 
   .area-elenco-sotto .area-figura {
@@ -1823,5 +1808,6 @@ html:not(.js) .comando { display: none; }
     grid-row: 1;
   }
 
-  .area-elenco-sotto .area-griglia > .area-elenco { grid-column: 1 / -1; }
+  .area-elenco-sotto .area-griglia > .area-elenco,
+  .area-elenco-sotto .area-griglia > .nota { grid-column: 1 / -1; }
 }
