@@ -1143,31 +1143,21 @@ html:not(.js) .comando { display: none; }
   }
 }
 
-/* Sequenza di cantiere: tre colonne, la prima fotografia ne prende due su due righe. */
+/* Sequenza di cantiere: tre colonne. La prima fotografia ne prende due su due righe;
+   nell'ultima riga la sala finita, larga il doppio. Il tutto un po' più stretto della pagina. */
 @media (min-width: 760px) {
-  .lavori-elenco.lavori-sequenza:has(img.lavoro-foto) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-  /* Quattro fotografie in fila; sotto, larga il doppio, la sala finita. */
-  .lavori-elenco.lavori-sequenza:has(img.lavoro-foto) .lavoro:first-child {
-    display: block;
-    grid-row: auto;
+  .lavori-elenco.lavori-sequenza:has(img.lavoro-foto) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 62rem;
   }
 
-  .lavori-elenco.lavori-sequenza:has(img.lavoro-foto) .lavoro:first-child .lavoro-foto {
-    height: auto;
-    aspect-ratio: 4 / 3;
-  }
+  .lavori-sequenza .lavoro:first-child { grid-column: span 2; }
 
+  /* Larga due colonne e alta come la fotografia accanto. */
   .lavori-sequenza .lavoro:last-of-type { grid-column: span 2; }
-  .lavori-sequenza .lavoro:last-of-type .lavoro-foto { aspect-ratio: 2000 / 858; }
+  .lavori-sequenza .lavoro:last-of-type .lavoro-foto { aspect-ratio: 2.8 / 1; }
 
-  /* L'invito al contatto sta accanto all'opera finita. */
-  .lavori-sequenza .lavori-invito {
-    grid-column: span 2;
-    align-self: center;
-    margin: 0;
-    font-size: 1.1rem;
-  }
+  .lavori-sequenza .lavori-invito { grid-column: 1 / -1; margin: 0; }
 }
 
 @media (max-width: 759px) {
