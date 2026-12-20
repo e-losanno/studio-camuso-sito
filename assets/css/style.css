@@ -1147,7 +1147,7 @@ html:not(.js) .comando { display: none; }
 @media (min-width: 760px) {
   .lavori-elenco.lavori-sequenza:has(img.lavoro-foto) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-  /* Quattro fotografie in fila, com'è stata costruita; l'opera finita chiude la sequenza a tutta larghezza. */
+  /* Quattro fotografie in fila; sotto, larga il doppio, la sala finita. */
   .lavori-elenco.lavori-sequenza:has(img.lavoro-foto) .lavoro:first-child {
     display: block;
     grid-row: auto;
@@ -1158,12 +1158,22 @@ html:not(.js) .comando { display: none; }
     aspect-ratio: 4 / 3;
   }
 
-  .lavori-sequenza .lavoro:last-child { grid-column: 1 / -1; }
-  .lavori-sequenza .lavoro:last-child .lavoro-foto { aspect-ratio: 3.2 / 1; }
+  .lavori-sequenza .lavoro:last-of-type { grid-column: span 2; }
+  .lavori-sequenza .lavoro:last-of-type .lavoro-foto { aspect-ratio: 2000 / 858; }
+
+  /* L'invito al contatto sta accanto all'opera finita. */
+  .lavori-sequenza .lavori-invito {
+    grid-column: span 2;
+    align-self: center;
+    margin: 0;
+    font-size: 1.1rem;
+  }
 }
 
 @media (max-width: 759px) {
-  .lavori-sequenza .lavoro:last-child .lavoro-foto { aspect-ratio: 2000 / 858; }
+  .lavori-sequenza .lavoro:last-of-type .lavoro-foto { aspect-ratio: 2000 / 858; }
+  .lavori-sequenza .leggi-tutto { margin: 0; }
+  .lavori-sequenza .lavori-invito { margin-top: 0; }
 }
 
 /* Con lo script ogni fotografia sta in una cornice (effetti.js): è un collegamento
@@ -1923,7 +1933,7 @@ html:not(.js) .comando { display: none; }
 
 @media (max-width: 759px) {
   .js .chi-siamo-colonne:not(.aperto) p:nth-child(n+2) { display: none; }
-  .js .lavori-sequenza:not(.aperto) .lavoro:nth-child(n+2):not(:last-child) { display: none; }
+  .js .lavori-sequenza:not(.aperto) .lavoro:nth-child(n+2):not(:last-of-type) { display: none; }
   /* Elenchi lunghi: quattro voci in vista, le altre dietro il tasto. */
   .js .attivita-corta:not(.aperto) li:nth-child(n+5) { display: none; }
   .attivita + .leggi-tutto { margin-top: 0.75rem; margin-bottom: 0; }
