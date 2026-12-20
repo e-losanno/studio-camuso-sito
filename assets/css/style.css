@@ -1861,3 +1861,12 @@ html:not(.js) .comando { display: none; }
 @media (min-width: 900px) {
   .film-capitoli { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+/* Sul telefono le righe sono strette e il pacchetto apre buchi tra le parole: lì il testo torna a bandiera. */
+@media (max-width: 759px) {
+  .chi-siamo-colonne {
+    text-align: left;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
+}
