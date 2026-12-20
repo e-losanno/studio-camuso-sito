@@ -462,16 +462,25 @@
      Ogni sezione ha un margine alto in cima; lo si toglie dal punto di arrivo, lasciando solo un respiro. */
   var allineaArrivi = function () {
     var respiro = window.innerWidth < 760 ? 28 : 44;
+    var testata = document.querySelector('header');
+    var disponibile = window.innerHeight - (testata ? testata.getBoundingClientRect().bottom : 0);
     Array.prototype.forEach.call(document.querySelectorAll('main > section[id]'), function (sezione) {
       if (sezione.id === 'apertura') return;
       var cima = sezione.getBoundingClientRect().top;
       var vuoto = Infinity;
+      var fondo = 0;
       Array.prototype.forEach.call(sezione.querySelectorAll('h2, h3, p, ul, dl, figure, svg, img'), function (pezzo) {
         var r = pezzo.getBoundingClientRect();
-        if (r.height > 0) vuoto = Math.min(vuoto, r.top - cima);
+        if (r.height > 0) {
+          vuoto = Math.min(vuoto, r.top - cima);
+          fondo = Math.max(fondo, r.bottom - cima);
+        }
       });
       if (vuoto === Infinity) vuoto = 0;
-      sezione.style.scrollMarginTop = (vuoto > respiro ? respiro - vuoto : 0) + 'px';
+      /* Se il contenuto entra per intero nella finestra lo si porta al centro; altrimenti si arriva al titolo. */
+      var contenuto = fondo - vuoto;
+      var margine = contenuto + 2 * respiro <= disponibile ? (disponibile - contenuto) / 2 : respiro;
+      sezione.style.scrollMarginTop = Math.round(margine - vuoto) + 'px';
     });
   };
   allineaArrivi();
