@@ -2108,7 +2108,7 @@ html:not(.js) .comando { display: none; }
 
 /* ───────────── Settori di attività: il disegno ─────────────
    Una sezione al tratto con sette parti; quella del settore scelto si accende. */
-.settori-disegno { max-width: 62rem; margin: 0.5rem auto 0; }
+.settori-disegno { max-width: 44rem; margin: 0.5rem auto 0; }
 
 #attivita { padding-block: clamp(3rem, 7vw, 5rem); }
 
