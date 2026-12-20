@@ -344,7 +344,7 @@
 
   /* ── Menu: segna la sezione che si sta leggendo ── */
   var voci = Array.prototype.slice.call(document.querySelectorAll('.menu a'));
-  var sezioni = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var sezioni = Array.prototype.slice.call(document.querySelectorAll('main section[id], main article[id]'));
   if (voci.length && sezioni.length && window.IntersectionObserver) {
     var lettore = new window.IntersectionObserver(function (osservate) {
       osservate.forEach(function (osservata) {
