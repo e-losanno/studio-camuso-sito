@@ -19,7 +19,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Studio di ingegneria Camuso Giuseppe","url":"https://www.engstud.com/","image":"https://www.engstud.com/assets/studio/anteprima.jpg","logo":"https://www.engstud.com/assets/logo/monogramma.svg","description":"Studio di ingegneria Camuso Giuseppe: progettazione e direzione dei lavori, diagnostica e monitoraggio strutturale, consulenza tecnica, sicurezza e formazione.","telephone":"+393338030046","email":"camuso@engstud.com","vatID":"02698500648","foundingDate":"2009","founder":{"@type":"Person","name":"Giuseppe Camuso","jobTitle":"Ingegnere civile"},"address":{"@type":"PostalAddress","streetAddress":"Via Roma - Alfredo Covelli, 273","postalCode":"83032","addressLocality":"Bonito","addressRegion":"AV","addressCountry":"IT"}}</script>
   <meta name="theme-color" content="#2a2a2a">
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=c746710">
+  <link rel="stylesheet" href="assets/css/style.css?v=45a38d6">
   <script>
     /* Segnala allo stile che gli effetti possono partire; se lo script principale non arriva, li annulla. */
     (function (r) {
@@ -129,20 +129,6 @@
           </ul>
         </div>
       </div>
-    </section>
-
-    <!-- Strutture -->
-    <section id="strutture" class="area su-carta settore">
-      <div class="contenitore area-griglia">
-        <div class="area-testa">
-          <h2>Ingegneria civile e strutturale</h2>
-          <p class="guida">Progettazione di nuove costruzioni, ristrutturazioni, interventi di consolidamento, miglioramento e adeguamento sismico.</p>
-        </div>
-        <figure class="area-figura">
-          <video class="filmato" style="max-width:100%;height:auto" src="assets/video/strutture.mp4" poster="assets/video/strutture.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Filmato accelerato di un cantiere: lo scavo con l'escavatore, i ferri e il getto delle fondazioni, il telaio in calcestruzzo, i muri in laterizio e il tetto, fino alla casa finita."></video>
-          <figcaption>Video illustrativo, generato al computer.</figcaption>
-        </figure>
-      </div>
       <div class="contenitore">
         <figure class="figura-travatura">
           <svg class="tavola tavola-travatura" data-effetto="travatura" viewBox="56 0 1088 356" role="img" aria-label="Travatura reticolare su due appoggi, otto campi da 3 metri per 24 metri di luce, con un carico che si può spostare: le aste compresse sono in verde, quelle tese in grigio, e la travatura si inflette sotto il carico.">
@@ -220,48 +206,47 @@
           </p>
         </figure>
       </div>
-    </section>
-
-    <!-- Architettura -->
-    <section id="architettura" class="area su-carta settore">
-      <div class="contenitore settore-largo">
-        <figure class="settore-figura">
-          <video class="filmato filmato-largo" style="max-width:100%;height:auto" src="assets/video/architettura.mp4" poster="assets/video/architettura.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Una casa contemporanea di due piani in una strada di paese: la facciata nel sole del pomeriggio, l'ingresso, poi le finestre che si accendono all'imbrunire."></video>
-          <figcaption>Video illustrativo, generato al computer.</figcaption>
-        </figure>
-        <h2>Progettazione architettonica ed edilizia</h2>
-        <p class="guida">Progettazione e riqualificazione di edifici residenziali, commerciali, produttivi e opere pubbliche.</p>
-      </div>
-    </section>
-
-    <!-- Energia -->
-    <section id="energia" class="area su-carta settore area-inversa">
-      <div class="contenitore area-griglia">
-        <div class="area-testa">
-          <h2>Efficienza energetica e impiantistica</h2>
+      <div class="contenitore">
+        <div class="schede">
+        <article id="strutture" class="scheda">
+          <figure class="settore-figura">
+            <video class="filmato" style="max-width:100%;height:auto" src="assets/video/strutture.mp4" poster="assets/video/strutture.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Filmato accelerato di un cantiere: lo scavo con l'escavatore, i ferri e il getto delle fondazioni, il telaio in calcestruzzo, i muri in laterizio e il tetto, fino alla casa finita."></video>
+            <button type="button" class="filmato-comando" aria-label="Ferma il filmato" hidden></button>
+          </figure>
+          <h3>Ingegneria civile e strutturale</h3>
+          <p class="guida">Progettazione di nuove costruzioni, ristrutturazioni, interventi di consolidamento, miglioramento e adeguamento sismico.</p>
+        </article>
+        <article id="architettura" class="scheda">
+          <figure class="settore-figura">
+            <video class="filmato" style="max-width:100%;height:auto" src="assets/video/architettura.mp4" poster="assets/video/architettura.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Una casa contemporanea di due piani in una strada di paese: la facciata nel sole del pomeriggio, l'ingresso, poi le finestre che si accendono all'imbrunire."></video>
+            <button type="button" class="filmato-comando" aria-label="Ferma il filmato" hidden></button>
+          </figure>
+          <h3>Progettazione architettonica ed edilizia</h3>
+          <p class="guida">Progettazione e riqualificazione di edifici residenziali, commerciali, produttivi e opere pubbliche.</p>
+        </article>
+        <article id="energia" class="scheda">
+          <figure class="settore-figura">
+            <video class="filmato" style="max-width:100%;height:auto" src="assets/video/energia.mp4" poster="assets/video/energia.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Una casa di campagna ristrutturata con i pannelli fotovoltaici sul tetto: la casa dall'alto, i pannelli da vicino, la pompa di calore accanto al muro."></video>
+            <button type="button" class="filmato-comando" aria-label="Ferma il filmato" hidden></button>
+          </figure>
+          <h3>Efficienza energetica e impiantistica</h3>
           <p class="guida">Progettazione energetica, riqualificazione degli edifici, efficientamento degli impianti e integrazione di sistemi da fonti rinnovabili.</p>
+        </article>
+        <article id="infrastrutture" class="scheda">
+          <figure class="settore-figura">
+            <video class="filmato" style="max-width:100%;height:auto" src="assets/video/infrastrutture.mp4" poster="assets/video/infrastrutture.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Un cantiere stradale in collina: la finitrice stende il nuovo asfalto, il rullo lo compatta."></video>
+            <button type="button" class="filmato-comando" aria-label="Ferma il filmato" hidden></button>
+          </figure>
+          <h3>Infrastrutture e opere pubbliche</h3>
+          <p class="guida">Progettazione, direzione lavori e contabilità di opere pubbliche, infrastrutture stradali, interventi di riqualificazione urbana e sistemazione del territorio.</p>
+        </article>
         </div>
-        <figure class="area-figura">
-          <video class="filmato" style="max-width:100%;height:auto" src="assets/video/energia.mp4" poster="assets/video/energia.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Una casa di campagna ristrutturata con i pannelli fotovoltaici sul tetto: la casa dall'alto, i pannelli da vicino, la pompa di calore accanto al muro."></video>
-          <figcaption>Video illustrativo, generato al computer.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Infrastrutture -->
-    <section id="infrastrutture" class="area su-carta settore">
-      <div class="contenitore settore-largo">
-        <figure class="settore-figura">
-          <video class="filmato filmato-largo" style="max-width:100%;height:auto" src="assets/video/infrastrutture.mp4" poster="assets/video/infrastrutture.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Un cantiere stradale in collina: la finitrice stende il nuovo asfalto, il rullo lo compatta."></video>
-          <figcaption>Video illustrativo, generato al computer.</figcaption>
-        </figure>
-        <h2>Infrastrutture e opere pubbliche</h2>
-        <p class="guida">Progettazione, direzione lavori e contabilità di opere pubbliche, infrastrutture stradali, interventi di riqualificazione urbana e sistemazione del territorio.</p>
+        <p class="filmati-nota">I filmati di questa pagina sono illustrativi, generati al computer.</p>
       </div>
     </section>
 
     <!-- ═════════════ Diagnostica ═════════════ -->
-    <section id="diagnostica" class="area area-inversa">
+    <section id="diagnostica" class="area area-inversa area-affiancata">
       <div class="contenitore area-griglia">
         <div class="area-testa">
           <h2>Diagnostica e monitoraggio strutturale</h2>
@@ -270,7 +255,7 @@
         </div>
         <figure class="area-figura">
           <video class="filmato" style="max-width:100%;height:auto" src="assets/video/diagnostica.mp4" poster="assets/video/diagnostica.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Un tecnico con casco e giubbotto ad alta visibilità ispeziona la pila di un viadotto in calcestruzzo, poi la superficie del calcestruzzo vista da vicino."></video>
-          <figcaption>Video illustrativo, generato al computer.</figcaption>
+          <button type="button" class="filmato-comando" aria-label="Ferma il filmato" hidden></button>
         </figure>
         <div class="area-elenco">
           <p class="attivita-titolo">Le attività comprendono:</p>
@@ -282,8 +267,6 @@
             <li>Progettazione e gestione di sistemi di monitoraggio strutturale.</li>
           </ul>
         </div>
-      </div>
-      <div class="contenitore diagnostica-prove">
         <p class="nota">Le attività diagnostiche sono supportate da certificazioni professionali di 2° livello, secondo le norme UNI 11931:2024 e UNI EN ISO 9712, nei metodi VT, MG, SC e TT, rilasciate da organismi accreditati Accredia.</p>
         <figure class="strumento">
           <svg class="tavola tavola-diagnostica" data-effetto="diagnostica" viewBox="24 4 592 376" role="img" aria-label="Scansione di una trave in calcestruzzo armato: al passaggio della sonda compaiono le armature e, sotto, il segnale con un picco per ogni staffa.">
@@ -341,13 +324,13 @@
       <div class="contenitore">
         <figure class="settore-figura">
           <video class="filmato filmato-largo" style="max-width:100%;height:auto" src="assets/video/consulenza.mp4" poster="assets/video/consulenza.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Un ingegnere in una stanza vuota di un vecchio edificio misura una lesione nel muro e prende appunti."></video>
-          <figcaption>Video illustrativo, generato al computer.</figcaption>
+          <button type="button" class="filmato-comando" aria-label="Ferma il filmato" hidden></button>
         </figure>
       </div>
     </section>
 
     <!-- ═════════════ Sicurezza ═════════════ -->
-    <section id="sicurezza" class="area">
+    <section id="sicurezza" class="area area-inversa area-elenco-sotto">
       <div class="contenitore area-griglia">
         <div class="area-testa">
           <h2>Sicurezza e formazione</h2>
@@ -356,7 +339,7 @@
         </div>
         <figure class="area-figura">
           <video class="filmato" style="max-width:100%;height:auto" src="assets/video/sicurezza.mp4" poster="assets/video/sicurezza.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Un cantiere di ristrutturazione con il ponteggio: la coordinatrice controlla il ponteggio dal basso, due operai con casco e imbracatura lavorano dietro i parapetti."></video>
-          <figcaption>Video illustrativo, generato al computer.</figcaption>
+          <button type="button" class="filmato-comando" aria-label="Ferma il filmato" hidden></button>
         </figure>
         <div class="area-elenco">
           <p class="attivita-titolo">I servizi comprendono:</p>
@@ -437,9 +420,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/travatura.js?v=c746710" defer></script>
-  <script src="assets/js/vista3d.js?v=c746710" defer></script>
-  <script src="assets/js/main.js?v=c746710" defer></script>
-  <script src="assets/js/effetti.js?v=c746710" defer></script>
+  <script src="assets/js/travatura.js?v=45a38d6" defer></script>
+  <script src="assets/js/vista3d.js?v=45a38d6" defer></script>
+  <script src="assets/js/main.js?v=45a38d6" defer></script>
+  <script src="assets/js/effetti.js?v=45a38d6" defer></script>
 </body>
 </html>

@@ -808,8 +808,7 @@ html:not(.js) .comando { display: none; }
   margin: 0;
 }
 
-.area-figura > figcaption,
-.settore-figura > figcaption {
+.area-figura > figcaption {
   margin-top: 0.85rem;
   color: var(--grigio);
   font-size: 0.92rem;
@@ -1452,7 +1451,8 @@ html:not(.js) .comando { display: none; }
   .salta,
   .istruzione,
   .comando,
-  .pausa { display: none !important; }
+  .pausa,
+  .filmato-comando { display: none !important; }
 
   .js .testata:not(.con-nome) .marchio-nome { visibility: visible; }
 
@@ -1625,24 +1625,35 @@ html:not(.js) .comando { display: none; }
   }
 }
 
+/* Su schermo largo la frase di chiusura scende sotto il titolo, nella colonna di sinistra:
+   resta l'ultima cosa che si legge nel codice, ma riempie il margine come una nota. */
 @media (min-width: 900px) {
   .chi-siamo {
     grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
     align-items: start;
   }
+
+  .chi-siamo-testo { display: contents; }
+
+  .chi-siamo > h2 { grid-column: 1; grid-row: 1; }
+
+  .chi-siamo-testo .guida { grid-column: 2; grid-row: 1; }
+
+  .chi-siamo-colonne {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .chi-siamo-chiusa {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0;
+    border-top-color: var(--segnale);
+  }
 }
 
-/* ───────────── Settori: le sezioni ─────────────
-   Stessa grammatica, forme diverse: chi ha un elenco tiene il filmato di fianco,
-   chi ha una riga sola lo mostra largo, con il testo sotto. */
-
-/* I quattro settori della progettazione seguono la sua introduzione, più vicini tra loro. */
-#progettazione { padding-bottom: clamp(3rem, 7vw, 5.5rem); }
-
-.settore {
-  padding-block: clamp(3rem, 7vw, 5.5rem);
-  border-top-color: var(--filo-carta-forte);
-}
+/* ───────────── Settori: testi ed elenchi ───────────── */
 
 .area-seguito {
   max-width: 34rem;
@@ -1672,14 +1683,10 @@ html:not(.js) .comando { display: none; }
 
 .su-carta .attivita li { border-color: var(--filo-carta-forte); }
 
-.settore-figura { margin: 0; }
-
-.settore-largo {
-  display: grid;
-  gap: 1.25rem clamp(2rem, 6vw, 6rem);
+.settore-figura {
+  position: relative;
+  margin: 0;
 }
-
-.settore-largo > .guida { margin-top: 0; }
 
 .consulenza-griglia + .contenitore > .settore-figura { margin-top: clamp(2.5rem, 6vw, 4rem); }
 
@@ -1691,22 +1698,6 @@ html:not(.js) .comando { display: none; }
   }
 }
 
-@media (min-width: 900px) {
-  .settore-largo { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-
-  .settore-largo > .settore-figura {
-    grid-column: 1 / -1;
-    margin-bottom: 1.25rem;
-  }
-}
-
-/* Diagnostica: la nota sulle certificazioni accanto alla scansione della trave. */
-.diagnostica-prove {
-  display: grid;
-  gap: 2rem clamp(2rem, 6vw, 6rem);
-  margin-top: clamp(3rem, 7vw, 5rem);
-}
-
 .nota {
   max-width: 30rem;
   margin: 0;
@@ -1715,9 +1706,122 @@ html:not(.js) .comando { display: none; }
   color: var(--tratto);
 }
 
-@media (min-width: 900px) {
-  .diagnostica-prove {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
+/* ───────────── Progettazione: la travatura e i quattro settori ───────────── */
+
+#progettazione .figura-travatura { margin-top: clamp(3rem, 7vw, 5rem); }
+
+.schede {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.5rem) clamp(2rem, 4vw, 3.5rem);
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.scheda h3 {
+  margin-top: 1.4rem;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.scheda .guida {
+  margin-top: 0.6rem;
+  color: var(--inchiostro);
+  font-size: 1rem;
+}
+
+.filmati-nota {
+  margin: clamp(2rem, 4vw, 2.75rem) 0 0;
+  color: var(--inchiostro);
+  font-size: 0.92rem;
+}
+
+@media (min-width: 700px) {
+  .schede { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ───────────── Filmati: un solo comando, piccolo, al posto della barra del lettore ───────────── */
+
+.filmato-comando {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgba(237, 237, 234, 0.45);
+  background: rgba(34, 34, 34, 0.72);
+  color: var(--carta);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.filmato-comando[hidden] { display: none; }
+
+.filmato-comando:hover {
+  border-color: var(--carta);
+  background: rgba(34, 34, 34, 0.92);
+}
+
+/* Due barre mentre gira, un triangolo quando è fermo. */
+.filmato-comando::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.85rem;
+  border-inline: 0.22rem solid currentColor;
+}
+
+.filmato-comando.fermo::before {
+  width: 0;
+  height: 0;
+  margin-left: 0.2rem;
+  border-block: 0.45rem solid transparent;
+  border-left: 0.75rem solid currentColor;
+  border-right: 0;
+}
+
+/* ───────────── Diagnostica e Sicurezza: niente vuoti accanto agli elenchi ───────────── */
+
+.area-griglia > .nota { margin-top: 0.5rem; }
+
+@media (min-width: 700px) {
+  .area-elenco-sotto .attivita {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 3.5rem);
   }
+
+  /* Cinque voci su due colonne: il filo sotto la quarta continua quello sopra la quinta. */
+  .area-elenco-sotto .attivita li:nth-last-child(2) { border-bottom: 1px solid var(--filo-forte); }
+}
+
+@media (min-width: 900px) {
+  /* Diagnostica: a sinistra testo, elenco e certificazioni; a destra il filmato e, sotto, la scansione. */
+  .area-affiancata .area-griglia { grid-template-rows: auto auto 1fr; }
+
+  .area-affiancata .area-figura {
+    position: relative;
+    top: auto;
+    grid-row: 1;
+  }
+
+  .area-affiancata .area-griglia > .nota { grid-column: 1; }
+
+  .area-affiancata .strumento {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+
+  /* Sicurezza: testo e filmato sulla prima riga, l'elenco sotto su due colonne. */
+  .area-elenco-sotto .area-griglia { grid-template-rows: auto auto; }
+
+  .area-elenco-sotto .area-figura {
+    position: relative;
+    top: auto;
+    grid-row: 1;
+  }
+
+  .area-elenco-sotto .area-griglia > .area-elenco { grid-column: 1 / -1; }
 }

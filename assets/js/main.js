@@ -223,9 +223,31 @@
   }
 
   /* ── Filmati dei settori: ognuno gira solo mentre si vede ──
-     Parte da solo, muto, quando entra nello schermo e si ferma quando esce. Se chi guarda lo
-     ferma dai comandi, resta fermo. Con il movimento ridotto non parte: restano i comandi. */
+     Parte da solo, muto, quando entra nello schermo e si ferma quando esce. Al posto della barra
+     del lettore c'è un solo comando, che lo ferma e lo riavvia: se chi guarda lo ferma, resta
+     fermo. Con il movimento ridotto non parte da solo, e il comando lo avvia. */
   var filmati = Array.prototype.slice.call(document.querySelectorAll('video.filmato'));
+  filmati.forEach(function (filmato) {
+    var comando = filmato.play && filmato.parentNode && filmato.parentNode.querySelector('.filmato-comando');
+    if (!comando) return;
+    var aggiorna = function () {
+      comando.classList.toggle('fermo', filmato.paused);
+      comando.setAttribute('aria-label', filmato.paused ? 'Avvia il filmato' : 'Ferma il filmato');
+    };
+    filmato.removeAttribute('controls');
+    comando.hidden = false;
+    comando.addEventListener('click', function () {
+      if (filmato.paused) {
+        var avvio = filmato.play();
+        if (avvio && avvio.catch) avvio.catch(function () { /* il browser non lo lascia partire */ });
+      } else {
+        filmato.pause();
+      }
+    });
+    filmato.addEventListener('play', aggiorna);
+    filmato.addEventListener('pause', aggiorna);
+    aggiorna();
+  });
   if (filmati.length && window.IntersectionObserver && !movimentoRidotto) {
     (function () {
       var guardiano = new window.IntersectionObserver(function (voci) {
