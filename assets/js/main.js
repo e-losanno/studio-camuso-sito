@@ -442,12 +442,17 @@
       evento.stopPropagation();
       apri(!gruppo.classList.contains('aperta'));
     });
+    gruppo.addEventListener('mouseleave', function () { gruppo.classList.remove('chiusa'); });
     gruppo.addEventListener('keydown', function (evento) { if (evento.key === 'Escape') { apri(false); freccia.focus(); } });
     gruppo.addEventListener('focusout', function (evento) {
       if (!evento.relatedTarget || !gruppo.contains(evento.relatedTarget)) apri(false);
     });
     Array.prototype.forEach.call(gruppo.querySelectorAll('a'), function (voce) {
-      voce.addEventListener('click', function () { apri(false); });
+      voce.addEventListener('click', function () {
+        apri(false);
+        gruppo.classList.add('chiusa');
+        if (voce.blur) voce.blur();
+      });
     });
   });
 

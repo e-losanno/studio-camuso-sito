@@ -1986,9 +1986,31 @@ html:not(.js) .comando { display: none; }
 
 #attivita h2 { margin-bottom: 1rem; }
 
+/* Il filmato resta centrato e misurato sull'altezza dello schermo; titolo e capitoli
+   prendono tutta la larghezza del contenuto, così i sette nomi hanno spazio. */
+.film-figura { position: relative; }
+
+.film-figura .filmati-nota {
+  margin: 0.5rem 0 0;
+  color: var(--grigio);
+  font-size: 0.75rem;
+}
+
 @media (min-width: 760px) {
-  #attivita .contenitore {
-    width: min(100% - 2 * var(--margine), 78rem, max(36rem, (100svh - var(--testata) - 22.5rem) * 2));
+  #attivita .film-figura {
+    width: min(100%, max(34rem, (100svh - var(--testata) - 19rem) * 2));
+    margin-inline: auto;
+  }
+
+  /* L'avvertenza sta in verticale lungo il fianco del filmato, fuori dall'immagine. */
+  .film-figura .filmati-nota {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 0.6rem);
+    margin: 0;
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
   }
 }
 
@@ -1997,6 +2019,9 @@ html:not(.js) .comando { display: none; }
   .film-detto { font-size: 0.8rem; }
   .schede { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Dopo un clic la tendina si chiude, anche se il puntatore è ancora sopra. */
+.menu-gruppo.chiusa:hover .menu-tendina { display: none; }
 
 /* Sul telefono i capitoli restano solo nomi; la riga in parole semplici accompagna il filmato. */
 @media (max-width: 759px) {
@@ -2015,6 +2040,10 @@ html:not(.js) .comando { display: none; }
   }
   /* Il comando esce dal filmato e si mette accanto alla riga, così non copre né l'uno né l'altra. */
   .film-figura .filmato-comando { left: 0; bottom: 0.6rem; }
+  /* L'avvertenza sta subito sotto il filmato, a destra; la riga del capitolo e il comando dopo. */
+  .film-figura { display: flex; flex-direction: column; }
+  .film-figura .filmati-nota { order: 1; margin-top: 0.3rem; text-align: right; }
+  .film-figura .film-capitolo { order: 2; margin-top: 0.3rem; }
   .js .film-figura .film-capitolo[hidden] { display: block; visibility: hidden; }
   .film-figura .film-capitolo span {
     display: block;
