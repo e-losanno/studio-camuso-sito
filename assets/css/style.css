@@ -1143,6 +1143,13 @@ html:not(.js) .comando { display: none; }
   }
 }
 
+/* Sequenza di cantiere: tre colonne, la prima fotografia ne prende due su due righe. */
+@media (min-width: 760px) {
+  .lavori-elenco.lavori-sequenza:has(img.lavoro-foto) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .lavori-sequenza .lavoro:first-child { grid-column: span 2; }
+}
+
 /* Con lo script ogni fotografia sta in una cornice (effetti.js): è un collegamento
    all'immagine, e un tocco la apre grande. */
 .lavoro-quadro {
