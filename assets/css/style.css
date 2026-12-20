@@ -1453,7 +1453,8 @@ html:not(.js) .comando { display: none; }
   .istruzione,
   .comando,
   .pausa,
-  .filmato-comando { display: none !important; }
+  .filmato-comando,
+  .film-capitolo { display: none !important; }
 
   .js .testata:not(.con-nome) .marchio-nome { visibility: visible; }
 
@@ -1657,6 +1658,11 @@ html:not(.js) .comando { display: none; }
 
 /* ───────────── Progettazione: i quattro settori ───────────── */
 
+.consulenza-griglia .nota {
+  max-width: 34rem;
+  margin: 1.75rem 0 0;
+}
+
 .schede {
   display: grid;
   gap: clamp(2.5rem, 5vw, 3.5rem) clamp(2rem, 4vw, 3.5rem);
@@ -1683,8 +1689,29 @@ html:not(.js) .comando { display: none; }
   font-size: 0.92rem;
 }
 
-@media (min-width: 700px) {
-  .schede { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Le strutture hanno il loro filmato: la scheda prende tutta la riga, testo a sinistra. */
+.scheda-larga {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+}
+
+.scheda-larga h3 { margin-top: 0; }
+
+@media (min-width: 900px) {
+  .schede { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .scheda-larga {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Le schede di solo testo: un filo sopra, come le voci di un elenco. */
+.scheda:not(.scheda-larga) {
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--filo-carta-forte);
 }
 
 /* ───────────── Filmati: un solo comando, piccolo, al posto della barra del lettore ───────────── */
@@ -1729,34 +1756,69 @@ html:not(.js) .comando { display: none; }
   border-right: 0;
 }
 
-/* ───────────── Diagnostica e Sicurezza: niente vuoti accanto agli elenchi ───────────── */
+/* ───────────── Settori di attività: il filmato unico ─────────────
+   Una sola storia, dal sopralluogo alla consegna. Il nome del settore lo scrive la pagina
+   sopra il filmato, e sotto resta l'elenco dei capitoli: quello in corso si accende. */
 
-.area-griglia > .nota {
-  max-width: 44rem;
-  margin-top: 0.5rem;
+.film-figura { margin-top: clamp(1.75rem, 4vw, 2.75rem); }
+
+@media (min-width: 760px) {
+  .film-figura .filmato {
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
 }
 
-@media (min-width: 700px) {
-  .area-elenco-sotto .attivita {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(2rem, 4vw, 3.5rem);
-  }
+.film-capitolo {
+  position: absolute;
+  left: 4.1rem;
+  bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  margin: 0;
+  padding-inline: 1rem;
+  background: rgba(34, 34, 34, 0.72);
+  color: var(--carta);
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
 
-  /* Cinque voci su due colonne: il filo sotto la quarta continua quello sopra la quinta. */
-  .area-elenco-sotto .attivita li:nth-last-child(2) { border-bottom: 1px solid var(--filo-forte); }
+.film-capitolo[hidden],
+.film-capitolo:empty { display: none; }
+
+.film-capitoli {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1rem, 2vw, 2rem);
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.film-capitoli a {
+  display: block;
+  padding-block: 0.8rem;
+  border-top: 2px solid var(--filo-forte);
+  color: var(--tratto);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.film-capitoli a:hover,
+.film-capitoli a.in-corso {
+  border-top-color: var(--segnale);
+  color: var(--carta);
+}
+
+.film .filmati-nota { color: var(--grigio); }
+
+@media (min-width: 560px) {
+  .film-capitoli { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 900px) {
-  /* Diagnostica e Sicurezza: testo e filmato sulla prima riga, l'elenco sotto su due colonne. */
-  .area-elenco-sotto .area-griglia { grid-template-rows: auto auto; }
-
-  .area-elenco-sotto .area-figura {
-    position: relative;
-    top: auto;
-    grid-row: 1;
-  }
-
-  .area-elenco-sotto .area-griglia > .area-elenco,
-  .area-elenco-sotto .area-griglia > .nota { grid-column: 1 / -1; }
+  .film-capitoli { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }

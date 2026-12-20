@@ -248,6 +248,31 @@
     filmato.addEventListener('pause', aggiorna);
     aggiorna();
   });
+
+  /* ── Filmato unico: il nome del settore segue le scene ──
+     I capitoli stanno nell'elenco sotto il filmato, ognuno con i suoi secondi: quello in corso
+     si accende e il suo nome compare sopra il filmato. */
+  filmati.forEach(function (filmato) {
+    var figura = filmato.parentNode;
+    var etichetta = figura && figura.querySelector && figura.querySelector('.film-capitolo');
+    var capitoli = Array.prototype.slice.call(document.querySelectorAll('.film-capitoli a'));
+    if (!filmato.hasAttribute || !filmato.hasAttribute('data-capitoli') || !etichetta || !capitoli.length) return;
+    var corrente = null;
+    var segna = function () {
+      var t = filmato.currentTime || 0;
+      var trovato = null;
+      capitoli.forEach(function (capitolo) {
+        if (t >= Number(capitolo.getAttribute('data-da')) && t < Number(capitolo.getAttribute('data-a'))) trovato = capitolo;
+      });
+      if (trovato === corrente) return;
+      corrente = trovato;
+      capitoli.forEach(function (capitolo) { capitolo.classList.toggle('in-corso', capitolo === trovato); });
+      etichetta.textContent = trovato ? trovato.textContent : '';
+      etichetta.hidden = !trovato;
+    };
+    filmato.addEventListener('timeupdate', segna);
+    filmato.addEventListener('play', segna);
+  });
   if (filmati.length && window.IntersectionObserver && !movimentoRidotto) {
     (function () {
       var guardiano = new window.IntersectionObserver(function (voci) {
