@@ -1431,14 +1431,24 @@ html:not(.js) .comando { display: none; }
 
 .js .tavola-diagnostica .sonda { transform: translateX(0); }
 
-.js .tavola-diagnostica.in-vista .sonda { animation: scansiona 7.5s linear infinite; }
+/* La scansione passa una volta sola, poi resta ferma sul risultato. */
+.js .tavola-diagnostica.in-vista .sonda { animation: scansiona-una 4.8s linear 1 both; }
 
-.js .tavola-diagnostica.in-vista .copertura { animation: scopri 7.5s linear infinite; }
+.js .tavola-diagnostica.in-vista .copertura { animation: scopri-una 4.8s linear 1 both; }
 
-.js .tavola-diagnostica.in-vista .ferri,
-.js .tavola-diagnostica.in-vista .traccia { animation: rileva 7.5s linear infinite; }
+@keyframes scansiona-una {
+  0% { transform: translateX(0); opacity: 0; }
+  6% { opacity: 1; }
+  100% { transform: translateX(560px); opacity: 1; }
+}
 
-/* Stessi selettori di chi avvia l'animazione, più `.in-pausa`: così la pausa prevale. */
+@keyframes scopri-una {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+[data-pausa="diagnostica"] { display: none !important; }
+
 .js .tavola-diagnostica.in-vista.in-pausa .sonda,
 .js .tavola-diagnostica.in-vista.in-pausa .copertura,
 .js .tavola-diagnostica.in-vista.in-pausa .ferri,
