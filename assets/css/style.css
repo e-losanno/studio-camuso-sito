@@ -2258,3 +2258,16 @@ html:not(.js) .comando { display: none; }
   .lato-figura > figure { order: 3; }
   .lato-figura .leggi-tutto { align-self: flex-start; }
 }
+
+/* Disegno in piccolo, come una nota a margine: il tratto a sinistra, la didascalia accanto. */
+@media (min-width: 760px) {
+  .tavola-nota {
+    display: grid;
+    grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: end;
+    max-width: 30rem;
+  }
+
+  .tavola-nota figcaption { margin: 0; padding-bottom: 0.35rem; }
+}
