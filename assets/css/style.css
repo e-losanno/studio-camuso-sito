@@ -2135,3 +2135,54 @@ html:not(.js) .comando { display: none; }
   color: var(--inchiostro);
 }
 .lavori-invito a { color: inherit; text-underline-offset: 0.25em; }
+
+/* ───────────── Consulenza e Sicurezza: un disegno per sezione ───────────── */
+
+.tavola-sezione { max-width: 30rem; margin: clamp(1.75rem, 4vw, 2.5rem) 0 0; }
+
+.tavola-sezione svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--tratto);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tavola-sezione path,
+.tavola-sezione circle { vector-effect: non-scaling-stroke; }
+
+.tavola-sezione .fine { stroke-width: 1; opacity: 0.45; }
+.tavola-sezione .spessa { stroke-width: 2.5; }
+.tavola-sezione .verde { stroke: var(--segnale); }
+.tavola-sezione .origine { fill: var(--segnale); }
+.tavola-sezione .presidio { fill: var(--tratto); stroke: none; }
+.tavola-sezione .tratto-mappa { stroke-dasharray: 7 6; }
+.tavola-sezione .visuale { stroke-width: 1; stroke-dasharray: 1 5; opacity: 0.6; }
+.tavola-sezione .contesa { fill: var(--segnale); fill-opacity: 0.16; stroke: none; }
+.tavola-sezione .campito { fill: currentColor; fill-opacity: 0.07; }
+.tavola-sezione .picchetto { fill: var(--notte); }
+
+.tavola-sezione text {
+  fill: var(--tratto);
+  stroke: none;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.tavola-sezione figcaption {
+  margin-top: 0.9rem;
+  color: var(--grigio);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.su-carta .tavola-sezione svg { stroke: var(--inchiostro); color: var(--inchiostro); }
+.su-carta .tavola-sezione .verde { stroke: var(--segnale-carta); }
+.su-carta .tavola-sezione .contesa { fill: var(--segnale-carta); stroke: none; }
+.su-carta .tavola-sezione .picchetto { fill: var(--carta); }
+.su-carta .tavola-sezione text { fill: var(--inchiostro); }
+.su-carta .tavola-sezione figcaption { color: var(--inchiostro); }
