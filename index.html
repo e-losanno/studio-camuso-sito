@@ -19,7 +19,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Studio di ingegneria Camuso Giuseppe","url":"https://www.engstud.com/","image":"https://www.engstud.com/assets/studio/anteprima.jpg","logo":"https://www.engstud.com/assets/logo/monogramma.svg","description":"Studio di ingegneria Camuso Giuseppe: progettazione e direzione dei lavori, diagnostica e monitoraggio strutturale, consulenza tecnica, sicurezza e formazione.","telephone":"+393338030046","email":"camuso@engstud.com","vatID":"02698500648","foundingDate":"2009","founder":{"@type":"Person","name":"Giuseppe Camuso","jobTitle":"Ingegnere civile"},"address":{"@type":"PostalAddress","streetAddress":"Via Alfredo Covelli (ex Via Roma), 273","postalCode":"83032","addressLocality":"Bonito","addressRegion":"AV","addressCountry":"IT"}}</script>
   <meta name="theme-color" content="#2a2a2a">
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=7b3d116">
+  <link rel="stylesheet" href="assets/css/style.css?v=a554376">
   <script>
     /* Segnala allo stile che gli effetti possono partire; se lo script principale non arriva, li annulla. */
     (function (r) {
@@ -168,6 +168,81 @@
         <div class="area-testa">
           <h2>Progettazione e direzione dei lavori</h2>
           <p class="guida">Progettazione e direzione dei lavori per l'edilizia privata e pubblica: lo Studio segue l'opera in ogni fase, dal progetto alla realizzazione.</p>
+          <figure class="figura-travatura">
+            <svg class="tavola tavola-travatura" data-effetto="travatura" viewBox="56 0 1088 356" role="img" aria-label="Travatura reticolare su due appoggi, otto campi da 3 metri per 24 metri di luce, con un carico che si può spostare: le aste compresse sono in verde, quelle tese in grigio, e la travatura si inflette sotto il carico.">
+              <path class="riferimento dopo" style="--i:15" d="M100,250 H1100"/>
+
+              <g class="appoggi dopo" style="--i:13">
+                <path d="M100,250 l-16,28 h32 z"/>
+                <g class="carrello">
+                  <path d="M1100,250 l-16,24 h32 z"/>
+                  <circle cx="1091" cy="279" r="4.5"/>
+                  <circle cx="1109" cy="279" r="4.5"/>
+                </g>
+                <path d="M70,278 h60 M1070,284 h60"/>
+                <path class="terreno" d="M78,278 l-7,9 M92,278 l-7,9 M106,278 l-7,9 M120,278 l-7,9 M1078,284 l-7,9 M1092,284 l-7,9 M1106,284 l-7,9 M1120,284 l-7,9"/>
+              </g>
+
+              <!-- Aste nell'ordine del calcolo (assets/js/travatura.js): si tracciano dagli appoggi alla mezzeria. -->
+              <g class="aste">
+                <path class="asta" style="--i:1" pathLength="1" d="M100,250 L225,250"/>
+                <path class="asta" style="--i:4" pathLength="1" d="M225,250 L350,250"/>
+                <path class="asta" style="--i:7" pathLength="1" d="M350,250 L475,250"/>
+                <path class="asta" style="--i:10" pathLength="1" d="M475,250 L600,250"/>
+                <path class="asta" style="--i:10" pathLength="1" d="M600,250 L725,250"/>
+                <path class="asta" style="--i:7" pathLength="1" d="M725,250 L850,250"/>
+                <path class="asta" style="--i:4" pathLength="1" d="M850,250 L975,250"/>
+                <path class="asta" style="--i:1" pathLength="1" d="M975,250 L1100,250"/>
+                <path class="asta" style="--i:4" pathLength="1" d="M225,100 L350,100"/>
+                <path class="asta" style="--i:7" pathLength="1" d="M350,100 L475,100"/>
+                <path class="asta" style="--i:10" pathLength="1" d="M475,100 L600,100"/>
+                <path class="asta" style="--i:10" pathLength="1" d="M600,100 L725,100"/>
+                <path class="asta" style="--i:7" pathLength="1" d="M725,100 L850,100"/>
+                <path class="asta" style="--i:4" pathLength="1" d="M850,100 L975,100"/>
+                <path class="asta" style="--i:1" pathLength="1" d="M100,250 L225,100"/>
+                <path class="asta" style="--i:1" pathLength="1" d="M1100,250 L975,100"/>
+                <path class="asta" style="--i:3" pathLength="1" d="M225,100 L225,250"/>
+                <path class="asta" style="--i:6" pathLength="1" d="M350,100 L350,250"/>
+                <path class="asta" style="--i:8" pathLength="1" d="M475,100 L475,250"/>
+                <path class="asta" style="--i:11" pathLength="1" d="M600,100 L600,250"/>
+                <path class="asta" style="--i:8" pathLength="1" d="M725,100 L725,250"/>
+                <path class="asta" style="--i:6" pathLength="1" d="M850,100 L850,250"/>
+                <path class="asta" style="--i:3" pathLength="1" d="M975,100 L975,250"/>
+                <path class="asta" style="--i:4" pathLength="1" d="M225,100 L350,250"/>
+                <path class="asta" style="--i:7" pathLength="1" d="M350,100 L475,250"/>
+                <path class="asta" style="--i:10" pathLength="1" d="M475,100 L600,250"/>
+                <path class="asta" style="--i:4" pathLength="1" d="M975,100 L850,250"/>
+                <path class="asta" style="--i:7" pathLength="1" d="M850,100 L725,250"/>
+                <path class="asta" style="--i:10" pathLength="1" d="M725,100 L600,250"/>
+              </g>
+
+              <g class="nodi dopo" style="--i:14">
+                <circle cx="100" cy="250" r="4.5"/><circle cx="225" cy="250" r="4.5"/><circle cx="350" cy="250" r="4.5"/><circle cx="475" cy="250" r="4.5"/>
+                <circle cx="600" cy="250" r="4.5"/><circle cx="725" cy="250" r="4.5"/><circle cx="850" cy="250" r="4.5"/><circle cx="975" cy="250" r="4.5"/>
+                <circle cx="1100" cy="250" r="4.5"/><circle cx="225" cy="100" r="4.5"/><circle cx="350" cy="100" r="4.5"/><circle cx="475" cy="100" r="4.5"/>
+                <circle cx="600" cy="100" r="4.5"/><circle cx="725" cy="100" r="4.5"/><circle cx="850" cy="100" r="4.5"/><circle cx="975" cy="100" r="4.5"/>
+              </g>
+
+              <g class="carico dopo" style="--i:19" transform="translate(600 100)">
+                <path d="M0,-66 V-15"/>
+                <path class="punta" d="M0,-6 l-5.5,-13 h11 z"/>
+                <text class="variabile" x="0" y="-76" text-anchor="middle">P</text>
+              </g>
+
+              <g class="quote dopo" style="--i:17">
+                <path d="M100,302 V346 M1100,302 V346 M100,336 H1100 M94,342 l12,-12 M1094,342 l12,-12"/>
+                <text class="quota-testo" x="600" y="327" text-anchor="middle">8 × 3,00 = 24,00</text>
+              </g>
+            </svg>
+            <figcaption>
+              <span class="istruzione">Sposta il carico: in verde le aste compresse, in grigio quelle tese. <button type="button" class="pausa" data-pausa="travatura" hidden>Ferma il movimento</button></span>
+              <span>Modello illustrativo</span>
+            </figcaption>
+            <p class="comando">
+              <label for="posizione-carico">Posizione del carico sulla travatura</label>
+              <input id="posizione-carico" type="range" min="3" max="21" step="0.25" value="12">
+            </p>
+          </figure>
         </div>
         <div>
           <p class="attivita-titolo">Le attività comprendono:</p>
@@ -182,83 +257,6 @@
           </ul>
           <button type="button" class="leggi-tutto" aria-expanded="false" aria-controls="progettazione-voci" data-apri="Mostra tutte le voci" data-chiudi="Mostra meno voci" hidden>Mostra tutte le voci</button>
         </div>
-      </div>
-      <div class="contenitore">
-        <figure class="figura-travatura">
-          <svg class="tavola tavola-travatura" data-effetto="travatura" viewBox="56 0 1088 356" role="img" aria-label="Travatura reticolare su due appoggi, otto campi da 3 metri per 24 metri di luce, con un carico che si può spostare: le aste compresse sono in verde, quelle tese in grigio, e la travatura si inflette sotto il carico.">
-            <path class="riferimento dopo" style="--i:15" d="M100,250 H1100"/>
-
-            <g class="appoggi dopo" style="--i:13">
-              <path d="M100,250 l-16,28 h32 z"/>
-              <g class="carrello">
-                <path d="M1100,250 l-16,24 h32 z"/>
-                <circle cx="1091" cy="279" r="4.5"/>
-                <circle cx="1109" cy="279" r="4.5"/>
-              </g>
-              <path d="M70,278 h60 M1070,284 h60"/>
-              <path class="terreno" d="M78,278 l-7,9 M92,278 l-7,9 M106,278 l-7,9 M120,278 l-7,9 M1078,284 l-7,9 M1092,284 l-7,9 M1106,284 l-7,9 M1120,284 l-7,9"/>
-            </g>
-
-            <!-- Aste nell'ordine del calcolo (assets/js/travatura.js): si tracciano dagli appoggi alla mezzeria. -->
-            <g class="aste">
-              <path class="asta" style="--i:1" pathLength="1" d="M100,250 L225,250"/>
-              <path class="asta" style="--i:4" pathLength="1" d="M225,250 L350,250"/>
-              <path class="asta" style="--i:7" pathLength="1" d="M350,250 L475,250"/>
-              <path class="asta" style="--i:10" pathLength="1" d="M475,250 L600,250"/>
-              <path class="asta" style="--i:10" pathLength="1" d="M600,250 L725,250"/>
-              <path class="asta" style="--i:7" pathLength="1" d="M725,250 L850,250"/>
-              <path class="asta" style="--i:4" pathLength="1" d="M850,250 L975,250"/>
-              <path class="asta" style="--i:1" pathLength="1" d="M975,250 L1100,250"/>
-              <path class="asta" style="--i:4" pathLength="1" d="M225,100 L350,100"/>
-              <path class="asta" style="--i:7" pathLength="1" d="M350,100 L475,100"/>
-              <path class="asta" style="--i:10" pathLength="1" d="M475,100 L600,100"/>
-              <path class="asta" style="--i:10" pathLength="1" d="M600,100 L725,100"/>
-              <path class="asta" style="--i:7" pathLength="1" d="M725,100 L850,100"/>
-              <path class="asta" style="--i:4" pathLength="1" d="M850,100 L975,100"/>
-              <path class="asta" style="--i:1" pathLength="1" d="M100,250 L225,100"/>
-              <path class="asta" style="--i:1" pathLength="1" d="M1100,250 L975,100"/>
-              <path class="asta" style="--i:3" pathLength="1" d="M225,100 L225,250"/>
-              <path class="asta" style="--i:6" pathLength="1" d="M350,100 L350,250"/>
-              <path class="asta" style="--i:8" pathLength="1" d="M475,100 L475,250"/>
-              <path class="asta" style="--i:11" pathLength="1" d="M600,100 L600,250"/>
-              <path class="asta" style="--i:8" pathLength="1" d="M725,100 L725,250"/>
-              <path class="asta" style="--i:6" pathLength="1" d="M850,100 L850,250"/>
-              <path class="asta" style="--i:3" pathLength="1" d="M975,100 L975,250"/>
-              <path class="asta" style="--i:4" pathLength="1" d="M225,100 L350,250"/>
-              <path class="asta" style="--i:7" pathLength="1" d="M350,100 L475,250"/>
-              <path class="asta" style="--i:10" pathLength="1" d="M475,100 L600,250"/>
-              <path class="asta" style="--i:4" pathLength="1" d="M975,100 L850,250"/>
-              <path class="asta" style="--i:7" pathLength="1" d="M850,100 L725,250"/>
-              <path class="asta" style="--i:10" pathLength="1" d="M725,100 L600,250"/>
-            </g>
-
-            <g class="nodi dopo" style="--i:14">
-              <circle cx="100" cy="250" r="4.5"/><circle cx="225" cy="250" r="4.5"/><circle cx="350" cy="250" r="4.5"/><circle cx="475" cy="250" r="4.5"/>
-              <circle cx="600" cy="250" r="4.5"/><circle cx="725" cy="250" r="4.5"/><circle cx="850" cy="250" r="4.5"/><circle cx="975" cy="250" r="4.5"/>
-              <circle cx="1100" cy="250" r="4.5"/><circle cx="225" cy="100" r="4.5"/><circle cx="350" cy="100" r="4.5"/><circle cx="475" cy="100" r="4.5"/>
-              <circle cx="600" cy="100" r="4.5"/><circle cx="725" cy="100" r="4.5"/><circle cx="850" cy="100" r="4.5"/><circle cx="975" cy="100" r="4.5"/>
-            </g>
-
-            <g class="carico dopo" style="--i:19" transform="translate(600 100)">
-              <path d="M0,-66 V-15"/>
-              <path class="punta" d="M0,-6 l-5.5,-13 h11 z"/>
-              <text class="variabile" x="0" y="-76" text-anchor="middle">P</text>
-            </g>
-
-            <g class="quote dopo" style="--i:17">
-              <path d="M100,302 V346 M1100,302 V346 M100,336 H1100 M94,342 l12,-12 M1094,342 l12,-12"/>
-              <text class="quota-testo" x="600" y="327" text-anchor="middle">8 × 3,00 = 24,00</text>
-            </g>
-          </svg>
-          <figcaption>
-            <span class="istruzione">Sposta il carico: in verde le aste compresse, in grigio quelle tese. <button type="button" class="pausa" data-pausa="travatura" hidden>Ferma il movimento</button></span>
-            <span>Modello illustrativo</span>
-          </figcaption>
-          <p class="comando">
-            <label for="posizione-carico">Posizione del carico sulla travatura</label>
-            <input id="posizione-carico" type="range" min="3" max="21" step="0.25" value="12">
-          </p>
-        </figure>
       </div>
       <div class="contenitore">
         <div id="progettazione-schede" class="schede">
@@ -523,10 +521,10 @@
     </div>
   </footer>
 
-  <script src="assets/js/vista3d.js?v=7b3d116" defer></script>
-  <script src="assets/js/travatura.js?v=7b3d116" defer></script>
-  <script src="assets/js/main.js?v=7b3d116" defer></script>
-  <script src="assets/js/effetti.js?v=7b3d116" defer></script>
-  <script src="assets/js/settori.js?v=7b3d116" defer></script>
+  <script src="assets/js/vista3d.js?v=a554376" defer></script>
+  <script src="assets/js/travatura.js?v=a554376" defer></script>
+  <script src="assets/js/main.js?v=a554376" defer></script>
+  <script src="assets/js/effetti.js?v=a554376" defer></script>
+  <script src="assets/js/settori.js?v=a554376" defer></script>
 </body>
 </html>
