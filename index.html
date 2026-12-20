@@ -19,7 +19,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Studio di ingegneria Camuso Giuseppe","url":"https://www.engstud.com/","image":"https://www.engstud.com/assets/studio/anteprima.jpg","logo":"https://www.engstud.com/assets/logo/monogramma.svg","description":"Studio di ingegneria Camuso Giuseppe: progettazione e direzione dei lavori, diagnostica e monitoraggio strutturale, consulenza tecnica, sicurezza e formazione.","telephone":"+393338030046","email":"camuso@engstud.com","vatID":"02698500648","foundingDate":"2009","founder":{"@type":"Person","name":"Giuseppe Camuso","jobTitle":"Ingegnere civile"},"address":{"@type":"PostalAddress","streetAddress":"Via Roma - Alfredo Covelli, 273","postalCode":"83032","addressLocality":"Bonito","addressRegion":"AV","addressCountry":"IT"}}</script>
   <meta name="theme-color" content="#2a2a2a">
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=36a0728">
+  <link rel="stylesheet" href="assets/css/style.css?v=7ca6e4c">
   <script>
     /* Segnala allo stile che gli effetti possono partire; se lo script principale non arriva, li annulla. */
     (function (r) {
@@ -39,13 +39,25 @@
       </a>
       <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" class="menu" aria-label="Sezioni della pagina">
-        <a href="#strutture">Strutture</a>
-        <a href="#architettura">Progettazione</a>
-        <a href="#energia">Energetica</a>
+        <div class="menu-gruppo">
+          <a href="#attivita" data-anche="progettazione">Settori di attività</a>
+          <button type="button" class="menu-freccia" aria-expanded="false" aria-controls="tendina-settori" aria-label="Mostra le progettazioni"></button>
+          <div id="tendina-settori" class="menu-tendina">
+            <a href="#strutture">Ingegneria civile e strutturale</a>
+            <a href="#architettura">Progettazione architettonica ed edilizia</a>
+            <a href="#energia">Efficienza energetica e impiantistica</a>
+            <a href="#infrastrutture">Infrastrutture e opere pubbliche</a>
+          </div>
+        </div>
         <a href="#diagnostica">Diagnostica</a>
-        <a href="#infrastrutture">Infrastrutture</a>
-        <a href="#sicurezza">Sicurezza</a>
-        <a href="#consulenza">Consulenza</a>
+        <div class="menu-gruppo">
+          <a href="#consulenza">Consulenza</a>
+          <button type="button" class="menu-freccia" aria-expanded="false" aria-controls="tendina-consulenza" aria-label="Mostra le voci della consulenza"></button>
+          <div id="tendina-consulenza" class="menu-tendina">
+            <a href="#sicurezza">Sicurezza nei cantieri e nei luoghi di lavoro</a>
+          </div>
+        </div>
+        <a href="#chi-siamo">Chi siamo</a>
         <a class="menu-contatti" href="#contatti">Contatti</a>
       </nav>
     </div>
@@ -85,7 +97,7 @@
       <div class="contenitore">
         <h2>Settori di attività</h2>
         <figure class="settore-figura film-figura">
-          <video class="filmato" style="max-width:100%;height:auto" src="assets/video/studio.mp4" poster="assets/video/studio.jpg" width="1280" height="732" muted loop playsinline controls preload="none" data-capitoli aria-label="Un edificio pubblico in cemento armato seguito dal sopralluogo alla consegna: i tecnici cercano le armature di un pilastro con lo strumento, misurano una lesione, progettano al computer sul modello tridimensionale; il cantiere con il ponteggio e gli operai imbracati, il fotovoltaico sul tetto e il cappotto in facciata; poi la strada asfaltata, il piazzale in pietra e l'edificio finito."></video>
+          <video class="filmato" style="max-width:100%;height:auto" src="assets/video/studio.mp4" poster="assets/video/studio.jpg" width="1280" height="732" muted loop playsinline controls preload="none" data-capitoli aria-label="Un edificio pubblico in cemento armato seguito dal sopralluogo alla consegna: i tecnici cercano le armature di un pilastro con lo strumento, misurano una lesione, progettano al computer sul modello tridimensionale; il modello di una struttura in acciaio si colora con la mappa delle verifiche e diventa la struttura vera, zincata; il cantiere con il ponteggio e gli operai imbracati, il fotovoltaico sul tetto e il cappotto in facciata; poi la strada asfaltata, il piazzale in pietra e l'edificio finito."></video>
           <button type="button" class="filmato-comando" aria-label="Ferma il filmato" hidden></button>
           <p class="film-capitolo" aria-hidden="true" hidden></p>
         </figure>
@@ -93,9 +105,10 @@
             <li><a href="#diagnostica" data-da="0" data-a="8">Diagnostica</a><span class="film-detto">Si cercano i ferri dentro il pilastro, senza rompere nulla.</span></li>
             <li><a href="#consulenza" data-da="8" data-a="11.88">Consulenza</a><span class="film-detto">La crepa nel muro viene misurata e fotografata.</span></li>
             <li><a href="#architettura" data-da="11.88" data-a="15.08">Progettazione</a><span class="film-detto">Il progetto nasce al computer, dal modello ai disegni.</span></li>
-            <li><a href="#sicurezza" data-da="15.08" data-a="23.13">Sicurezza</a><span class="film-detto">Chi lavora in quota è protetto, il cantiere è controllato.</span></li>
-            <li><a href="#energia" data-da="23.13" data-a="30.17">Energetica</a><span class="film-detto">Fotovoltaico sul tetto, cappotto in facciata.</span></li>
-            <li><a href="#infrastrutture" data-da="30.17" data-a="40.21">Infrastrutture</a><span class="film-detto">Strada asfaltata e piazzale in pietra.</span></li>
+            <li><a href="#strutture" data-da="15.08" data-a="30.17">Strutture</a><span class="film-detto">Dal modello di calcolo alla struttura in acciaio zincato.</span></li>
+            <li><a href="#sicurezza" data-da="30.17" data-a="38.21">Sicurezza</a><span class="film-detto">Chi lavora in quota è protetto, il cantiere è controllato.</span></li>
+            <li><a href="#energia" data-da="38.21" data-a="45.25">Energetica</a><span class="film-detto">Fotovoltaico sul tetto, cappotto in facciata.</span></li>
+            <li><a href="#infrastrutture" data-da="45.25" data-a="55.29">Infrastrutture</a><span class="film-detto">Strada asfaltata e piazzale in pietra.</span></li>
           </ol>
         <p class="filmati-nota">I filmati di questa pagina sono illustrativi, generati al computer.</p>
       </div>
@@ -142,15 +155,9 @@
       </div>
       <div class="contenitore">
         <div class="schede">
-        <article id="strutture" class="scheda scheda-larga">
-          <div>
-            <h3>Ingegneria civile e strutturale</h3>
-            <p class="guida">Progettazione di nuove costruzioni, ristrutturazioni, interventi di consolidamento, miglioramento e adeguamento sismico.</p>
-          </div>
-          <figure class="settore-figura">
-            <video class="filmato" style="max-width:100%;height:auto" src="assets/video/strutture.mp4" poster="assets/video/strutture.jpg" width="1280" height="732" muted loop playsinline controls preload="none" aria-label="Il modello tridimensionale di una struttura in acciaio, fatto di aste e nodi, si colora con la mappa delle verifiche strutturali e diventa la struttura vera, in acciaio zincato, montata sui suoi plinti."></video>
-            <button type="button" class="filmato-comando" aria-label="Ferma il filmato" hidden></button>
-          </figure>
+        <article id="strutture" class="scheda">
+          <h3>Ingegneria civile e strutturale</h3>
+          <p class="guida">Progettazione di nuove costruzioni, ristrutturazioni, interventi di consolidamento, miglioramento e adeguamento sismico.</p>
         </article>
         <article id="architettura" class="scheda">
           <h3>Progettazione architettonica ed edilizia</h3>
@@ -299,8 +306,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/vista3d.js?v=36a0728" defer></script>
-  <script src="assets/js/main.js?v=36a0728" defer></script>
-  <script src="assets/js/effetti.js?v=36a0728" defer></script>
+  <script src="assets/js/vista3d.js?v=7ca6e4c" defer></script>
+  <script src="assets/js/main.js?v=7ca6e4c" defer></script>
+  <script src="assets/js/effetti.js?v=7ca6e4c" defer></script>
 </body>
 </html>

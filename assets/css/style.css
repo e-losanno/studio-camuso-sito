@@ -291,10 +291,10 @@ svg { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  /* Nove voci: le sette del committente, Chi siamo e i contatti. */
-  gap: 0.25rem clamp(0.8rem, 1.5vw, 1.5rem);
+  /* Quattro voci e i contatti; due hanno la tendina con le loro sezioni. */
+  gap: 0.25rem clamp(1rem, 2vw, 2rem);
   font-family: var(--testo);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .menu a {
@@ -309,6 +309,63 @@ svg { display: block; max-width: 100%; }
   border-bottom-color: var(--segnale);
   color: var(--carta);
 }
+
+.menu-gruppo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.menu-freccia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tratto);
+  cursor: pointer;
+}
+
+.menu-freccia::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.12rem) rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.menu-gruppo.aperta .menu-freccia::before { transform: translateY(0.1rem) rotate(225deg); }
+
+.menu-tendina {
+  position: absolute;
+  top: 100%;
+  left: -1rem;
+  z-index: 5;
+  display: none;
+  flex-direction: column;
+  min-width: 17rem;
+  padding: 0.5rem 1rem 0.75rem;
+  border: 1px solid var(--filo-forte);
+  background: var(--notte);
+}
+
+.menu-gruppo:hover .menu-tendina,
+.menu-gruppo.aperta .menu-tendina { display: flex; }
+
+.menu-tendina a {
+  padding-block: 0.6rem;
+  border-bottom: 0;
+  white-space: nowrap;
+}
+
+.menu-tendina a:hover,
+.menu-tendina a[aria-current="true"] { color: var(--segnale); }
 
 .menu .menu-contatti {
   padding: 0.35rem 0.95rem;
@@ -449,7 +506,7 @@ section { position: relative; }
 
 /* ───────────── Schermi stretti ───────────── */
 
-@media (max-width: 1240px) {
+@media (max-width: 900px) {
   /* Senza script il menu resta aperto e la testata cresce: fissa coprirebbe il titolo. */
   html:not(.js) { scroll-padding-top: 0; }
 
@@ -472,6 +529,23 @@ section { position: relative; }
     overflow-y: auto;
     font-size: 1.25rem;
   }
+
+  /* Nel menu a comparsa le tendine stanno aperte sotto la loro voce, rientrate. */
+  .menu-gruppo { flex-wrap: wrap; }
+  .menu-freccia { display: none; }
+  .menu-tendina,
+  .menu-gruppo:hover .menu-tendina {
+    position: static;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 0.25rem 1rem;
+    border: 0;
+    border-left: 1px solid var(--filo-forte);
+    background: none;
+    font-size: 1rem;
+  }
+  .menu-tendina a { white-space: normal; }
 }
 
 /* ───────────── Apertura ───────────── */
@@ -1897,4 +1971,58 @@ html:not(.js) .comando { display: none; }
 @media print {
   .leggi-tutto { display: none !important; }
   .chi-siamo-colonne p { display: block !important; }
+}
+
+/* Il filmato dei settori sta tutto nello schermo: titolo, filmato e capitoli insieme,
+   così chi arriva dal menu vede la sezione intera, centrata. */
+#attivita {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--testata));
+  min-height: calc(100svh - var(--testata));
+  padding-block: 1rem;
+}
+
+#attivita h2 { margin-bottom: 1rem; }
+
+@media (min-width: 760px) {
+  #attivita .contenitore {
+    width: min(100% - 2 * var(--margine), 78rem, max(36rem, (100svh - var(--testata) - 22.5rem) * 2));
+  }
+}
+
+@media (min-width: 900px) {
+  .film-capitoli { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 1rem; }
+  .film-detto { font-size: 0.8rem; }
+  .schede { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Sul telefono i capitoli restano solo nomi; la riga in parole semplici accompagna il filmato. */
+@media (max-width: 759px) {
+  .film-detto { display: none; }
+  .film-capitoli { margin-top: 0.75rem; }
+  .film-capitoli a { padding-block: 0.7rem; }
+  .film-figura .film-capitolo {
+    position: static;
+    display: block;
+    height: auto;
+    min-height: 3.6rem;
+    margin-top: 0.6rem;
+    padding: 0 0 0 3.5rem;
+    background: none;
+    font-size: 0.85rem;
+  }
+  /* Il comando esce dal filmato e si mette accanto alla riga, così non copre né l'uno né l'altra. */
+  .film-figura .filmato-comando { left: 0; bottom: 0.6rem; }
+  .js .film-figura .film-capitolo[hidden] { display: block; visibility: hidden; }
+  .film-figura .film-capitolo span {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--tratto);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
 }

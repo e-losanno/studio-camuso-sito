@@ -381,9 +381,21 @@
        accesa, e subito dopo un clic nel menu vale la voce cliccata, non quella a metà schermo. */
     var inVista = [];
     var fermoFino = 0;
+    /* Una voce vale per la sua sezione e per quelle che raccoglie (data-anche, o la sua tendina). */
+    var riguarda = function (voce, id) {
+      if (voce.getAttribute('href') === '#' + id) return true;
+      var anche = (voce.getAttribute('data-anche') || '').split(' ');
+      var gruppo = voce.parentNode;
+      if (gruppo && gruppo.classList && gruppo.classList.contains('menu-gruppo') && gruppo.querySelectorAll) {
+        Array.prototype.forEach.call(gruppo.querySelectorAll('.menu-tendina a'), function (sotto) {
+          anche.push(sotto.getAttribute('href').slice(1));
+        });
+      }
+      return anche.indexOf(id) >= 0;
+    };
     var accendi = function (id) {
       voci.forEach(function (voce) {
-        if (voce.getAttribute('href') === '#' + id) voce.setAttribute('aria-current', 'true');
+        if (riguarda(voce, id)) voce.setAttribute('aria-current', 'true');
         else voce.removeAttribute('aria-current');
       });
     };
@@ -400,10 +412,8 @@
         if (!osservata.isIntersecting && posto >= 0) inVista.splice(posto, 1);
       });
       if (Date.now() < fermoFino || !inVista.length) return;
-      var accesa = voci.filter(function (voce) { return voce.hasAttribute && voce.hasAttribute('aria-current'); })[0];
-      if (accesa && inVista.indexOf(accesa.getAttribute('href').slice(1)) >= 0) return;
       /* L'articolo conta più della sezione che lo contiene. */
-      var scelta = inVista.filter(function (id) { return voci.some(function (voce) { return voce.getAttribute('href') === '#' + id; }); })[0];
+      var scelta = inVista.filter(function (id) { return voci.some(function (voce) { return voce.getAttribute('href') === '#' + id; }); }).pop();
       accendi(scelta || inVista[0]);
     }, { rootMargin: '-45% 0px -50% 0px' });
     sezioni.forEach(function (sezione) { lettore.observe(sezione); });
@@ -420,6 +430,26 @@
       leggiTutto.textContent = aperto ? 'Mostra meno' : 'Leggi di più';
     });
   }
+
+  /* ── Menu: le tendine si aprono anche con il tasto, per chi usa tastiera o dito ── */
+  Array.prototype.forEach.call(document.querySelectorAll('.menu-freccia'), function (freccia) {
+    var gruppo = freccia.parentNode;
+    var apri = function (aperta) {
+      gruppo.classList.toggle('aperta', aperta);
+      freccia.setAttribute('aria-expanded', aperta ? 'true' : 'false');
+    };
+    freccia.addEventListener('click', function (evento) {
+      evento.stopPropagation();
+      apri(!gruppo.classList.contains('aperta'));
+    });
+    gruppo.addEventListener('keydown', function (evento) { if (evento.key === 'Escape') { apri(false); freccia.focus(); } });
+    gruppo.addEventListener('focusout', function (evento) {
+      if (!evento.relatedTarget || !gruppo.contains(evento.relatedTarget)) apri(false);
+    });
+    Array.prototype.forEach.call(gruppo.querySelectorAll('a'), function (voce) {
+      voce.addEventListener('click', function () { apri(false); });
+    });
+  });
 
   radice.classList.add('js');
   window.sitoPronto = true;
