@@ -477,6 +477,39 @@
   allineaArrivi();
   window.addEventListener('resize', allineaArrivi);
 
+  /* ── Travatura sulla griglia: il carrello di destra cade su un incrocio dei riquadri di fondo ──
+     La griglia della sezione ha un passo di cinque quadretti e parte dal suo angolo in alto a sinistra. */
+  var travaturaInColonna = document.querySelector('.area-testa .figura-travatura');
+  var posaTravatura = function () {
+    if (!travaturaInColonna) return;
+    var figura = travaturaInColonna;
+    var disegno = figura.querySelector('svg');
+    var sezione = figura.closest ? figura.closest('section') : null;
+    if (!disegno || !sezione) return;
+    figura.style.maxWidth = '';
+    figura.style.marginTop = '';
+    if (window.innerWidth < 760) return;
+    var passo = 160;
+    var s = sezione.getBoundingClientRect();
+    var f = figura.getBoundingClientRect();
+    var colonna = figura.parentNode.getBoundingClientRect().width;
+    var quota = (1100 - 56) / 1088; /* ascissa del carrello nel disegno */
+    var sinistra = f.left - s.left;
+    var larghezza = (Math.floor((sinistra + colonna * quota) / passo) * passo - sinistra) / quota;
+    if (larghezza < colonna * 0.6) return;
+    figura.style.maxWidth = larghezza + 'px';
+    var d = disegno.getBoundingClientRect();
+    var appoggio = d.top - s.top + d.height * (250 / 356);
+    var scarto = Math.round(appoggio / passo) * passo - appoggio;
+    var margine = parseFloat(window.getComputedStyle(figura).marginTop) || 0;
+    if (margine + scarto < 12) scarto += passo;
+    figura.style.marginTop = (margine + scarto) + 'px';
+  };
+  posaTravatura();
+  window.addEventListener('resize', posaTravatura);
+  window.addEventListener('load', posaTravatura);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(posaTravatura);
+
   radice.classList.add('js');
   window.sitoPronto = true;
 })();

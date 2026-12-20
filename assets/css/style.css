@@ -2083,9 +2083,9 @@ html:not(.js) .comando { display: none; }
 }
 
 /* La fotografia della diagnostica sta sotto il testo, nella colonna di sinistra. */
-.lavoro-diagnostica { margin-top: 2rem; max-width: 24rem; }
+.lavoro-diagnostica { margin-top: 2rem; }
 
-.lavoro-diagnostica .lavoro-foto { aspect-ratio: 1 / 1; }
+.lavoro-diagnostica .lavoro-foto { aspect-ratio: 1086 / 680; }
 
 /* ───────────── Settori di attività: il disegno ─────────────
    Una sezione al tratto con sette parti; quella del settore scelto si accende. */
@@ -2226,4 +2226,9 @@ html:not(.js) .comando { display: none; }
   /* In Progettazione le due colonne sono alla pari, così la travatura ha un po' più di spazio. */
   #progettazione > .consulenza-griglia { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .area-testa .figura-travatura { max-width: 38rem; }
+}
+
+/* In cantiere: titolo e fotografie in un blocco unico, al centro della pagina. */
+@media (min-width: 760px) {
+  #cantieri > .lavori { max-width: 64rem; }
 }
