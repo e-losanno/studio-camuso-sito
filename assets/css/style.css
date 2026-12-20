@@ -1650,6 +1650,8 @@ html:not(.js) .comando { display: none; }
   hyphens: manual;
 }
 
+.su-carta .chi-siamo-colonne { color: var(--inchiostro); }
+
 .chi-siamo-colonne p {
   margin: 0 0 1rem;
   break-inside: avoid;
