@@ -377,16 +377,48 @@
   var voci = Array.prototype.slice.call(document.querySelectorAll('.menu a'));
   var sezioni = Array.prototype.slice.call(document.querySelectorAll('main section[id], main article[id]'));
   if (voci.length && sezioni.length && window.IntersectionObserver) {
+    /* Più schede possono stare sulla stessa riga: tra quelle in vista resta accesa la voce già
+       accesa, e subito dopo un clic nel menu vale la voce cliccata, non quella a metà schermo. */
+    var inVista = [];
+    var fermoFino = 0;
+    var accendi = function (id) {
+      voci.forEach(function (voce) {
+        if (voce.getAttribute('href') === '#' + id) voce.setAttribute('aria-current', 'true');
+        else voce.removeAttribute('aria-current');
+      });
+    };
+    voci.forEach(function (voce) {
+      voce.addEventListener('click', function () {
+        fermoFino = Date.now() + 1500;
+        accendi(voce.getAttribute('href').slice(1));
+      });
+    });
     var lettore = new window.IntersectionObserver(function (osservate) {
       osservate.forEach(function (osservata) {
-        if (!osservata.isIntersecting) return;
-        voci.forEach(function (voce) {
-          if (voce.getAttribute('href') === '#' + osservata.target.id) voce.setAttribute('aria-current', 'true');
-          else voce.removeAttribute('aria-current');
-        });
+        var posto = inVista.indexOf(osservata.target.id);
+        if (osservata.isIntersecting && posto < 0) inVista.push(osservata.target.id);
+        if (!osservata.isIntersecting && posto >= 0) inVista.splice(posto, 1);
       });
+      if (Date.now() < fermoFino || !inVista.length) return;
+      var accesa = voci.filter(function (voce) { return voce.hasAttribute && voce.hasAttribute('aria-current'); })[0];
+      if (accesa && inVista.indexOf(accesa.getAttribute('href').slice(1)) >= 0) return;
+      /* L'articolo conta più della sezione che lo contiene. */
+      var scelta = inVista.filter(function (id) { return voci.some(function (voce) { return voce.getAttribute('href') === '#' + id; }); })[0];
+      accendi(scelta || inVista[0]);
     }, { rootMargin: '-45% 0px -50% 0px' });
     sezioni.forEach(function (sezione) { lettore.observe(sezione); });
+  }
+
+  /* ── Chi siamo: sul telefono il seguito del testo si apre con un tasto ── */
+  var leggiTutto = document.querySelector('.leggi-tutto');
+  var seguito = document.querySelector('.chi-siamo-colonne');
+  if (leggiTutto && seguito) {
+    leggiTutto.hidden = false;
+    leggiTutto.addEventListener('click', function () {
+      var aperto = seguito.classList.toggle('aperto');
+      leggiTutto.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+      leggiTutto.textContent = aperto ? 'Mostra meno' : 'Leggi di più';
+    });
   }
 
   radice.classList.add('js');

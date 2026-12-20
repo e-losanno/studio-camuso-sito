@@ -1870,3 +1870,31 @@ html:not(.js) .comando { display: none; }
     hyphens: manual;
   }
 }
+
+/* Chi siamo sul telefono: si vede il primo capoverso, il resto si apre con il tasto.
+   Senza script il tasto non c'è e il testo resta tutto in vista. */
+.leggi-tutto { display: none; }
+
+@media (max-width: 759px) {
+  .js .chi-siamo-colonne:not(.aperto) p:nth-child(n+2) { display: none; }
+
+  .js .leggi-tutto:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-bottom: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--segnale);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+}
+
+@media print {
+  .leggi-tutto { display: none !important; }
+  .chi-siamo-colonne p { display: block !important; }
+}
