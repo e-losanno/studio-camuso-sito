@@ -2186,3 +2186,6 @@ html:not(.js) .comando { display: none; }
 .su-carta .tavola-sezione .picchetto { fill: var(--carta); }
 .su-carta .tavola-sezione text { fill: var(--inchiostro); }
 .su-carta .tavola-sezione figcaption { color: var(--inchiostro); }
+
+/* In cantiere apre la sezione: il margine della sezione basta, senza raddoppiarlo. */
+#cantieri > .lavori { margin-top: 0; }

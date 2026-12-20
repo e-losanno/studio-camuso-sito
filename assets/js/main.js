@@ -458,6 +458,25 @@
     });
   });
 
+  /* ── Collegamenti interni: si arriva al titolo, non alla fascia vuota sopra ──
+     Ogni sezione ha un margine alto in cima; lo si toglie dal punto di arrivo, lasciando solo un respiro. */
+  var allineaArrivi = function () {
+    var respiro = window.innerWidth < 760 ? 28 : 44;
+    Array.prototype.forEach.call(document.querySelectorAll('main > section[id]'), function (sezione) {
+      if (sezione.id === 'apertura') return;
+      var cima = sezione.getBoundingClientRect().top;
+      var vuoto = Infinity;
+      Array.prototype.forEach.call(sezione.querySelectorAll('h2, h3, p, ul, dl, figure, svg, img'), function (pezzo) {
+        var r = pezzo.getBoundingClientRect();
+        if (r.height > 0) vuoto = Math.min(vuoto, r.top - cima);
+      });
+      if (vuoto === Infinity) vuoto = 0;
+      sezione.style.scrollMarginTop = (vuoto > respiro ? respiro - vuoto : 0) + 'px';
+    });
+  };
+  allineaArrivi();
+  window.addEventListener('resize', allineaArrivi);
+
   radice.classList.add('js');
   window.sitoPronto = true;
 })();
