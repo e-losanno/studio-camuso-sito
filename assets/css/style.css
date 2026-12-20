@@ -1147,20 +1147,24 @@ html:not(.js) .comando { display: none; }
 @media (min-width: 760px) {
   .lavori-elenco.lavori-sequenza:has(img.lavoro-foto) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-  /* L'opera finita apre la sequenza a tutta larghezza; sotto, in fila, com'è stata costruita. */
+  /* Quattro fotografie in fila, com'è stata costruita; l'opera finita chiude la sequenza a tutta larghezza. */
   .lavori-elenco.lavori-sequenza:has(img.lavoro-foto) .lavoro:first-child {
     display: block;
-    grid-column: 1 / -1;
     grid-row: auto;
   }
 
   .lavori-elenco.lavori-sequenza:has(img.lavoro-foto) .lavoro:first-child .lavoro-foto {
     height: auto;
-    aspect-ratio: 2000 / 858;
+    aspect-ratio: 4 / 3;
   }
+
+  .lavori-sequenza .lavoro:last-child { grid-column: 1 / -1; }
+  .lavori-sequenza .lavoro:last-child .lavoro-foto { aspect-ratio: 3.2 / 1; }
 }
 
-.lavori-sequenza .lavoro:first-child .lavoro-foto { aspect-ratio: 2000 / 858; }
+@media (max-width: 759px) {
+  .lavori-sequenza .lavoro:last-child .lavoro-foto { aspect-ratio: 2000 / 858; }
+}
 
 /* Con lo script ogni fotografia sta in una cornice (effetti.js): è un collegamento
    all'immagine, e un tocco la apre grande. */
@@ -1919,7 +1923,7 @@ html:not(.js) .comando { display: none; }
 
 @media (max-width: 759px) {
   .js .chi-siamo-colonne:not(.aperto) p:nth-child(n+2) { display: none; }
-  .js .lavori-sequenza:not(.aperto) .lavoro:nth-child(n+3) { display: none; }
+  .js .lavori-sequenza:not(.aperto) .lavoro:nth-child(n+2):not(:last-child) { display: none; }
   /* Elenchi lunghi: quattro voci in vista, le altre dietro il tasto. */
   .js .attivita-corta:not(.aperto) li:nth-child(n+5) { display: none; }
   .attivita + .leggi-tutto { margin-top: 0.75rem; margin-bottom: 0; }
