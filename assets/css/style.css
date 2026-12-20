@@ -1616,15 +1616,12 @@ html:not(.js) .comando { display: none; }
 .chi-siamo h2 { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 
 /* Tutto il testo ha lo stesso peso, come chiesto dal committente: nessuna apertura in grande,
-   nessuna chiusura in evidenza. A pacchetto, con la sillabazione che evita i vuoti tra le parole. */
+   nessuna chiusura in evidenza. A pacchetto, senza parole spezzate a fine riga. */
 .chi-siamo-colonne {
   color: var(--tratto);
   text-align: justify;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  -webkit-hyphenate-limit-before: 3;
-  -webkit-hyphenate-limit-after: 3;
-  hyphenate-limit-chars: 8 3 3;
+  -webkit-hyphens: manual;
+  hyphens: manual;
 }
 
 .chi-siamo-colonne p {
@@ -1911,6 +1908,11 @@ html:not(.js) .comando { display: none; }
 @media (max-width: 759px) {
   .js .chi-siamo-colonne:not(.aperto) p:nth-child(n+2) { display: none; }
   .js .lavori-sequenza:not(.aperto) .lavoro:nth-child(n+4) { display: none; }
+  /* Progettazione: restano i quattro titoli; la scheda raggiunta da un collegamento resta aperta. */
+  .js .schede:not(.aperto) .scheda:not(:target) .guida { display: none; }
+  .schede + .leggi-tutto { margin-top: 1rem; }
+  .js .schede:not(.aperto) { row-gap: 1.1rem; }
+  .js .schede:not(.aperto) .scheda h3 { margin-top: 0.9rem; }
   .lavori .leggi-tutto { margin-top: 1.5rem; }
 
   .js .leggi-tutto:not([hidden]) {
@@ -2125,3 +2127,11 @@ html:not(.js) .comando { display: none; }
 @media print {
   .settori-disegno .parte { stroke: #000; opacity: 1 !important; }
 }
+
+/* Invito al contatto sotto le fotografie di cantiere. */
+.lavori-invito {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 40rem;
+  color: var(--inchiostro);
+}
+.lavori-invito a { color: inherit; text-underline-offset: 0.25em; }
