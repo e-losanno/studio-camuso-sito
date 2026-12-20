@@ -2223,5 +2223,7 @@ html:not(.js) .comando { display: none; }
 .area-testa .figura-travatura { margin-top: clamp(1.75rem, 4vw, 2.5rem); }
 
 @media (min-width: 760px) {
-  .area-testa .figura-travatura { max-width: 32rem; }
+  /* In Progettazione le due colonne sono alla pari, così la travatura ha un po' più di spazio. */
+  #progettazione > .consulenza-griglia { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .area-testa .figura-travatura { max-width: 38rem; }
 }
