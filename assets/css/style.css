@@ -2208,3 +2208,8 @@ html:not(.js) .comando { display: none; }
 
 /* In cantiere apre la sezione: il margine della sezione basta, senza raddoppiarlo. */
 #cantieri > .lavori { margin-top: 0; }
+
+/* La travatura non occupa tutta la pagina: più piccola, al centro. */
+@media (min-width: 760px) {
+  .figura-travatura { max-width: 46rem; margin-inline: auto; }
+}
