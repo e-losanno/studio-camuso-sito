@@ -321,6 +321,8 @@ svg { display: block; max-width: 100%; }
 
 .apri-menu {
   display: none;
+  min-height: 2.75rem;
+  align-items: center;
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--filo-forte);
   background: none;
@@ -635,6 +637,7 @@ section { position: relative; }
 }
 
 .vista3d-pausa {
+  min-height: 2.75rem;
   padding: 0.3rem 0;
   border: 0;
   background: none;
@@ -1616,6 +1619,19 @@ html:not(.js) .comando { display: none; }
 .attivita-titolo {
   margin: 0 0 0.75rem;
   color: var(--grigio);
+}
+
+/* Sul fondo chiaro il grigio non si legge: lì il titolo dell'elenco prende l'inchiostro. */
+.su-carta .attivita-titolo { color: var(--inchiostro); }
+
+/* Sul telefono i collegamenti di testo hanno un'altezza che si tocca senza mirare. */
+@media (max-width: 759px) {
+  .cartiglio dd a,
+  .chiusura a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
 }
 
 .attivita {
