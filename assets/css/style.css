@@ -2091,16 +2091,19 @@ html:not(.js) .comando { display: none; }
 
 /* Sugli schermi larghi la fotografia sta accanto all'elenco, nello spazio che le voci brevi lasciano vuoto. */
 @media (min-width: 1100px) {
-  .diagnostica-lato {
+  .lato-figura {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
     column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
     align-items: start;
   }
 
-  .diagnostica-lato .attivita-titolo { grid-column: 1 / -1; }
+  .lato-figura .attivita-titolo { grid-column: 1 / -1; }
 
-  .diagnostica-lato .lavoro-diagnostica { margin-top: 0; }
+  .lato-figura .lavoro-diagnostica,
+  .lato-figura .tavola-sezione { grid-column: 2; grid-row: 2; margin-top: 0; }
+
+  .lato-figura .leggi-tutto { grid-column: 1; }
 }
 
 /* ───────────── Settori di attività: il disegno ─────────────
@@ -2247,4 +2250,11 @@ html:not(.js) .comando { display: none; }
 /* In cantiere: titolo e fotografie in un blocco unico, al centro della pagina. */
 @media (min-width: 760px) {
   #cantieri > .lavori { max-width: 64rem; }
+}
+
+/* Sotto i 1100 px la figura torna sotto l'elenco, dopo il tasto che lo apre. */
+@media (max-width: 1099px) {
+  .lato-figura { display: flex; flex-direction: column; }
+  .lato-figura > figure { order: 3; }
+  .lato-figura .leggi-tutto { align-self: flex-start; }
 }
