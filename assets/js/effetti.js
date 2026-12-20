@@ -1,6 +1,5 @@
-/* Effetti di superficie, tutti facoltativi: la griglia che si accende attorno al puntatore,
-   i riquadri d'accesso che si inclinano verso di lui, e le fotografie dei lavori, che entrano
-   con una scansione e si aprono grandi con un tocco. Senza questo file la pagina è completa. */
+/* Effetti di superficie, tutti facoltativi: la griglia che si accende attorno al puntatore
+   e le fotografie dei lavori, che entrano con una scansione e si aprono grandi con un tocco. Senza questo file la pagina è completa. */
 (function () {
   'use strict';
   var movimentoRidotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,19 +22,6 @@
       accendi();
     }, { passive: true });
     window.addEventListener('scroll', accendi, { passive: true });
-  }
-
-  /* ── I riquadri d'accesso si inclinano verso il puntatore ── */
-  if (conPuntatore && !movimentoRidotto) {
-    Array.prototype.forEach.call(document.querySelectorAll('.accesso'), function (riquadro) {
-      riquadro.addEventListener('pointermove', function (evento) {
-        var bordo = riquadro.getBoundingClientRect();
-        var x = (evento.clientX - bordo.left) / bordo.width - 0.5;
-        var y = (evento.clientY - bordo.top) / bordo.height - 0.5;
-        riquadro.style.transform = 'perspective(900px) rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg) translateY(-4px)';
-      });
-      riquadro.addEventListener('pointerleave', function () { riquadro.style.transform = ''; });
-    });
   }
 
   /* ── Fotografie dei lavori ──

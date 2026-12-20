@@ -222,28 +222,35 @@
     })();
   }
 
-  /* ── Progettazione: il filmato del cantiere gira solo mentre si vede ──
+  /* ── Filmati dei settori: ognuno gira solo mentre si vede ──
      Parte da solo, muto, quando entra nello schermo e si ferma quando esce. Se chi guarda lo
      ferma dai comandi, resta fermo. Con il movimento ridotto non parte: restano i comandi. */
-  var filmato = document.querySelector('[data-effetto="cantiere"]');
-  if (filmato && filmato.play && !movimentoRidotto) {
+  var filmati = Array.prototype.slice.call(document.querySelectorAll('video.filmato'));
+  if (filmati.length && window.IntersectionObserver && !movimentoRidotto) {
     (function () {
-      var fermatoDaChiGuarda = false;
-      var fermatoDalloScript = false;
-      filmato.addEventListener('pause', function () {
-        if (!fermatoDalloScript) fermatoDaChiGuarda = true;
-        fermatoDalloScript = false;
+      var guardiano = new window.IntersectionObserver(function (voci) {
+        voci.forEach(function (voce) { voce.target.cambiaVista(voce.isIntersecting); });
+      }, { threshold: 0.35 });
+      filmati.forEach(function (filmato) {
+        if (!filmato.play) return;
+        var fermatoDaChiGuarda = false;
+        var fermatoDalloScript = false;
+        filmato.addEventListener('pause', function () {
+          if (!fermatoDalloScript) fermatoDaChiGuarda = true;
+          fermatoDalloScript = false;
+        });
+        filmato.addEventListener('play', function () { fermatoDaChiGuarda = false; });
+        filmato.cambiaVista = function (sulloSchermo) {
+          if (sulloSchermo && !fermatoDaChiGuarda) {
+            var avvio = filmato.play();
+            if (avvio && avvio.catch) avvio.catch(function () { /* il browser non lo lascia partire da solo */ });
+          } else if (!sulloSchermo && !filmato.paused) {
+            fermatoDalloScript = true;
+            filmato.pause();
+          }
+        };
+        guardiano.observe(filmato);
       });
-      filmato.addEventListener('play', function () { fermatoDaChiGuarda = false; });
-      alCambio.cantiere = function (sulloSchermo) {
-        if (sulloSchermo && !fermatoDaChiGuarda) {
-          var avvio = filmato.play();
-          if (avvio && avvio.catch) avvio.catch(function () { /* il browser non lo lascia partire da solo */ });
-        } else if (!sulloSchermo && !filmato.paused) {
-          fermatoDalloScript = true;
-          filmato.pause();
-        }
-      };
     })();
   }
 

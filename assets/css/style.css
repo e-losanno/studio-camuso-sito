@@ -143,10 +143,13 @@ h1 { font-size: clamp(2.1rem, 4.8vw, 4.2rem); }
 }
 /* Più piccoli del titolo della pagina, che è il nome dello studio. */
 h2 {
-  font-size: clamp(1.45rem, 3.2vw, 2.7rem);
+  /* I titoli di sezione sono lunghi («Diagnostica e monitoraggio strutturale»): in maiuscolo
+     spaziato devono stare su due righe senza diventare un manifesto. */
+  font-size: clamp(1.2rem, 2.3vw, 1.9rem);
+  line-height: 1.25;
   /* Le maiuscole cominciano più in basso della loro riga: così il loro filo superiore
      coincide con quello della figura o dell'elenco che hanno accanto. */
-  margin-top: -0.19em;
+  margin-top: -0.26em;
 }
 h3 {
   font-family: var(--testo);
@@ -156,8 +159,7 @@ h3 {
   letter-spacing: 0;
 }
 
-.lavori-titolo,
-.passi-titolo {
+.lavori-titolo {
   font-family: var(--testo);
   font-size: 1.15rem;
   font-weight: 500;
@@ -519,7 +521,8 @@ section { position: relative; }
     margin-top: 0;
   }
 
-  .js .accessi { grid-column: 1 / -1; }
+  
+
 
   /* Dietro il titolo la griglia del modello si spegne: le linee non passano sotto le parole. */
   .js .apertura::after {
@@ -645,7 +648,6 @@ section { position: relative; }
 html:not(.js) .vista3d,
 html:not(.js) .vista3d-tela { display: none; }
 
-html:not(.js) .accessi { margin-top: clamp(2rem, 5vw, 3.5rem); }
 
 @media (hover: none) {
   .vista3d-coord { display: none; }
@@ -707,109 +709,11 @@ html:not(.js) .accessi { margin-top: clamp(2rem, 5vw, 3.5rem); }
 html:not(.js) .istruzione,
 html:not(.js) .comando { display: none; }
 
-/* ───────────── Accessi alle aree ─────────────
-   Tre riquadri di disegno, uno per area di lavoro: ciascuno è un collegamento alla sua
-   sezione. Su schermo stretto il riquadro sta a sinistra del testo, su schermo largo sopra. */
-
-.accessi {
-  display: grid;
-  gap: 1.25rem clamp(1rem, 2.5vw, 2rem);
-  padding-bottom: clamp(3rem, 7vw, 5.5rem);
-}
-
-/* Essenziali: il disegno sospeso sul fondo, una linea sottile sopra, nessuna cornice. */
-.accesso {
-  display: grid;
-  grid-template-columns: minmax(6.5rem, 32%) 1fr;
-  grid-template-areas: "immagine nome" "immagine testo";
-  column-gap: 1.1rem;
-  position: relative;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--filo-forte);
-  color: inherit;
-  text-decoration: none;
-  /* L'inclinazione verso il puntatore la dà effetti.js. */
-  transition: transform 0.25s ease-out, border-color 0.2s;
-}
-
-.accesso:hover,
-.accesso:focus-visible { border-top-color: var(--segnale); }
-
-.miniatura {
-  grid-area: immagine;
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  fill: none;
-  stroke: var(--tratto);
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Lo spessore del tratto resta lo stesso in tutte e tre, qualunque sia la scala del disegno. */
-.miniatura * { vector-effect: non-scaling-stroke; }
-
-.miniatura .accento { stroke: var(--segnale); }
-
-.miniatura .tenue { stroke: var(--filo-forte); }
-
-.miniatura .pieno {
-  fill: rgba(208, 208, 204, 0.16);
-  stroke: none;
-}
-
-.miniatura .foglio { fill: var(--notte); }
-
-.accesso-nome {
-  grid-area: nome;
-  align-self: end;
-  color: var(--carta);
-  font-family: var(--testo);
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.accesso-testo {
-  grid-area: testo;
-  margin-top: 0.3rem;
-  color: var(--tratto);
-}
-
-.accesso:hover .accesso-nome,
-.accesso:focus-visible .accesso-nome { color: #fff; }
-
-@media (min-width: 760px) {
-  .accessi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .accesso {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "immagine" "nome" "testo";
-    align-content: start;
-    /* Disegno sopra e scritte sotto, tutto sullo stesso asse. */
-    text-align: center;
-  }
-
-  /* La spaziatura delle maiuscole lascia un vuoto dopo l'ultima lettera: si compensa davanti. */
-  .accesso-nome { margin-top: 1rem; padding-left: 0.12em; }
-
-  /* Due righe di lunghezza simile, invece di una parola sola a capo. */
-  .accesso-testo { text-wrap: balance; }
-}
-
-@media (min-width: 1000px) {
-  .accessi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 
 /* ───────────── Tavole: regole comuni ai disegni ───────────── */
 
 /* I disegni emettono un po' di luce, come le linee su uno schermo. */
-.tavola,
-.miniatura { filter: drop-shadow(0 0 5px rgba(208, 208, 204, 0.3)); }
+.tavola { filter: drop-shadow(0 0 5px rgba(208, 208, 204, 0.3)); }
 
 .tavola {
   width: 100%;
@@ -904,7 +808,8 @@ html:not(.js) .comando { display: none; }
   margin: 0;
 }
 
-.area-figura > figcaption {
+.area-figura > figcaption,
+.settore-figura > figcaption {
   margin-top: 0.85rem;
   color: var(--grigio);
   font-size: 0.92rem;
@@ -917,8 +822,7 @@ html:not(.js) .comando { display: none; }
   font-size: clamp(1.1rem, 1.5vw, 1.25rem);
 }
 
-.servizi,
-.passi {
+.servizi {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -952,6 +856,7 @@ html:not(.js) .comando { display: none; }
   }
 
   .area-griglia > .area-testa,
+  .area-griglia > .area-elenco,
   .area-griglia > .servizi { grid-column: 2; }
 
   .area-inversa .area-griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
@@ -959,6 +864,7 @@ html:not(.js) .comando { display: none; }
   .area-inversa .area-figura { grid-column: 2; }
 
   .area-inversa .area-griglia > .area-testa,
+  .area-inversa .area-griglia > .area-elenco,
   .area-inversa .area-griglia > .servizi { grid-column: 1; }
 }
 
@@ -1054,8 +960,7 @@ html:not(.js) .comando { display: none; }
 .su-carta h3,
 .su-carta h4 { color: var(--notte); }
 
-.su-carta .servizi p,
-.su-carta .passi p { color: var(--inchiostro); }
+.su-carta .servizi p { color: var(--inchiostro); }
 
 .su-carta .servizi li { border-color: var(--filo-carta-forte); }
 
@@ -1085,138 +990,6 @@ html:not(.js) .comando { display: none; }
 /* Sul fondo scuro la riga che chiude la prima colonna prende il colore delle altre. */
 .area:not(.su-carta) .servizi-doppi li:nth-last-child(2) { border-bottom-color: var(--filo-forte); }
 
-/* ───────────── Chi sono ───────────── */
-
-.identita-griglia {
-  display: grid;
-  gap: 2.5rem clamp(2rem, 6vw, 6rem);
-}
-
-.ritratto { margin: 0; }
-
-.ritratto-foto {
-  display: block;
-  width: 100%;
-  max-width: 24rem;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border: 1px solid var(--filo-forte);
-}
-
-/* Testo a pacchetto, su richiesta: la sillabazione evita i vuoti tra le parole nelle righe strette. */
-#chi-sono .guida,
-.chi-sono-testo {
-  text-align: justify;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  /* Niente spezzoni di due lettere a fine o inizio riga. */
-  -webkit-hyphenate-limit-before: 3;
-  -webkit-hyphenate-limit-after: 3;
-  hyphenate-limit-chars: 8 3 3;
-}
-
-.chi-sono-testo {
-  max-width: 34rem;
-  margin-top: 1rem;
-  color: var(--tratto);
-}
-
-/* Le date del percorso, in sigla come le quote dei disegni. */
-.chi-sono-dati {
-  max-width: 34rem;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--filo-forte);
-  color: var(--grigio);
-  font-family: var(--sigle);
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
-}
-
-@media (min-width: 900px) {
-  .identita-griglia {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    align-items: start;
-  }
-}
-
-.passi-titolo { margin-top: clamp(3rem, 7vw, 5rem); }
-
-.passi {
-  display: grid;
-  margin-top: 1.75rem;
-  counter-reset: passo;
-}
-
-.passi li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  column-gap: 1rem;
-  padding-bottom: 1.75rem;
-  counter-increment: passo;
-}
-
-/* Il numero nel cerchio: i passi sono davvero una sequenza. */
-.passi li::before {
-  content: counter(passo);
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  grid-row: 1 / span 2;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 2px solid var(--segnale-carta);
-  border-radius: 50%;
-  background: var(--segnale-carta);
-  color: var(--carta);
-  font-family: var(--sigle);
-  font-weight: 600;
-}
-
-/* Il tratto che unisce un passo al successivo. */
-.passi li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: calc(1.25rem - 1px);
-  top: 2.5rem;
-  bottom: 0;
-  width: 2px;
-  background: var(--segnale-carta);
-  transform-origin: top;
-}
-
-.passi h4 {
-  margin: 0.3rem 0 0;
-  font-family: var(--testo);
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-.passi p { grid-column: 2; }
-
-@media (min-width: 760px) {
-  .passi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-  .passi li {
-    display: block;
-    padding: 0 1.5rem 0 0;
-  }
-
-  .passi li:not(:last-child)::after {
-    left: 2.5rem;
-    right: 0;
-    top: calc(1.25rem - 1px);
-    bottom: auto;
-    width: auto;
-    height: 2px;
-    transform-origin: left;
-  }
-
-  .passi h4 { margin-top: 1rem; }
-}
 
 /* ───────────── Lavori svolti ─────────────
    In fondo a ogni area: un titolo, un testo e le fotografie dei lavori. Finché lo studio
@@ -1571,41 +1344,6 @@ html:not(.js) .comando { display: none; }
 .js .tavola-diagnostica.in-vista.in-pausa .ferri,
 .js .tavola-diagnostica.in-vista.in-pausa .traccia { animation-play-state: paused; }
 
-/* Consulenza: i quattro passi si accendono uno dopo l'altro. */
-
-.js .passi li::before {
-  background: var(--carta);
-  color: var(--segnale-carta);
-  transition: background-color 0.35s, color 0.35s;
-  transition-delay: calc(var(--i) * 420ms);
-}
-
-.js .passi li > * {
-  opacity: 0.4;
-  transition: opacity 0.35s;
-  transition-delay: calc(var(--i) * 420ms);
-}
-
-.js .passi li:not(:last-child)::after {
-  transform: scaleY(0);
-  transition: transform 0.42s ease-in-out;
-  transition-delay: calc(var(--i) * 420ms + 180ms);
-}
-
-.js .passi.in-vista li::before {
-  background: var(--segnale-carta);
-  color: var(--carta);
-}
-
-.js .passi.in-vista li > * { opacity: 1; }
-
-.js .passi.in-vista li:not(:last-child)::after { transform: none; }
-
-@media (min-width: 760px) {
-  .js .passi li:not(:last-child)::after { transform: scaleX(0); }
-
-  .js .passi.in-vista li:not(:last-child)::after { transform: none; }
-}
 
 /* ───────────── Movimento ridotto ─────────────
    Niente animazioni né transizioni: ogni disegno è mostrato nello stato finale. */
@@ -1635,14 +1373,14 @@ html:not(.js) .comando { display: none; }
 
   .js .tavola-diagnostica .sonda { transform: translateX(560px); }
 
-  .js .passi li::before {
-    background: var(--segnale-carta);
-    color: var(--carta);
-  }
+  
 
-  .js .passi li > * { opacity: 1; }
 
-  .js .passi li:not(:last-child)::after { transform: none; }
+  
+
+
+  
+
 }
 
 /* ───────────── Stampa ─────────────
@@ -1682,10 +1420,9 @@ html:not(.js) .comando { display: none; }
   .js .lavoro-quadro.vista .lavoro-linea,
   .ingrandimento { display: none !important; }
 
-  .tavola,
-  .miniatura { filter: none; }
+  .tavola { filter: none; }
 
-  .accesso,
+  
   .bottone,
   .strumento,
   .cartiglio {
@@ -1694,11 +1431,11 @@ html:not(.js) .comando { display: none; }
     box-shadow: none;
   }
 
-  .accesso,
-  .bottone,
-  .miniatura { background: none; }
+  
+  .bottone { background: none; }
 
-  .accessi { margin-top: 1.5rem; }
+  
+
 
   .lavoro-quadro .lavoro-foto { transform: none !important; }
 
@@ -1753,8 +1490,7 @@ html:not(.js) .comando { display: none; }
 
   /* Le righe del cartiglio e i tratti tra i passi sono fondi colorati: vanno stampati. */
   .cartiglio-campi,
-  .cartiglio-campi > div,
-  .passi li::after {
+  .cartiglio-campi > div {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -1766,9 +1502,7 @@ html:not(.js) .comando { display: none; }
   .figura-travatura,
   .area-figura,
   .servizi li,
-  .accesso,
   .lavoro,
-  .passi,
   .cartiglio { break-inside: avoid; }
 
   /* Stato finale dei disegni, come con il movimento ridotto. */
@@ -1780,12 +1514,210 @@ html:not(.js) .comando { display: none; }
 
   .js .tavola-diagnostica .sonda { transform: translateX(560px); }
 
-  .js .passi li::before {
-    background: none;
-    color: var(--segnale-carta);
+  
+
+
+  
+
+
+  
+
+}
+
+
+/* ───────────── Settori di attività: l'indice sotto l'apertura ─────────────
+   Solo testo: ogni voce porta alla sezione del settore. Su schermo largo il titolo
+   occupa la prima casella, così le sette voci chiudono due righe da quattro. */
+
+.settori {
+  display: grid;
+  grid-column: 1 / -1;
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.settori ul {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settori-titolo {
+  margin: 0;
+  padding-block: 1rem;
+  border-top: 1px solid var(--filo-forte);
+  color: var(--grigio);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  letter-spacing: 0.22em;
+}
+
+.settori a {
+  display: block;
+  height: 100%;
+  padding-block: 1rem;
+  border-top: 1px solid var(--filo-forte);
+  color: var(--carta);
+  line-height: 1.35;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.settori a:hover,
+.settori a:focus-visible {
+  border-top-color: var(--segnale);
+  color: #fff;
+}
+
+@media (min-width: 600px) {
+  .settori { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+}
+
+@media (min-width: 1000px) {
+  .settori { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ───────────── Chi siamo ───────────── */
+
+.chi-siamo {
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+
+.chi-siamo-testo .guida {
+  max-width: none;
+  margin-top: 0;
+  color: var(--carta);
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1.5;
+}
+
+/* Testo a pacchetto, come chiesto dal committente: la sillabazione evita i vuoti tra le parole. */
+.chi-siamo-colonne {
+  margin-top: 2rem;
+  color: var(--tratto);
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 3;
+  hyphenate-limit-chars: 8 3 3;
+}
+
+.chi-siamo-colonne p {
+  margin: 0 0 1rem;
+  break-inside: avoid;
+}
+
+.chi-siamo-chiusa {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--filo-forte);
+  color: var(--carta);
+  font-weight: 500;
+}
+
+@media (min-width: 760px) {
+  .chi-siamo-colonne {
+    columns: 2;
+    column-gap: 2.5rem;
   }
+}
 
-  .js .passi li > * { opacity: 1; }
+@media (min-width: 900px) {
+  .chi-siamo {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    align-items: start;
+  }
+}
 
-  .js .passi li:not(:last-child)::after { transform: none; }
+/* ───────────── Settori: le sezioni ─────────────
+   Stessa grammatica, forme diverse: chi ha un elenco tiene il filmato di fianco,
+   chi ha una riga sola lo mostra largo, con il testo sotto. */
+
+/* I quattro settori della progettazione seguono la sua introduzione, più vicini tra loro. */
+#progettazione { padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+
+.settore {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  border-top-color: var(--filo-carta-forte);
+}
+
+.area-seguito {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  color: var(--tratto);
+}
+
+.su-carta .area-seguito { color: var(--inchiostro); }
+
+.attivita-titolo {
+  margin: 0 0 0.75rem;
+  color: var(--grigio);
+}
+
+.attivita {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attivita li {
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--filo-forte);
+}
+
+.attivita li:last-child { border-bottom: 1px solid var(--filo-forte); }
+
+.su-carta .attivita li { border-color: var(--filo-carta-forte); }
+
+.settore-figura { margin: 0; }
+
+.settore-largo {
+  display: grid;
+  gap: 1.25rem clamp(2rem, 6vw, 6rem);
+}
+
+.settore-largo > .guida { margin-top: 0; }
+
+.consulenza-griglia + .contenitore > .settore-figura { margin-top: clamp(2.5rem, 6vw, 4rem); }
+
+@media (min-width: 760px) {
+  /* Sullo schermo largo il filmato a tutta colonna si accorcia in una fascia. */
+  .filmato-largo {
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 900px) {
+  .settore-largo { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+
+  .settore-largo > .settore-figura {
+    grid-column: 1 / -1;
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Diagnostica: la nota sulle certificazioni accanto alla scansione della trave. */
+.diagnostica-prove {
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.nota {
+  max-width: 30rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--segnale);
+  color: var(--tratto);
+}
+
+@media (min-width: 900px) {
+  .diagnostica-prove {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
 }
