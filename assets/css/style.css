@@ -1939,15 +1939,6 @@ html:not(.js) .comando { display: none; }
 
 /* Il filmato dei settori sta tutto nello schermo: titolo, filmato e capitoli insieme,
    così chi arriva dal menu vede la sezione intera, centrata. */
-#attivita {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: calc(100vh - var(--testata));
-  min-height: calc(100svh - var(--testata));
-  padding-block: 1rem;
-}
-
 #attivita h2 { margin-bottom: 1rem; }
 
 /* Il filmato resta centrato e misurato sull'altezza dello schermo; titolo e capitoli
@@ -1989,7 +1980,6 @@ html:not(.js) .comando { display: none; }
 
 /* Sul telefono i capitoli restano solo nomi; la riga in parole semplici accompagna il filmato. */
 @media (max-width: 759px) {
-  .film-detto { display: none; }
   .film-capitoli { margin-top: 0.75rem; }
   .film-capitoli a { padding-block: 0.7rem; }
   .film-figura .film-capitolo {
