@@ -2050,3 +2050,6 @@ html:not(.js) .comando { display: none; }
 @media (min-width: 901px) and (max-width: 960px) {
   .menu { gap: 0.55rem; font-size: 0.88rem; }
 }
+
+/* La fotografia della diagnostica sta sotto il testo, nella colonna di sinistra. */
+.lavoro-diagnostica { margin-top: 2rem; max-width: 30rem; }
