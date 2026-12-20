@@ -1606,22 +1606,11 @@ html:not(.js) .comando { display: none; }
 
 /* ───────────── Chi siamo ───────────── */
 
-.chi-siamo {
-  display: grid;
-  gap: 2rem clamp(2rem, 6vw, 6rem);
-}
+.chi-siamo h2 { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 
-.chi-siamo-testo .guida {
-  max-width: none;
-  margin-top: 0;
-  color: var(--carta);
-  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-  line-height: 1.5;
-}
-
-/* Testo a pacchetto, come chiesto dal committente: la sillabazione evita i vuoti tra le parole. */
+/* Tutto il testo ha lo stesso peso, come chiesto dal committente: nessuna apertura in grande,
+   nessuna chiusura in evidenza. A pacchetto, con la sillabazione che evita i vuoti tra le parole. */
 .chi-siamo-colonne {
-  margin-top: 2rem;
   color: var(--tratto);
   text-align: justify;
   -webkit-hyphens: auto;
@@ -1636,47 +1625,10 @@ html:not(.js) .comando { display: none; }
   break-inside: avoid;
 }
 
-.chi-siamo-chiusa {
-  max-width: 44rem;
-  margin: 1rem 0 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--filo-forte);
-  color: var(--carta);
-  font-weight: 500;
-}
-
 @media (min-width: 760px) {
   .chi-siamo-colonne {
     columns: 2;
-    column-gap: 2.5rem;
-  }
-}
-
-/* Su schermo largo la frase di chiusura scende sotto il titolo, nella colonna di sinistra:
-   resta l'ultima cosa che si legge nel codice, ma riempie il margine come una nota. */
-@media (min-width: 900px) {
-  .chi-siamo {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-    align-items: start;
-  }
-
-  .chi-siamo-testo { display: contents; }
-
-  .chi-siamo > h2 { grid-column: 1; grid-row: 1; }
-
-  .chi-siamo-testo .guida { grid-column: 2; grid-row: 1; }
-
-  .chi-siamo-colonne {
-    grid-column: 2;
-    grid-row: 2;
-    margin-top: 0;
-  }
-
-  .chi-siamo-chiusa {
-    grid-column: 1;
-    grid-row: 2;
-    margin-top: 0;
-    border-top-color: var(--segnale);
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
   }
 }
 
